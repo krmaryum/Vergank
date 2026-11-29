@@ -1,0 +1,41 @@
+﻿Front,Back
+VMware VM ke andar Ctrl+Alt+Delete bhejne ke liye kaun si keys?,Ctrl+Alt+Insert
+Har lab server par pehle kaun si teen settings karte hain?,"Time zone, UAC ko Never notify (sirf lab), aur server ka naam"
+Kya company server par UAC ko Never notify karna chahiye?,Nahi. Sirf lab mein; production mein default level rakhein
+Server ka naam WinSrvAsNZ-01 ka matlab?,"Win = Windows, Srv = server, AsNZ = AS Network Zone, 01 = pehla server"
+Kis version mein Edge ki jagah Internet Explorer aata hai?,Windows Server 2019 (2022 aur 2025 mein Edge pehle se hai)
+Server 2025 ke desktop par kya naya hai?,"Beech mein Start button/taskbar, naya Start menu, nayi login screen, Terminal"
+VMware VM kholne ke liye kaun si file double-click karte hain?,.vmx file
+.vmx ke ilawa saari VM files hide kyun karte hain?,Taake sirf ek file nazar aaye aur ghalti na ho. Yeh asli security nahi
+"Original VM saaf rakhne ka ""jugaad"" tareeqa?","VM folder naye path par copy karo, copy par lab karo, baad mein copy delete karo"
+Saaf VM rakhne ka professional tareeqa?,"Snapshots: VM > Snapshot > Take Snapshot (""Fresh server""), phir har lab ka ek"
+Lab ke baad waqai saaf haalat mein wapas kaise jaate hain?,"""Fresh server"" snapshot par Revert karo, phir lab wala snapshot delete karo"
+Kya snapshot backup hai?,Nahi. Yeh original disk files par depend karta hai; asli backup bhi rakho
+Windows servers kin do environments mein kaam karte hain?,Workgroup aur Domain
+Workgroup vs domain management?,Workgroup = har machine alag se manage; domain = centralized management
+"Domain ko kaun si do ""pillar"" services chahiye?",DNS aur Active Directory
+"Server workgroup mein hai ya domain mein, kahan check karte hain?","This PC > Properties, ya Win+R > sysdm.cpl > Computer Name tab"
+Workgroup mein server par kaun se accounts login kar sakte hain?,Sirf woh local accounts jo usi server par bane hain
+Computer Management kholne ki Run command?,compmgmt.msc
+GUI mein local user kahan banate hain?,Computer Management > Local Users and Groups > Users > New User
+"""User must change password at next logon"" kab tick karte hain?","Asli users ke liye, taake password sirf unhein pata ho"
+"""Cannot change password"" aur ""never expires"" kin accounts ke liye?","Service accounts (backup tools, scheduled-task scripts)"
+Windows mein password ki default maximum age?,42 din
+Computer Management mein disabled account kaise pehchante hain?,User ke icon par chhota sa down arrow
+Disabled vs locked out?,"Disabled = admin ne band kiya; Locked = bohat dafa ghalat password, account ab bhi enabled"
+Local users ki list dekhne ki command?,net user
+User Irshad banane ki command?,net user Irshad India@123 /add
+Command line se user disable / enable kaise karte hain?,net user Irshad /active:no  aur  net user Irshad /active:yes
+Chhupi typing ke saath password reset?,net user Irshad *
+Command line se local user delete karna?,net user Irshad /delete
+Teen servers ka lab IP plan?,"192.168.0.101 / .102 / .103, mask 255.255.255.0, gateway 192.168.0.1"
+Instructor ki lab mein .1 se .100 kyun nahi?,Woh pehle se use ho rahe hain; ek hi IP do dafa = IP conflict
+"Do servers aapas mein baat kar sakte hain, test karne ki command?",ping 192.168.0.102 (kisi bhi padosi ka IP)
+Shuru mein servers ek doosre ko ping kyun nahi kar paate?,Windows Firewall by default aane wala ping (ICMP echo) block karta hai
+20 GB volume ke liye kitna size likhna hai?,20 x 1024 = 20480 MB
+"FAT vs NTFS vs ReFS, ek ek line mein?","FAT: permissions nahi; NTFS: permissions, compression, EFS; ReFS: Resilient File System, reliability ke liye"
+Quick format vs full format?,"Quick = naya khali file system, tez; full = poori disk mein bad sectors bhi check, aahista"
+Allow aur Deny dono lagay hon to kaun jeet-ta hai?,Deny
+Permissions users ki jagah groups ko kyun dete hain?,Naya member khud ba khud group ka saara access le leta hai; yaad kam rakhna parta hai
+Security tab vs Advanced Sharing?,Security = NTFS permissions (local aur network); Advanced Sharing = share permissions (sirf network)
+"Share kaise kholte hain, aur workgroup mein kya zaroori hai?",\\192.168.0.101\Data; dono servers par same user name aur password hona chahiye

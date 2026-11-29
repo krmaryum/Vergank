@@ -1,0 +1,69 @@
+
+
+Entra ID
+- Subscribtion
+	- Roles
+		Group | User
+
+
+Resource groups
+	ASNZ_VM's
+	ASNZ_Network
+		- Public
+		- Private
+	ASNZ_Users
+
+Network
+
+Storage
+
+Compute
+
+
+Azure regions list
+https://learn.microsoft.com/en-us/azure/reliability/regions-list?tabs=all
+
+Availability zone
+https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview?tabs=azure-cli%2Call
+
+
+Network Devices
+- DCE - Data Communitaction Equipment (Switch, Firewall, NLB, Router) 
+- DTE - Data Terminal Equipment (PC, Printer, Firewall, Router)
+
+
+25000 Protocol | 4.2 Cr
+IP - Internet Protocol - IANA
+
+
+
+Network Device - Network Card | LAN Card - Physical Address (MAC Address) - 48 Bit  [IEEE]
+
+Dlink - 24 Bit (IEEE) | 24 Bit Dlink
+
+
+Oct = 8 bit
+
+
+1	1	1	1	1	1	1	1
+128	64	32	16	8	4	2	1
+
+
+
+
+Subnet1  - 192.168.0.1 - 192.168.0.254 - 192.168.0.255 (Broadcast) - 254
+Subnet2 - 192.168.1.1 - 192.168.1.254 - 192.168.1.255 (Broadcast) 
+
+Subnet3 - 172.16.0.1 - 172.16.0.254 
+   		 172.16.1.1 - 172.16.1.254
+		 172.16.2.1 - 172.16.2.254
+
+
+Broadband
+1200-1500 INR - Residency
+4500 INR - IP Address - Corporate
+Lease Line 20000 INR
+
+3500 INR - 1 Year
+
+1 IP

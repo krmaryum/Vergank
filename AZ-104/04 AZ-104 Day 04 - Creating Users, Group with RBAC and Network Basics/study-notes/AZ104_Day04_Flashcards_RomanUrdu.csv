@@ -1,0 +1,41 @@
+﻿Front,Back
+2023 se pehle Microsoft Entra ID ko kya kehte thay?,Azure Active Directory (Azure AD)
+Naye Entra user ko pehli sign-in par kaun si do cheezein karni parti hain?,Temporary password change karna aur MFA register karna (Microsoft Authenticator)
+Authenticator mein Entra ID user ke liye kaun sa account type add karte hain?,Work or school account
+Entra ID ke built-in roles kahan assign hote hain?,Microsoft Entra ID > Roles and administrators
+Kaun sa role helpdesk user ko aam users ke password reset karne deta hai?,Password Administrator
+Kya Password Administrator Global Admin ka password reset kar sakta hai?,Nahi - 'incorrect level of administration'
+Kis Entra role ke paas super-admin power hai?,Global Administrator
+Custom Entra ID roles ke liye kaun sa license chahiye?,Microsoft Entra ID P1 ya P2
+Nayi di hui permission nazar nahi aa rahi. Do hal?,Browser refresh karo; phir bhi na aaye to sign out karke dobara sign in
+Resources ke liye Azure RBAC roles kahan assign karte hain?,Subscription (ya resource group/resource) > Access control (IAM)
+Custom role banate waqt teen baseline options?,"Clone a role, start from scratch, start from JSON"
+Custom-role JSON doosri subscription mein use karne se pehle kaun si value badalni hai?,Subscription ID (assignable scope)
+Custom role mein saari permissions select kyun nahi karni?,Least privilege - aisi services de doge jin ka pata hi nahi
+Access hierarchy upar se neeche?,Entra ID > Subscription > Role > Group/User
+Roles users ko dein ya groups ko? Pehle kya banayein?,"Groups ko; pehle groups, phir users"
+Security group vs Microsoft 365 group?,Security = Azure resources ka access; M365 = email-enabled collaboration group
+Entra group ki teen membership types?,"Assigned, Dynamic user, Dynamic device"
+Instructor ke mutabiq resource group ka sab se bara faida?,Centralized billing (saath mein monitoring aur permissions)
+Kisi blade par Create button nahi aa raha. Mumkin wajah?,Koi subscription attach/select nahi
+Client ke servers ke liye behtareen region?,Client ka apna mulk / sab se qareeb region (kam latency)
+Availability zones wala region kya deta hai?,Region ke andar doosre datacenter par failover (aam taur par 3 zones)
+Azure mein sahi build order?,Identity > Resource groups > Network > Storage > Compute
+DTE vs DCE?,"DTE = end device (bhejta/leta hai, jaise PC, printer); DCE = data forward karta hai (switch, NLB)"
+"MAC address: kitne bits, kaun si OSI layer, kaun define karta hai?","48 bits, Layer 2 (Data Link), IEEE (24 bits) + vendor (24 bits)"
+Windows mein Network Connections kholne ki command?,ncpa.cpl
+"IP address: kitne bits, kaun si OSI layer?","IPv4 = 32 bits (4 octets), Layer 3 (Network)"
+"Ek IPv4 octet ki range, aur kyun?",0-255; 128+64+32+16+8+4+2+1 = 255
+"Classes A, B, C ke pehle octet ki ranges?","A 1-126, B 128-191, C 192-223"
+Classes D aur E kis liye hain?,D (224-239) multicast; E (240-255) research/experimental
+"A, B, C ke default subnet masks?",255.0.0.0 / 255.255.0.0 / 255.255.255.0
+Class C (/24) network mein usable hosts?,254 (Azure mein: 251 - Azure 5 reserve karta hai)
+Subnet ka aakhri address (jaise 192.168.0.255) kya hai?,Broadcast address - assign nahi hota
+Do alag subnets aapas mein kaise baat karte hain?,Router ke zariye
+127.0.0.1 kis kaam aata hai?,Loopback - ping karke local TCP/IP stack test karo
+APIPA kya hai aur us ki range?,"Automatic Private IP Addressing, 169.254.0.0/16, DHCP na ho to khud assign hota hai"
+Router par 0.0.0.0 kis kaam aata hai?,Default route
+Teen private IPv4 ranges?,"10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+Private vs public IP ka kharcha?,"Private = free; public = paid (class ke mutabiq India mein ~Rs 3,500/IP/saal)"
+NAT kya karta hai?,Bohat se private IPs ko router ke WAN port par ek (ya pool wale) public IP mein translate karta hai
+PAT kya karta hai? Misaal do.,"Ek public IP ke ports ko andar ki services se map karta hai, jaise 443 web, 389 LDAP/AD"

@@ -1,0 +1,45 @@
+﻿Front,Back
+What does DNS stand for?,Domain Name System
+Which port does DNS use?,"Port 53 (UDP for normal queries, TCP for zone transfers)"
+Why is AWS's DNS service called Route 53?,Because DNS works on port 53
+Where is the hosts file on Windows?,C:\Windows\System32\drivers\etc\hosts
+What does # mean at the start of a hosts file line?,It's a comment; Windows ignores that line
+What is the format of a hosts file entry?,"IP address, Tab (or space), name, e.g. 192.168.0.12  system02"
+Biggest problem with the hosts file?,No centralized management; every computer must be updated by hand
+What does BIND stand for and where does it run?,Berkeley Internet Name Domain; Unix/Linux
+What does WINS stand for?,Windows Internet Name Service (old NetBIOS name resolver)
+Why were WINS/BIND hard for multi-site companies?,"Each site needed its own server and admins, and the servers didn't talk to each other"
+DNS system vs server vs service?,System = the naming method; server = the computer running it; service = what runs on that server
+What does a forward lookup zone resolve?,Name > IP
+What does a reverse lookup zone resolve?,IP > name
+What is an FQDN?,"Host name + domain name, e.g. winsrvasnz01.asnetworkzone.com"
+Which record maps a name to an IPv4 address?,A record
+Which record maps a name to an IPv6 address?,"AAAA (""quad-A"") record"
+Which record maps an IP to a name?,"PTR (pointer) record, in the reverse lookup zone"
+Which record gives a host a second name (alias)?,CNAME record
+Which record points to the mail server?,MX record
+Which record advertises services (e.g. how clients find domain controllers)?,SRV record
+Primary zone vs secondary zone?,Primary = read/write master copy; secondary = read-only copy replicated from the primary
+Which records does a stub zone hold?,"Only SOA, NS and the A (glue) records of the zone's DNS servers"
+What is a conditional forwarder?,"A rule: ""queries for domain X go to DNS server Y"""
+Name the seven original TLDs,.com .org .net .edu .gov .mil .int
+"Child domain ""b"" under a.com is called?",b.a.com
+Run command to open DNS Manager?,dnsmgmt.msc
+Four folders under the server in DNS Manager?,"Forward Lookup Zones, Reverse Lookup Zones, Trust Points, Conditional Forwarders"
+Where is the zone file saved?,C:\Windows\System32\dns\ (e.g. asnetworkzone.com.dns)
+"Why is ""Allow only secure dynamic updates"" greyed out in our lab?",It needs an Active Directory-integrated zone; we have no AD yet
+Reverse zone name for the 192.168.0.x network?,0.168.192.in-addr.arpa
+Which checkbox makes the PTR record for you?,"""Create associated pointer (PTR) record"" in New Host"
+Command to test DNS name resolution?,nslookup WinSrvAsNZ01 or nslookup 192.168.0.103
+"In nslookup output, what do the first lines show?",Which DNS server answered (Server / Address)
+What must you set on the primary before a secondary or stub can copy the zone?,Zone Transfers tab: Only to the following servers (and Notify) with their IPs
+Two ways to tell a secondary zone?,"No ""New Host"" option on right-click; Properties > General shows Type: Secondary"
+"Where do you set the primary DNS suffix, and why?",System Properties > Computer Name > Change > More…; for servers that stay in a workgroup
+What does DNSSEC do?,Digitally signs records so clients can check they're genuine; it doesn't encrypt them
+KSK vs ZSK?,KSK signs the zone's keys (DNSKEY); ZSK signs the zone's records
+Which port must be open between DNS servers?,TCP and UDP 53 (zone transfers use TCP 53)
+Four things you need before installing DNS?,"A server OS, admin access, a domain name and a static IP address"
+What is a name resolver?,"A system/service that turns names into IP addresses (and IPs into names); taught types: BIND, WINS, DNS"
+What is an AD-integrated zone?,"A DNS zone stored inside Active Directory instead of a .dns file; gets AD security, replication and fault tolerance, and allows secure dynamic updates"
+Two reasons to have a secondary zone?,Redundancy (works if the primary is down) and load balancing
+Where and when was BIND made?,"University of California, Berkeley, early 1980s; current version BIND 9 (since 2000)"

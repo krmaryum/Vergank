@@ -1,0 +1,63 @@
+SP1
+SP2
+SP2 R2
+
+Name Resolver
+- Host File
+- BIND - Unix
+- WINS
+
+DNS - Open Source - 2000
+Windows Server 2000 - WINS | DNS
+2003
+2008
+2012
+
+DNS
+- Open Source
+- Centerlize management 
+- Core Server
+- Top Level Domain
+	- .Com | Co.IN | Co.US
+	- .Edu
+	- .Org
+	- .Gov
+	- .Mil
+	- .Net
+	- .AC
+Zone
+  - FLZ - NAME to IP 	- Name = CN, DN, FQDN = CN+DN (System01.ASNETworkZONE.Com)
+   - RLZ - IP to Name
+   - Conditional Forward - 2008
+   - DNS Security - Trust Point - ZSK | KSK | NSec - 2012
+
+Sub Zone
+	Primary Zone - R/w
+	Secondary Zone - R/o
+	Stub Zone - R/o  - NS | SOA | A - 2003
+
+Resource Record
+- A Record - IPv-4.0
+- AAAA Record - IPv-6.0
+- PTR
+- Alias | CNAME
+- MX Record
+- SRV
+
+
+DNS Requirement
+- Server OS
+- Admin Access
+- Domain Name (LAN)
+- IP Address
+
+
+
+
+
+
+
+
+
+
+

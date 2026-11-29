@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Windows Boot Flashcards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm study tool, no clutter, one card in focus
+   IDEA: a ruled index card on a desk mat that flips over
+   PICTURE: the card itself, large, at the top
+   COLOUR and TYPE: deep blue mat, white ruled card, red margin line; Atkinson Hyperlegible + JetBrains Mono for file names
+   LAYOUT: title row, card, controls row, progress strip; stacks on phones */
+:root{color-scheme:light dark;--bg:light-dark(#1e3a5f,#0f1b2b);--ink:light-dark(#14202e,#e8eef5);--card:light-dark(#ffffff,#1b2838);--rule:light-dark(#cfe0f3,#2a3c52);--red:#e0463a;--mut:light-dark(#5a6b7e,#9fb0c3);--on:#f2f6fb;--good:#2f8f5b;--btn:light-dark(#ffffff,#22344a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,44px) max(4vw,14px) 40px}
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:end;justify-content:space-between;margin-bottom:18px}
+h1{font-size:clamp(26px,4.5vw,38px);line-height:1.05;margin:0;text-wrap:balance}
+.sub{color:#b9cbe0;margin:4px 0 0;font-size:15px}
+.tabs{display:flex;gap:6px;background:rgba(255,255,255,.1);padding:4px;border-radius:12px}
+.tabs button{border:0;background:none;color:var(--on);font:inherit;font-size:15px;padding:8px 14px;border-radius:9px;cursor:pointer;min-height:40px}
+.tabs button[aria-pressed=true]{background:#fff;color:#14202e;font-weight:700}
+.stage{perspective:1600px}
+.card{position:relative;height:clamp(300px,52vh,400px);transform-style:preserve-3d;transition:transform .5s cubic-bezier(.3,.7,.3,1);cursor:pointer;outline:none}
+.card.flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);color:var(--ink);border-radius:10px;box-shadow:0 2px 0 rgba(0,0,0,.15),0 18px 40px rgba(0,0,0,.35);padding:56px clamp(18px,5vw,48px) 28px;display:flex;flex-direction:column;justify-content:center;overflow:auto;
+ background-image:linear-gradient(var(--red),var(--red)),repeating-linear-gradient(transparent 0 31px,var(--rule) 31px 32px);background-size:100% 2px,100% 100%;background-position:0 44px,0 44px;background-repeat:no-repeat,repeat}
+.back{transform:rotateY(180deg)}
+.tag{position:absolute;top:14px;left:clamp(18px,5vw,48px);right:18px;display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.q{font-size:clamp(20px,3.2vw,27px);line-height:1.3;font-weight:700;margin:0;text-wrap:balance}
+.a{font-size:clamp(18px,2.6vw,22px);line-height:1.4;font-weight:700;margin:0 0 10px}
+.ex{color:var(--mut);margin:0;font-size:16px}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em;overflow-wrap:anywhere}
+.hint{margin-top:14px;text-align:center;color:#b9cbe0;font-size:14px}
+.ctrl{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
+.b{min-height:44px;padding:0 18px;border-radius:10px;border:0;font:inherit;font-size:16px;font-weight:700;cursor:pointer;background:var(--btn);color:var(--ink)}
+.b.ghost{background:rgba(255,255,255,.12);color:var(--on)}
+.b.good{background:var(--good);color:#fff}.b.bad{background:var(--red);color:#fff}
+.b:focus-visible,.card:focus-visible,.tabs button:focus-visible,.opt:focus-visible{outline:3px solid #ffd84a;outline-offset:3px}
+.b:disabled{opacity:.4;cursor:default}
+.meter{margin-top:22px;display:flex;gap:4px}
+.meter i{flex:1;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+.meter i.k{background:#5fd08f}.meter i.m{background:var(--red)}.meter i.cur{outline:2px solid #fff;outline-offset:1px}
+.stats{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;color:#b9cbe0}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;min-height:48px;padding:10px 14px;border-radius:10px;border:2px solid var(--rule);background:var(--card);color:var(--ink);font:inherit;font-size:16px;cursor:pointer}
+.opt.right{border-color:var(--good);background:light-dark(#e6f5ec,#183a29)}
+.opt.wrong{border-color:var(--red);background:light-dark(#fbe9e7,#3d1d1a)}
+.qcard{background:var(--card);color:var(--ink);border-radius:10px;padding:24px clamp(18px,5vw,40px);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.fb{margin-top:14px;min-height:1.5em}
+.done{text-align:center;padding:30px 10px}
+.done strong{display:block;font-size:52px;line-height:1}
+footer{margin-top:28px;font-size:13px;color:#9fb3cb;text-align:center}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+@media (max-width:600px){header{align-items:start}.ctrl .b{flex:1 1 40%}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Windows boot process</h1>
+      <p class="sub">Wintel Day 03, Part B · 16 cards</p>
+    </div>
+    <div class="tabs" role="group" aria-label="Mode">
+      <button id="tCards" aria-pressed="true">Flashcards</button>
+      <button id="tQuiz" aria-pressed="false">Quiz</button>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer>Space or Enter flips · ← → move · K = got it · M = missed. Progress is saved in this browser.</footer>
+</div>
+
+<script>
+{
+/* ====== EDIT YOUR CARDS HERE ======
+   q: question, a: short answer, ex: explanation,
+   wrong: three wrong options used in Quiz mode.
+   Put file names in `backticks` to show them in monospace. */
+const CARDS = [
+ {q:"What does POST stand for, and what does it do?", a:"Power-On Self-Test. The firmware checks CPU, RAM, storage and video before booting.", ex:"Faults are reported with beep codes, LEDs or on-screen messages, and the patterns differ by vendor.", wrong:["Pre-OS Startup Task: loads the boot loader from disk","Power-On System Transfer: hands control from BIOS to Windows","Primary OS Startup Test: verifies Windows system files"]},
+ {q:"An HPE server won't boot. Where do you look for hardware fault logs, and what's the Dell equivalent?", a:"iLO on HPE; iDRAC on Dell PowerEdge.", ex:"Both are out-of-band management consoles that work even when no OS starts.", wrong:["iDRAC on HPE; iLO on Dell","Event Viewer on both","WinRE on HPE; BMC Shell on Dell"]},
+ {q:"What does the CMOS battery do, and what shows that it has failed?", a:"It keeps the real-time clock running while the machine is off. When it fails, the date and time reset.", ex:"On older machines it also powered the memory that held firmware settings, so those can be lost too.", wrong:["Powers POST; the machine won't turn on","Stores the BCD; the boot menu disappears","Backs up RAM; open programs are lost"]},
+ {q:"Which partition style goes with legacy BIOS, and which with UEFI?", a:"BIOS → MBR; UEFI → GPT.", ex:"Firmware mode and disk style must match. That's why Rufus asks for MBR or GPT.", wrong:["BIOS → GPT; UEFI → MBR","Both use GPT","Both use MBR"]},
+ {q:"On UEFI, what's the Windows Boot Manager's file name, and which partition is it on?", a:"`bootmgfw.efi`, on the EFI System Partition (FAT32), at `\\EFI\\Microsoft\\Boot\\`.", ex:"On legacy BIOS, `bootmgr` sits at the root of the System Reserved partition, not in System32.", wrong:["`bootmgr` in `C:\\Windows\\System32`","`winload.efi` on the System Reserved partition","`ntldr` on the active partition"]},
+ {q:"What is the BCD, and which command views it?", a:"Boot Configuration Data: a small database of boot entries and their options. View it with `bcdedit`.", ex:"Boot Manager reads it. With more than one entry you get a boot menu.", wrong:["Basic Control Driver; `sc query`","Boot Code Directory; `diskpart`","Boot Configuration Data; only `msconfig` can view it"]},
+ {q:"Which file runs instead of winload.exe when the machine resumes from hibernation?", a:"`winresume.exe`", ex:"It reloads the saved memory image from `hiberfil.sys`, which is why resuming is faster than a cold boot.", wrong:["`hiberfil.sys`","`bootmgr`","`smss.exe`"]},
+ {q:"Name four things winload.exe loads into memory.", a:"`ntoskrnl.exe`, `hal.dll`, the SYSTEM registry hive, and the boot-start drivers.", ex:"Then it builds the loader parameter block and hands control to the kernel.", wrong:["`smss.exe`, `csrss.exe`, `wininit.exe`, `lsass.exe`","`bootmgr`, BCD, MBR, VBR","`explorer.exe`, SAM, `services.exe`, `winlogon.exe`"]},
+ {q:"What does the HAL do?", a:"It hides hardware-platform differences from the kernel.", ex:"So the kernel doesn't need separate code for each motherboard or chipset.", wrong:["Authenticates users at logon","Stores firmware settings","Starts Windows services"]},
+ {q:"What is the first user-mode process, and what does it start?", a:"`smss.exe` (Session Manager). It starts `csrss.exe`, `wininit.exe` and `winlogon.exe`.", ex:"Strictly, it starts a temporary copy of itself for each session, and that copy starts them, then exits.", wrong:["`wininit.exe`; it starts `smss.exe`","`csrss.exe`; it starts `lsass.exe`","`explorer.exe`; it starts the desktop"]},
+ {q:"Which process starts LSASS?", a:"`wininit.exe`", ex:"wininit starts `lsass.exe` and `services.exe`. The course PDF wrongly says smss.exe does it.", wrong:["`smss.exe`","`winlogon.exe`","`services.exe`"]},
+ {q:"Where is the local SAM stored, and what checks a domain user's password?", a:"`C:\\Windows\\System32\\config\\SAM`. A domain controller checks domain users, normally with Kerberos.", ex:"NTLM is the fallback when Kerberos isn't available.", wrong:["`C:\\Windows\\SAM`; the local LSASS with NTLM only","The EFI System Partition; the DC with LDAP","`HKLM\\Security`; `winlogon.exe`"]},
+ {q:"Firmware password vs. Secure Boot: what's the difference?", a:"The password controls who can boot or change settings. Secure Boot checks signatures so only trusted boot code runs.", ex:"Secure Boot protects against bootkits. They're separate features.", wrong:["They're the same feature under two names","Secure Boot is the password; the firmware password encrypts the disk","The password protects Windows logon; Secure Boot protects BIOS settings"]},
+ {q:"What replaced NTLDR, and starting with which Windows versions?", a:"`bootmgr` + `winload.exe`, from Windows Vista / Server 2008.", ex:"NTLDR was the loader for Windows XP and Server 2003.", wrong:["`bootmgfw.efi` alone, from Windows 8","`winresume.exe`, from Windows 7","`bootmgr` + `winload.exe`, from XP / Server 2003"]},
+ {q:"On Windows 10/11 with Fast Startup on, why can Restart fix a problem that Shut down doesn't?", a:"Shut down saves the kernel session and resumes it via `winresume.exe`. Restart always does a full boot.", ex:"So drivers and the kernel aren't reloaded after Shut down. Windows Server doesn't use Fast Startup.", wrong:["Restart clears the CMOS settings","Shut down skips POST","Restart reinstalls drivers from Windows Update"]},
+ {q:"Which process draws the logon screen?", a:"`LogonUI.exe`", ex:"`winlogon.exe` handles Ctrl+Alt+Del and starts LogonUI. LSASS then checks the credentials.", wrong:["`winlogon.exe`","`lsass.exe`","`explorer.exe`"]}
+];
+/* ================================== */
+
+const KEY = "winboot-flashcards-v1";
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let saved = {};
+try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+const st = { mode: "cards", marks: saved.marks || {}, order: CARDS.map((_, i) => i), pos: 0, flip: false, quiz: null };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ marks: st.marks })); } catch (e) {} };
+const app = document.getElementById("app");
+
+function renderCards() {
+  if (!st.order.length) { st.order = CARDS.map((_, i) => i); st.pos = 0; }
+  const i = st.order[st.pos], c = CARDS[i];
+  const known = Object.values(st.marks).filter(v => v === "k").length;
+  const missed = Object.values(st.marks).filter(v => v === "m").length;
+  app.innerHTML = `
+  <div class="stage"><div class="card ${st.flip ? "flip" : ""}" id="card" tabindex="0" role="button" aria-label="Flashcard, press to flip">
+    <div class="face front"><div class="tag"><span>Card ${st.pos + 1} of ${st.order.length}</span><span>Question</span></div><p class="q">${fmt(c.q)}</p></div>
+    <div class="face back"><div class="tag"><span>Card ${st.pos + 1} of ${st.order.length}</span><span>Answer</span></div><p class="a">${fmt(c.a)}</p><p class="ex">${fmt(c.ex)}</p></div>
+  </div></div>
+  <p class="hint">${st.flip ? "How did you do?" : "Tap the card to see the answer"}</p>
+  <div class="ctrl">
+    <button class="b ghost" id="prev" ${st.pos ? "" : "disabled"}>← Back</button>
+    ${st.flip ? `<button class="b bad" id="miss">Missed it</button><button class="b good" id="know">Got it</button>` : `<button class="b" id="flipB">Flip</button>`}
+    <button class="b ghost" id="next" ${st.pos < st.order.length - 1 ? "" : "disabled"}>Next →</button>
+  </div>
+  <div class="meter">${st.order.map((k, n) => `<i class="${st.marks[k] || ""} ${n === st.pos ? "cur" : ""}"></i>`).join("")}</div>
+  <div class="stats"><span>${known} got it · ${missed} missed · ${CARDS.length - known - missed} not tried</span>
+    <span><button class="b ghost" id="shuf" style="min-height:36px;font-size:14px">Shuffle</button>
+    <button class="b ghost" id="onlyMiss" style="min-height:36px;font-size:14px" ${missed ? "" : "disabled"}>Study missed</button>
+    <button class="b ghost" id="reset" style="min-height:36px;font-size:14px">Reset</button></span></div>`;
+  const on = (id, f) => { const el = document.getElementById(id); if (el) el.onclick = f; };
+  on("card", flip); on("flipB", flip);
+  on("prev", () => go(-1)); on("next", () => go(1));
+  on("know", () => mark("k")); on("miss", () => mark("m"));
+  on("shuf", () => { st.order = shuffle(st.order); st.pos = 0; st.flip = false; render(); });
+  on("onlyMiss", () => { st.order = shuffle(CARDS.map((_, i) => i).filter(i => st.marks[i] === "m")); st.pos = 0; st.flip = false; render(); });
+  on("reset", () => { st.marks = {}; st.order = CARDS.map((_, i) => i); st.pos = 0; st.flip = false; save(); render(); });
+}
+function flip() { st.flip = !st.flip; const el = document.getElementById("card"); render(); document.getElementById("card").focus(); }
+function go(d) { const p = st.pos + d; if (p < 0 || p >= st.order.length) return; st.pos = p; st.flip = false; render(); document.getElementById("card").focus(); }
+function mark(v) { st.marks[st.order[st.pos]] = v; save(); if (st.pos < st.order.length - 1) go(1); else { st.flip = false; render(); } }
+
+function newQuiz() { st.quiz = { order: shuffle(CARDS.map((_, i) => i)), pos: 0, score: 0, picked: null, opts: null }; }
+function renderQuiz() {
+  const z = st.quiz;
+  if (z.pos >= z.order.length) {
+    app.innerHTML = `<div class="qcard done"><strong>${z.score} / ${z.order.length}</strong><p>${z.score === z.order.length ? "Perfect run." : "Flip back to Flashcards and use Study missed to review."}</p><div class="ctrl"><button class="b good" id="again">Try again</button></div></div>`;
+    document.getElementById("again").onclick = () => { newQuiz(); render(); };
+    return;
+  }
+  const c = CARDS[z.order[z.pos]];
+  if (!z.opts) z.opts = shuffle([{ t: c.a, ok: true }, ...c.wrong.map(t => ({ t, ok: false }))]);
+  const answered = z.picked !== null;
+  app.innerHTML = `<div class="qcard">
+    <div class="stats" style="color:var(--mut);margin:0 0 10px"><span>Question ${z.pos + 1} of ${z.order.length}</span><span>Score ${z.score}</span></div>
+    <p class="q">${fmt(c.q)}</p>
+    <div class="opts">${z.opts.map((o, n) => `<button class="opt ${answered && o.ok ? "right" : ""} ${answered && n === z.picked && !o.ok ? "wrong" : ""}" data-n="${n}" ${answered ? "disabled" : ""}>${fmt(o.t)}</button>`).join("")}</div>
+    <div class="fb">${answered ? `<p class="ex"><b style="color:var(--ink)">${z.opts[z.picked].ok ? "Correct." : "Not quite."}</b> ${fmt(c.ex)}</p>` : ""}</div>
+    ${answered ? `<div class="ctrl"><button class="b good" id="qnext">${z.pos < z.order.length - 1 ? "Next question →" : "See score"}</button></div>` : ""}
+  </div>`;
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => {
+    z.picked = +b.dataset.n; const ok = z.opts[z.picked].ok;
+    if (ok) z.score++;
+    st.marks[z.order[z.pos]] = ok ? "k" : "m"; save(); render();
+    const nx = document.getElementById("qnext"); if (nx) nx.focus();
+  });
+  const nx = document.getElementById("qnext");
+  if (nx) nx.onclick = () => { z.pos++; z.picked = null; z.opts = null; render(); };
+}
+
+function render() {
+  document.getElementById("tCards").setAttribute("aria-pressed", st.mode === "cards");
+  document.getElementById("tQuiz").setAttribute("aria-pressed", st.mode === "quiz");
+  st.mode === "cards" ? renderCards() : renderQuiz();
+}
+document.getElementById("tCards").onclick = () => { st.mode = "cards"; render(); };
+document.getElementById("tQuiz").onclick = () => { st.mode = "quiz"; if (!st.quiz) newQuiz(); render(); };
+document.addEventListener("keydown", e => {
+  if (st.mode !== "cards" || e.target.tagName === "INPUT") return;
+  if (e.key === "ArrowRight") go(1);
+  else if (e.key === "ArrowLeft") go(-1);
+  else if ((e.key === " " || e.key === "Enter") && (e.target.id === "card" || e.target === document.body)) { e.preventDefault(); flip(); }
+  else if (st.flip && (e.key === "k" || e.key === "K")) mark("k");
+  else if (st.flip && (e.key === "m" || e.key === "M")) mark("m");
+});
+render();
+}
+</script>
+</body>
+</html>

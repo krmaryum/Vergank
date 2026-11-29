@@ -1,0 +1,41 @@
+﻿Front,Back
+"Inside a VMware VM, which keys send Ctrl+Alt+Delete?",Ctrl+Alt+Insert
+Which three settings do we do on every lab server first?,"Time zone, UAC set to Never notify (lab only), and a server name"
+Should UAC be set to Never notify on a company server?,No. Lab only; keep the default level in production
+What does the server name WinSrvAsNZ-01 mean?,"Win = Windows, Srv = server, AsNZ = AS Network Zone, 01 = first server"
+Which version comes with Internet Explorer instead of Edge?,Windows Server 2019 (2022 and 2025 have Edge built in)
+What looks new on the Server 2025 desktop?,"Centered Start button/taskbar, new Start menu, new login screen, Terminal"
+Which file do you double-click to open a VMware VM?,The .vmx file
+Why hide all VM files except the .vmx?,So only one file shows and you avoid mistakes. It is not real security
+"What is the ""jugaad"" way to keep the original VM clean?","Copy the VM folder to a new path, do the lab on the copy, delete the copy after"
+What is the professional way to keep a clean VM?,"Snapshots: VM > Snapshot > Take Snapshot (""Fresh server""), then one per lab"
+"After a lab, how do you really get back to the clean state?","Revert to the ""Fresh server"" snapshot, then delete the lab snapshot"
+Is a snapshot a backup?,No. It depends on the original disk files; keep real backups too
+Two environments Windows servers work in?,Workgroup and Domain
+Workgroup vs domain management?,Workgroup = each machine managed individually; domain = centralized management
+"Which two ""pillar"" services does a domain need?",DNS and Active Directory
+Where do you check if a server is in a workgroup or domain?,"This PC > Properties, or Win+R > sysdm.cpl > Computer Name tab"
+"In a workgroup, which accounts can log in to a server?",Only the local accounts created on that server
+Run command to open Computer Management?,compmgmt.msc
+Where do you create a local user in the GUI?,Computer Management > Local Users and Groups > Users > New User
+"When do you tick ""User must change password at next logon""?","For real users, so only they know their password"
+"Which accounts use ""cannot change password"" and ""never expires""?","Service accounts (backup tools, scheduled-task scripts)"
+Default maximum password age on Windows?,42 days
+How do you spot a disabled account in Computer Management?,A small down arrow on the user's icon
+Disabled vs locked out?,"Disabled = admin turned it off; Locked = too many wrong passwords, account still enabled"
+Command to list local users?,net user
+Command to create user Irshad?,net user Irshad India@123 /add
+Disable / enable a user from the command line?,net user Irshad /active:no  and  net user Irshad /active:yes
+Reset a password with hidden typing?,net user Irshad *
+Delete a local user from the command line?,net user Irshad /delete
+Lab IP plan for the three servers?,"192.168.0.101 / .102 / .103, mask 255.255.255.0, gateway 192.168.0.1"
+Why not use .1 to .100 in the instructor's lab?,They are already used; the same IP twice causes an IP conflict
+Command to test that two servers can talk?,ping 192.168.0.102 (any neighbour's IP)
+Why can't the servers ping each other at first?,Windows Firewall blocks incoming ping (ICMP echo) by default
+Size to type for a 20 GB volume?,20 x 1024 = 20480 MB
+"FAT vs NTFS vs ReFS, one line each?","FAT: no permissions; NTFS: permissions, compression, EFS; ReFS: Resilient File System for reliability"
+Quick format vs full format?,"Quick = new empty file system, fast; full = also scans the whole disk for bad sectors, slow"
+Allow and Deny both apply. Which wins?,Deny
+Why give permissions to groups instead of users?,A new member gets all the group's access automatically; less to remember
+Security tab vs Advanced Sharing?,Security = NTFS permissions (local and network); Advanced Sharing = share permissions (network only)
+"How do you open the share, and what is needed in a workgroup?",\\192.168.0.101\Data; the same user name and password must exist on both servers

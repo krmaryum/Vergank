@@ -1,0 +1,41 @@
+﻿Front,Back
+What was Microsoft Entra ID called before 2023?,Azure Active Directory (Azure AD)
+What two things must a new Entra user do at first sign-in (in class)?,Change the temporary password and register MFA (Microsoft Authenticator)
+"In Authenticator, which account type do you add for an Entra ID user?",Work or school account
+Where are Entra ID built-in roles assigned?,Microsoft Entra ID > Roles and administrators
+Which role lets a helpdesk user reset normal users' passwords?,Password Administrator
+Can a Password Administrator reset a Global Admin's password?,No - 'incorrect level of administration'
+Which Entra role has super-admin power?,Global Administrator
+What license do custom Entra ID roles require?,Microsoft Entra ID P1 or P2
+A newly granted permission isn't showing. Two fixes?,"Refresh the browser; if still missing, sign out and back in"
+Where do you assign Azure RBAC roles for resources?,Subscription (or resource group/resource) > Access control (IAM)
+Three baseline options when creating a custom role?,"Clone a role, start from scratch, start from JSON"
+Which value must you change before reusing a custom-role JSON in another subscription?,The subscription ID (assignable scope)
+Why never select all permissions in a custom role?,Least privilege - you'd grant services you don't know about
+Access hierarchy from top to bottom?,Entra ID > Subscription > Role > Group/User
+Assign roles to users or groups? Create which first?,"Groups; create groups first, then users"
+Security group vs Microsoft 365 group?,Security = access to Azure resources; M365 = email-enabled collaboration group
+Three membership types for an Entra group?,"Assigned, Dynamic user, Dynamic device"
+"Biggest benefit of a resource group, per the instructor?",Centralized billing (also monitoring and permissions)
+The Create button is missing on a blade. Likely cause?,No subscription attached/selected
+Best region choice for a client's servers?,The client's own country / nearest region (lower latency)
+What does a region with availability zones give you?,Failover to another datacenter in the region (usually 3 zones)
+Correct build order in Azure?,Identity > Resource groups > Network > Storage > Compute
+DTE vs DCE?,"DTE = end device (sends/receives, e.g., PC, printer); DCE = forwards data (switch, NLB)"
+"MAC address: how many bits, which OSI layer, who defines it?","48 bits, Layer 2 (Data Link), IEEE (24 bits) + vendor (24 bits)"
+Command to open Network Connections in Windows?,ncpa.cpl
+"IP address: how many bits, which OSI layer?","IPv4 = 32 bits (4 octets), Layer 3 (Network)"
+"Range of one IPv4 octet, and why?",0-255; 128+64+32+16+8+4+2+1 = 255
+"First-octet ranges for classes A, B, C?","A 1-126, B 128-191, C 192-223"
+What are classes D and E for?,D (224-239) multicast; E (240-255) research/experimental
+"Default subnet masks for A, B, C?",255.0.0.0 / 255.255.0.0 / 255.255.255.0
+Usable hosts in a class C (/24) network?,254 (in Azure: 251 - Azure reserves 5)
+"What is the last address of a subnet (e.g., 192.168.0.255)?",The broadcast address - not assignable
+How do two different subnets communicate?,Through a router
+What is 127.0.0.1 used for?,Loopback - ping it to test the local TCP/IP stack
+What is APIPA and its range?,"Automatic Private IP Addressing, 169.254.0.0/16, self-assigned when no DHCP"
+What is 0.0.0.0 used for on a router?,Default route
+Three private IPv4 ranges?,"10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16"
+Private vs public IP cost?,"Private = free; public = paid (~Rs 3,500/IP/year in India, per class)"
+What does NAT do?,Translates many private IPs to one (or a pool of) public IP on the router's WAN port
+What does PAT do? Give an example.,"Maps ports on one public IP to internal services, e.g., 443 web, 389 LDAP/AD"

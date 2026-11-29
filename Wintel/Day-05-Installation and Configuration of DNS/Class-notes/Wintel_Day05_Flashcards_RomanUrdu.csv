@@ -1,0 +1,45 @@
+﻿Front,Back
+DNS ki full form?,Domain Name System
+DNS kaun sa port use karta hai?,"Port 53 (aam queries UDP, zone transfers TCP)"
+AWS ki DNS service ka naam Route 53 kyun hai?,Kyun ke DNS port 53 par kaam karta hai
+Windows mein hosts file kahan hai?,C:\Windows\System32\drivers\etc\hosts
+Hosts file mein line ke shuru mein # ka matlab?,Comment hai; Windows woh line ignore karta hai
+Hosts file entry ka format?,"IP address, Tab (ya space), naam, maslan 192.168.0.12  system02"
+Hosts file ka sab se bara masla?,Centralized management nahi; har computer haath se update karna parta hai
+BIND ki full form aur kahan chalta hai?,Berkeley Internet Name Domain; Unix/Linux
+WINS ki full form?,Windows Internet Name Service (purana NetBIOS name resolver)
+Kai sites wali companies ke liye WINS/BIND mushkil kyun the?,"Har site ko apna server aur admins chahiye the, aur servers aapas mein baat nahi karte the"
+DNS system vs server vs service?,System = naam ka tareeqa; server = jis computer par chalta hai; service = us server par jo chalta hai
+Forward lookup zone kya resolve karta hai?,Name > IP
+Reverse lookup zone kya resolve karta hai?,IP > name
+FQDN kya hai?,"Host name + domain name, maslan winsrvasnz01.asnetworkzone.com"
+Naam ko IPv4 se kaun sa record jorta hai?,A record
+Naam ko IPv6 se kaun sa record jorta hai?,"AAAA (""quad-A"") record"
+IP ko naam se kaun sa record jorta hai?,"PTR (pointer) record, reverse lookup zone mein"
+Host ko doosra naam (alias) kaun sa record deta hai?,CNAME record
+Mail server ki taraf kaun sa record ishara karta hai?,MX record
+Services kaun sa record batata hai (maslan clients domain controllers kaise dhoondte hain)?,SRV record
+Primary zone vs secondary zone?,Primary = read/write master copy; secondary = read-only copy jo primary se replicate hoti hai
+Stub zone mein kaun se records hote hain?,"Sirf SOA, NS aur zone ke DNS servers ke A (glue) records"
+Conditional forwarder kya hai?,"Ek rule: ""domain X ki queries DNS server Y ko bhejo"""
+Saat original TLDs ke naam?,.com .org .net .edu .gov .mil .int
+"a.com ke neeche child ""b"" ka naam?",b.a.com
+DNS Manager kholne ki Run command?,dnsmgmt.msc
+DNS Manager mein server ke neeche chaar folders?,"Forward Lookup Zones, Reverse Lookup Zones, Trust Points, Conditional Forwarders"
+Zone file kahan save hoti hai?,C:\Windows\System32\dns\ (maslan asnetworkzone.com.dns)
+"Hamari lab mein ""Allow only secure dynamic updates"" greyed out kyun hai?",Is ke liye Active Directory-integrated zone chahiye; abhi AD nahi
+192.168.0.x network ke reverse zone ka naam?,0.168.192.in-addr.arpa
+Kaun sa checkbox PTR record khud banata hai?,"New Host mein ""Create associated pointer (PTR) record"""
+DNS name resolution test karne ki command?,nslookup WinSrvAsNZ01 ya nslookup 192.168.0.103
+nslookup output ki pehli lines kya batati hain?,Kaun se DNS server ne jawab diya (Server / Address)
+"Secondary ya stub zone copy kar sake, is se pehle primary par kya set karna hai?",Zone Transfers tab: Only to the following servers (aur Notify) un ke IPs ke saath
+Secondary zone pehchanne ke do tareeqe?,"Right-click par ""New Host"" option nahi; Properties > General mein Type: Secondary"
+"Primary DNS suffix kahan set karte hain, aur kyun?",System Properties > Computer Name > Change > More…; workgroup mein rehne wale servers ke liye
+DNSSEC kya karta hai?,Records ko digitally sign karta hai taake clients check kar sakein ke asli hain; encrypt nahi karta
+KSK vs ZSK?,KSK zone ki keys (DNSKEY) sign karta hai; ZSK zone ke records sign karta hai
+DNS servers ke darmiyan kaun sa port khula hona chahiye?,TCP aur UDP 53 (zone transfers TCP 53 use karte hain)
+DNS install karne se pehle kaun si chaar cheezein chahiye?,"Server OS, admin access, domain name aur static IP address"
+Name resolver kya hai?,"Ek system/service jo naamon ko IP addresses mein (aur IPs ko naamon mein) badalti hai; parhayi gayi qismein: BIND, WINS, DNS"
+AD-integrated zone kya hai?,"DNS zone jo .dns file ki bajaye Active Directory ke andar store hota hai; AD ki security, replication aur fault tolerance milti hai, aur secure dynamic updates allow hote hain"
+Secondary zone rakhne ki do wajahein?,Redundancy (primary band ho to bhi chale) aur load balancing
+BIND kahan aur kab bana?,"University of California, Berkeley, 1980s ke shuru mein; aaj ka version BIND 9 (2000 se)"
