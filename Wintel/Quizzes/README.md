@@ -11,6 +11,7 @@ Click **Open quiz** to use it in your browser (no download needed). It works on 
 | Day 03 homework | Windows Server 2022 install quiz (25 questions) | English | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Quizzes/WS2022-Install-Quiz.html) | [View file](WS2022-Install-Quiz.html) |
 | Day 04 | Users, groups, disks, NTFS permissions and shares | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Quizzes/Wintel-Day04-Flashcards-and-Quiz.html) | [View file](Wintel-Day04-Flashcards-and-Quiz.html) |
 | Day 05 | DNS | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Quizzes/Wintel-Day05-Flashcards-and-Quiz.html) | [View file](Wintel-Day05-Flashcards-and-Quiz.html) |
+| Day 06 | DHCP | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Quizzes/Wintel-Day06-Flashcards-and-Quiz.html) | [View file](Wintel-Day06-Flashcards-and-Quiz.html) |
 
 ## How it works
 

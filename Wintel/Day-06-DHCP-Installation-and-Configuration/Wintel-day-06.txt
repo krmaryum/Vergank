@@ -1,0 +1,977 @@
+VERGANK PANCHAL: Active directory tools don't tell me this तरीके से किसी भी सर्वर को क्या करना है। But अभी हमारे पास सारा स्ट्रक्चर Wispr में चल रहा है, and I don't want to use the active directory immediately. सो, बेसिकली, ये सर्वर हम आज भी हम वर्कबुक एनवायरनमेंट में करेंगे, जैसे कि DNS का सर्वर भी हमने प्रीवियसली Wispr में किया था।
+VERGANK PANCHAL:  लेकिन जब डोमेन में हम काम करेंगे और रीडिंग भी कराएंगे, तो ऑफकोर्स कुछ चीज़ें ऐसी हैं जो again requirement रहेंगी, तो हम उन सेशन्स को दोबारा से री-रिवाइज़ करेंगे और मैं चीज़ों को दिखाऊँगा। सो, अब बात आती है मेन एजेंडा पर, यानी DSC की।
+VERGANK PANCHAL:  तो DSC की सबसे पहली चीज़ डायनेमो पोस्ट कॉन्फ़िगरेशन प्रोटोकॉल है। बाय डिफ़ॉल्ट ये प्रोटोकॉल हर एक ऑपरेटिंग सिस्टम में अवेलेबल होता है, लेकिन जिस प्रोटोकॉल के बारे में मैं बात कर रहा हूँ, जो हर एक ऑपरेटिंग सिस्टम में अवेलेबल होता है, वो DHCP का क्लाइंट वर्ज़न होता है।
+VERGANK PANCHAL:  जिस तरीके से हमने प्रीवियस सेशन में देखा था कि DNS की सर्विसेज़ हमें देखने को नज़र आती हैं, DHCP DNS क्लाइंट और DNS सर्वर तक, इसी तरीके से अगर मैं बात करूँ अपने फिजिकल सिस्टम में, which is having Windows 11, तो ये मेरा जो फिजिकल सिस्टम है, it has Windows 11। इसमें भी अगर मैं आपको दिखाऊँ, और मैं यहाँ पर टाइप करता हूँ services.msx, तो इसमें मुझे DHCP की सर्विस देखने को नज़र आनी चाहिए।
+VERGANK PANCHAL:  Right. तो अभी जिस DHCP सर्विसेज़ के बारे में बात कर रहा हूँ, ये सर्विसेज़—एक सेकंड, पहले टाइप कर लेते हैं—DHCP।
+VERGANK PANCHAL:  Right. सो, I hope सभी को यहाँ पर शो हो रहा होगा, this is the DHCP client।
+VERGANK PANCHAL:  सो ये सर्विस आप अगर अपने मोबाइल फोन में यूज़ कर रहे हैं, it doesn't matter आप किसी भी कंपनी का हैं, किसी भी ब्रांड का हैं, तो मोबाइल फोन में भी मिलेगा। मतलब जहाँ आप कहते हैं कि ऑपरेटिंग सिस्टम आपका है, वहाँ आपको ये मिलेगा।
+VERGANK PANCHAL:  आप कहते हैं हाई-परफॉर्मेंस वाले हैं, आपको मिलेगा। या ये है कि आपका एक ऐसा डिवाइस जो नेटवर्क में कनेक्ट होता है, whether on the wireless or wired, वहाँ आपको ये सर्विसेज़ मिलेंगी, which is called DHCP client।
+VERGANK PANCHAL:  तो ये क्लाइंट सर्विसेज़ हैं। इसका काम क्या है?
+VERGANK PANCHAL:  कि नेटवर्क में अगर कोई सर्वर है, तो उस सर्वर से IP address accept करना। अगर हमारे पास कोई DHCP सर्वर है।
+VERGANK PANCHAL:  लेकिन अगर वो DHCP सर्वर नहीं है, तो ये again and again request raise करता रहता है, और नेटवर्क में ये broadcast करता रहता है। सो, broadcast के बारे में अगर हम बात करते हैं, तो DHCP से पहले हमें एक छोटी सी चीज़ समझनी पड़ेगी।
+VERGANK PANCHAL:  Type of communication के मैं अगर बारे में बात करता हूँ, any IDs में कितने तरीके के टाइप ऑफ कम्युनिकेशन्स होते हैं, कितने तरीके से हम कम्युनिकेशन कर सकते हैं।
+VERGANK PANCHAL:  क्या दो हैं? TCP और UDP?
+VERGANK PANCHAL:  Sir, both are the transporters जो हमारा डेटा सोर्स से डेस्टिनेशन पहुँचाते हैं।
+VERGANK PANCHAL:  Communication वो SSH तो नहीं कहलाएगा। नहीं।
+VERGANK PANCHAL:  DORA? DORA और ARP?
+VERGANK PANCHAL:  नहीं, सर। सभी ने ये कहा।
+VERGANK PANCHAL:  पहला word बताता हूँ, I believe बाकी words आप बता पाएंगे। पहला word है unicast, I believe।
+VERGANK PANCHAL:  Oh, unicast, multi-cast, broadcast. Okay, okay, okay.
+VERGANK PANCHAL:  Right. Single-cast we बोले।
+VERGANK PANCHAL:  Unicast, multi-cast, broadcast। बाकी भाई, मैं तो घबरा गया हूँ।
+VERGANK PANCHAL:  नहीं, नहीं, सर। Multi-cast, multi-cast, ऐसे नहीं बोलते।
+VERGANK PANCHAL:  And fourth is called NCAS।
+VERGANK PANCHAL:  ये चार तरीके होते हैं हमारे पास कम्युनिकेशन के। So पहला है unicast, या single-cast, मतलब one-on-one communication।
+VERGANK PANCHAL:  तो one-on-one communication में, suppose कि मैं सरफराज जी से बात कर रहा हूँ over the phone call या Teams call, तो ऐसे केस में one-on-one communication होता है। अब मैं क्या messages दे रहा हूँ, वो सरफराज जी के पास जा रहा है, और सरफराज क्या message वो receive कर रहे हैं, और वो मेरे से क्या conversation कर रहे हैं, वो pure communication हम दोनों के बीच में है।
+VERGANK PANCHAL:  लेकिन अगर मैं यही information मैं नदीम या खालिद या किसी भी team member से पूछूँगा, तो I believe कि आप सभी refuse कर देंगे, कहेंगे कि सर, हमारे साथ आपका communication नहीं हुआ था। सरफराज के साथ होगा शायद, वो ज्यादा अच्छे से जानते हैं।
+VERGANK PANCHAL:  Right? तो क्योंकि वो one-way communication था।
+VERGANK PANCHAL:  One-way मतलब as in one-to-one communication। तो जिनके बीच में communication हुआ, उन्हें पता।
+VERGANK PANCHAL:  Information किसी और को नहीं। दूसरा है multi-cast, जैसे कि अभी हम लोग कर रहे हैं।
+VERGANK PANCHAL:  मैं आपको training दे रहा हूँ, आप सब train हो रहे हैं, groom कर रहे हैं, वो information ले रहे हैं, तो that is called multi-cast। तो मैं जो information दे रहा हूँ, वो at a time multiple team members को दे रहा हूँ।
+VERGANK PANCHAL:  तो ये हमारा multi-cast आ जाता है। Third है broadcast।
+VERGANK PANCHAL:  Broadcast मतलब कुछ इस तरीके से कि, let's assume कि मैंने room में loudspeaker लगा लिया है, speaker लगा लिया है, और मैं उसपे अगर training देने लगूँगा, तो I believe कि काफी सारे बंदे सुनने लगेंगे, और काफी सारे बंदे कहेंगे कि ये पता नहीं पागल हो गए हैं, क्या बता रहे हैं, क्या बोल रहे हैं, ये क्या information है। क्योंकि जो IT वाले बंदे हैं, उनके लिए my technology की जो information होगी, तो वो सुनने लगेंगे, लेकिन जो non-IT guys हैं, वो सुनने लगेंगे कि ये
+VERGANK PANCHAL:  पता नहीं कौन speakers लगा लेगा, ये असली वाली बात करता है। तो उनके लिए जो सुन नहीं रहे हैं, जिनके लिए information avoiding है कि यार ये नहीं सुनेंगे, वो कहेंगे broadcast, क्योंकि unwanted है। तो broadcast के case में अगर हम बात करें, तो हमारा packet कहाँ जा रहा है, as a lead, अगर मैं जानना चाहूँ, तो packets कहाँ जा रहे हैं।
+VERGANK PANCHAL:  So मैंने simply put here all over the world। अब उसमें से किसको information मिली, किसको नहीं मिली, I don't know that information।
+VERGANK PANCHAL:  Great. So ऐसे में अगर हम बात करें, तो हमारा TD या FM जो काम करता है, वो broadcast के काम करता है।
+VERGANK PANCHAL:  जी सर। आप कुछ बोलना चाहेंगे?
+VERGANK PANCHAL:  नहीं सर। शुक्रिया, शुक्रिया।
+VERGANK PANCHAL:  So RD और FM हमारा broadcast पे अक्सर काम करता है। और fourth communication है, which is called NCAS।
+VERGANK PANCHAL:  यानी कि indirect way में अगर आपके पास कोई information पहुँच रही है, तो that is called NCAS। जैसे for an example, मैं ये कहना चाहता हूँ कि कल का class for an example हम 5 o'clock करेंगे, instead of 6 o'clock।
+VERGANK PANCHAL:  तो ये information मैं आप सभी को दे दूँगा, लेकिन मैंने क्या किया, मैंने ये information सरफराज जी को कॉल की, और कॉल करके बोला कि आप मेरे behalf पे पूरी team leads को बताओ। तो मेरे behalf पे अब सरफराज जी आपको वो information दे रहे हैं, that is called NCAS।
+VERGANK PANCHAL:  तो ये जो NCAS है, basically अगर हम specially बात करें, तो ये IPv6 के अंदर ही काम करता है। IPv4 के अंदर ही काम करता है।
+VERGANK PANCHAL:  IPv4 जो support करता है, वो ऊपर की ये तीन चीज़ें support करता है: कि आपका unicast, आपका multi-cast, आपका broadcast।
+VERGANK PANCHAL:  Right? तो अगर मैं IPv6 use कर रहा हूँ, तो शायद broadcast के लिए भी काम करता है।
+VERGANK PANCHAL:  But हमारे environment में अभी हम IPv4 force कर चुके हैं, so इसके अंदर broadcast का way होगा। तो broadcast से बचने का सबसे पहला तरीका क्या है?
+VERGANK PANCHAL:  Broadcast से बचने का तरीका ये है कि पहला तरीका तो ये है कि broadcast के जो reasons हैं, उन reasons को resolve करो। तो अभी हम ये suppose करें कि अगर हमने computer को कोई भी IP address नहीं दिया, और उसे network में connect कर दिया, तो again and again broadcast करेगा।
+VERGANK PANCHAL:  तो तरीका क्या है उसे broadcast से बचाने का? या तो मैं manually IP address दे दूँ, या आप मेरे कंप्यूटर में कोई ऐसे सर्वर लगा लूँ जो मेरे कंप्यूटर के अंदर उन computers को IP address दे सके जो इस तरीके से broadcast कर सकें।
+VERGANK PANCHAL:  तो कुछ और चीज़ें हैं। तो DHCP client जो जो हम यहाँ services देते हैं, वो services का काम है।
+VERGANK PANCHAL:  हमारे नेटवर्क में अगर कोई ऐसा सर्वर है जो automatically IP address दे सकता है, और मेरे कंप्यूटर में अगर IP address नहीं है, तो उस computer से जाकर IP address ले लेंगे। लेकिन उससे communication करने के लिए कैसे पता कि वो सर्वर कौन सा है?
+VERGANK PANCHAL:  तो ये क्या करेगा? मेरा कंप्यूटर क्या करेगा?
+VERGANK PANCHAL:  broadcast करेगा। और broadcast का मतलब क्या है?
+VERGANK PANCHAL:  कि जितने भी मेरे नेटवर्क के अंदर connected ports हैं, connected मतलब जितने भी active ports हैं, सभी पे जाकर information जाएगी RD DHCP server। एक question जाएगा, अभी यहाँ पर बात हो रही है हमारे question में कि DHCP क्या होता है।
+VERGANK PANCHAL:  लेकिन अब question generate हो रहा है RD DHCP server। इसका मतलब, अभी हमने देखा client और server।
+VERGANK PANCHAL:  तो दो चीज़ें। DHCP is divided into two parts।
+VERGANK PANCHAL:  तो दो काम हो जाएंगे। Right?
+VERGANK PANCHAL:  तो client का काम क्या है? Client का काम है किसी भी machine से IP address लेना।
+VERGANK PANCHAL:  कौन सी machine? जो DHCP की server machine है।
+VERGANK PANCHAL:  सभी से DNS के पास जाकर IP बोलेगा। AD के पास जाकर IP बोलेगा।
+VERGANK PANCHAL:  IAS के पास IP बोलेगा। वो केवल DHCP server के पास जाकर बोलेगा।
+VERGANK PANCHAL:  लेकिन इसे नहीं पता कि हमारे नेटवर्क में कौन DHCP server है। क्योंकि हमने अभी just recently नया laptop लिया, और Wi-Fi से connect कर रहे हैं, या Wireless से connect कर रहे हैं, या desktop से cable से connect कर रहे हैं।
+VERGANK PANCHAL:  या मेरे पास कोई बड़ा print server है, printer है, मैंने network में उसे cable लगाकर attach कर दिया, अभी कोई IP address नहीं दिया। तो ये सारे device नेटवर्क में broadcast कर सकते हैं।
+VERGANK PANCHAL:  और broadcast का मतलब क्या है? कि उनकी सभी की information switch पर जाएगी, और switch पे जितने भी number of ports active हैं, उन सभी पे information fluctuate होगी, सभी को एक साथ।
+VERGANK PANCHAL:  कि भैया, कोई DHCP server है, क्या पहले तो मैं आपसे तभी communicate करूँगा, पहले मैं आपकी language जानूँगा। तो उस case में language जानने का मतलब आपके नेटवर्क में आ जाऊँ, तो DHCP client आपसे आपका IP address लो।
+VERGANK PANCHAL:  Right? तो अगर DHCP कोई server है, तो response करेगा।
+VERGANK PANCHAL:  नहीं है, तो again and again broadcast करेगा। जी सर।
+VERGANK PANCHAL:  जी सर। बहुत-बहुत शुक्रिया।
+VERGANK PANCHAL:  अब second case आता है DHCP server का। Client की अगर हम बात करें, कोई भी OS install करो, आपको client की service के लिए कुछ नहीं करना होता, embedded है OS के अंदर।
+VERGANK PANCHAL:  लेकिन server की services आपको deploy करनी पड़ेगी। और ये server की services क्या काम करती हैं?
+VERGANK PANCHAL:  Server की services कहती हैं कि मैं automatically, यानी कि dynamically, IP address company के अंदर जितने भी resources हैं, सबको provide करा सकता हूँ। लेकिन उससे पहले कुछ requirement है जो fulfill करनी पड़ेंगी।
+VERGANK PANCHAL:  DHCP server का जो primary work है, वो ये है कि किसी भी computer को या network resources को dynamically IP address provide करना। Whether it is IPv4 or IPv6।
+VERGANK PANCHAL:  अब जब DHCP IPv4 या IPv6 provide कराता है, उसके अलादा ये कुछ और services भी हैं जो उनके साथ attach हो जाती हैं, और वो भी provide कराती हैं। जैसे आपकी कंपनी का DNS server क्या है?
+VERGANK PANCHAL:  आपकी कंपनी का default gateway क्या है? आपकी कंपनी का domain name क्या है?
+VERGANK PANCHAL:  अगर आप चाहें तो DHCP को as a NTP भी बना सकते हैं। NTP का मतलब है Network Tie Protocol।
+VERGANK PANCHAL:  Right? इससे आपको ये benefit मिलेगा कि अगर आपकी कंपनी के अंदर कोई time zone चल रहा है, या आप किसी project specific पे काम कर रहे हैं, और आप चाहते हैं कि DHCP जब किसी computer को IP address provide कराए, तो उनको time zones भी provide करे।
+VERGANK PANCHAL:  तो जो DHCP का time है, वही time उनके computers का भी हो जाएगा। तो ये functionality भी आप DHCP से ले सकते हैं, if you want।
+VERGANK PANCHAL:  तो ऐसे case में क्या होता है? जो छोटी companies हैं, वो same server को DHCP भी बना देती हैं और NTP भी बना देती हैं।
+VERGANK PANCHAL:  लेकिन जितनी भी multinational बड़ी companies हैं, वो सारी की सारी companies क्या करती हैं? NTP अलग-अलग, और DHCP अलग-अलग।
+VERGANK PANCHAL:  क्योंकि दो लोग अलग-अलग system में देना चाहते हैं। तो क्योंकि उनका commercial लेकर, पैसों को लेकर अगर हम बात करें, तो उनको किसी तरीके की कोई problem नहीं होगी।
+VERGANK PANCHAL:  तो वो सारी services individual चलाना चाहते हैं। क्योंकि अगर DHCP बिल्कुल down हुआ, तो time server भी down हो जाएगा।
+VERGANK PANCHAL:  तो ये एक बड़ा gap है उसको। लेकिन छोटी कंपनी budget को लेकर भी काम कर रही होती है, तो वो कहती हैं हम एक ही server पे ज्यादा services चलाते हैं, हमारा वाला better है।
+VERGANK PANCHAL:  Right? क्योंकि हमारे पास भी यहाँ पे limited budget है, और उस limited budget में ज्यादा services use करनी हैं।
+VERGANK PANCHAL:  तो that is the thing। So DHCP server हम बनाते हैं normally अपने environment में, network के अंदर, किसी भी network resources को dynamically IP address provide करके।
+VERGANK PANCHAL:  इससे benefit क्या है? इससे benefit ये हो जाता है कि हमारे network के अंदर, चाहे वो small network है, mid-size network है, या enterprise network है, तो आपके computers within a few seconds वो connect हो जाते हैं।
+VERGANK PANCHAL:  Minute, minute, within a few seconds connect हो जाते हैं। और ये complete process आपका less than 15 seconds से कम में हो जाता है।
+VERGANK PANCHAL:  Right? तो अगर हम बात करें, 15 seconds से कम में कैसे हो जाता है?
+VERGANK PANCHAL:  और इसके लिए हमें क्या-क्या करना पड़ता है? तो सबसे पहली चीज़, DHCP अगर आप server बना रहे हो, तो DHCP server बनाने के लिए आपको DHCP server पर एक चीज़ configure करनी पड़ेगी, which is known as a scope।
+VERGANK PANCHAL:  Scope क्या होता है? Scope का मतलब है IP range।
+VERGANK PANCHAL:  आपको बताना पड़ेगा कि आप कौन सी range network के अंदर distribute करना चाहते हैं। So because you are the network admin, अभी हम आज की class में network admin हैं।
+VERGANK PANCHAL:  और अगर आप कहते हैं कि नहीं नहीं, हम network admin नहीं हैं, तो network admin will decide and they will let us know कि हमें DHCP server अगर हम बना भी रहे हैं, या server admin हैं, हम network admin नहीं हैं, तो हमारे network में कितने ज्यादा resources होंगे। तो यहाँ के case में आप ये भी देख लें कि क्या आप अपनी कंपनी के users का laptop भी connect करते हैं जो कंपनी ने provide किया था, या आप उनके other gadgets को भी approve करते हैं network
+VERGANK PANCHAL:  के अंदर। क्योंकि आपने देखा ही होगा, companies के अंदर बहुत सारे engineers या admins ऐसे भी होते हैं, या employees ऐसे होते हैं जो mobile phone को भी over the internet connect करके Wireless भी IP address DHCP से ही लेगा। तो ऐसे case में हमें ये DHCP का role define करना पड़ेगा कि क्या है। 
+VERGANK PANCHAL: ठीक है? तो IP range हमें basis पे decide करना पड़ेगा। तो network team भी decides and let us know कितने employees हैं।
+VERGANK PANCHAL:  तो अगर 1000 employees हैं, तो मैं ये नहीं कहूँगा कि आप 1000 का phone बनाओ। आपको 1000 से ज्यादा बनाना पड़ेगा।
+VERGANK PANCHAL:  क्योंकि in future आपके number of employees company के अंदर increase भी होगी। ऐसा नहीं है कि decrease होगी, ये सब तो हम छोड़ेंगे सही, लेकिन ज्यादा chances ये हैं कि बढ़ने के chances होंगे।
+VERGANK PANCHAL:  क्योंकि company day by day grow करेगी। तो जैसे-जैसे grow करेगी, तो number of users बढ़ेंगे, users बढ़ेंगे, तो devices बढ़ेंगे, devices बढ़ेंगे, तो number of range ज्यादा होनी चाहिए।
+VERGANK PANCHAL:  तो ऐसे case में मुझे क्या करना चाहिए? DHCP server लगाना चाहिए।
+VERGANK PANCHAL:  तो अब जब मैं DHCP server पे एक IP range define करूँगा, अभी आज की class में हम एक example के तौर पे लेके चल रहे हैं कि मेरे network के अंदर 200, मतलब device user employees 200 हैं, तो उस हिसाब से मुझे 200 IP address चाहिए। चलो, मेरे को 200 ना सही, और ज्यादा expense होने लगे तो 250 के आसपास मेरे को लगेगा।
+VERGANK PANCHAL:  तो ऐसे case के अंदर मेरे पास सबसे best practice है IPv4 का IPv4 का class C use करूँगा।
+VERGANK PANCHAL:  है ना? Class C।
+VERGANK PANCHAL:  Class C में क्या benefit मिलता है? Class C में हमें ये benefit मिल जाता है कि यहाँ पर हमारा जो network ID है या IP address, दो part में divide होता है।
+VERGANK PANCHAL:  Network ID and host ID। Host ID। 
+VERGANK PANCHAL: ठीक है? So जो हमारा network ID है, वो 24 bit का होता है। और host ID जो होता है, वो 8 bit का होता है। 
+VERGANK PANCHAL: ठीक है? तो 8 bit मतलब 8 bit का total हम बात करें तो लगभग 255। Minus 1 कर सकते हैं।
+VERGANK PANCHAL:  254 हमारे host का size है। हमारे employees 100 हैं, उस हिसाब से हमने double से भी ऊपर का size ले लिया, which is the host का size।
+VERGANK PANCHAL:  अब example देते हैं कि हमने यहाँ लिया IP address, which is 192.168.0.19।
+VERGANK PANCHAL:  19 की range नहीं रखते हम, फिलहाल के लिए change कर लेते हैं। या ये रख लेते हैं, चलो।
+VERGANK PANCHAL:  फिर मुझे कहीं और जाना पड़ेगा, फिर network settings थोड़ी सी छेड़खानी करनी पड़ेगी। मैं ले लेता हूँ इसको 168.0.2।
+VERGANK PANCHAL:  1 हम देंगे in future, अब चलो मान के चलते हैं like gateway को दे दिया। 2 हमने अपने server को deploy कर दिया for example।
+VERGANK PANCHAL:  3 हम मान के चलते हैं कि हमने अपने computer को IP address दे दिया। DHCP को।
+VERGANK PANCHAL:  ये DHCP को दे दिया। तो इसे range बतानी पड़ेगी।
+VERGANK PANCHAL:  तो range मतलब या तो आप 0 ही लिख लें। तो 0 का मतलब मैंने बताया कि पूरा subnet use कर लो।
+VERGANK PANCHAL:  और जो आपकी ID थी, वो network ID आपकी as it is यहाँ लिख दी। तो मैंने देखो ID कैसे लिखी है, अगर मैं इसको zoom करूँ, तो मैंने slash लगाकर लिखा है।
+VERGANK PANCHAL:  तो जहाँ भी आप ये format देखते हैं, slash लगाकर आपको subnet ID या network ID लिखा हुआ दिखाई दे, इसका मतलब हम इसे बोलते हैं CIID। Class slash interdomain ID।
+VERGANK PANCHAL:  ये एक summarized way है किसी भी IP address को summarized way में दिखाने का। तो या तो मैं इस IP address को ऐसा लिख सकता था, 192.168.0.0, और enter करके subnet mask लिखता, 255.255.255.0।
+VERGANK PANCHAL:  पहला तरीका। दूसरा तरीका ये है कि मैं इसे summarized way में लिखूँ।
+VERGANK PANCHAL:  मैंने पहले ही बता दिया कि ये मेरा IP address range है, और slash 24 मतलब ये 24 मेरी network ID है। That's it।
+VERGANK PANCHAL:  तो ये हम लोग भी जल्दी बोल सकते हैं और network devices भी जल्दी समझ सकते हैं। तो network devices की अगर हम बात करें, इस CIID format में ही IP address को समझते हैं।
+VERGANK PANCHAL:  तो आपने भले ही subnet में अपना subnet mask नहीं लिखा हो, वो पहले उसे convert करते हैं into CIID, और फिर जब आपका traffic जाता है source to destination, वो CIID format में जाता है। Hmm, बहुत बढ़िया।
+VERGANK PANCHAL:  Thank you, thank you। So now हमने IP address range define कर दिया।
+VERGANK PANCHAL:  हो सकता है कि आप अपने network के अंदर, as a big admin, network team ने ये तो बता दिया कि ये IP address लिखा है। अब ये IP address देना किसको?
+VERGANK PANCHAL:  For an example, आपके environment के अंदर क्या हम एक ही scope बनाएँगे? क्या लगता है, सर?
+VERGANK PANCHAL:  नहीं। तो कितने?
+VERGANK PANCHAL:  तो आपको class B में जाना पड़ेगा, सर। नहीं, नहीं, नहीं, बनने चाहिए।
+VERGANK PANCHAL:  और क्यों बनने चाहिए? क्योंकि broadcast के अंदर आप बात कर रहे हैं, आप कह रहे हैं कि broadcast network ID तो, I mean, दो जो होनी चाहिए, और उसके अलावा जितनी भी हैं, वो extra IPs हैं, सर, जो usable IPs हैं।
+VERGANK PANCHAL:  शायद सर ने question clear नहीं कर पाया। मैं एक बार दोबारा question clear कर देता हूँ।
+VERGANK PANCHAL:  मेरा question ये है कि scope का मतलब है IP range जो define जहाँ हम करते हैं, वो एक container में। है ना?
+VERGANK PANCHAL:  तो मेरा question ये है कि company के अंदर मेरे 100 ही employees, और आने वाले डेढ़ साल, दो साल में भी 100 ही रहेंगे। अभी मैं कोई expand नहीं कर रहा।
+VERGANK PANCHAL:  उसके हिसाब से हमने एक scope already बना लिया। लेकिन question ये है कि क्या मुझे DHCP server configure करने के time पे multiple scope बनाने पड़ेंगे या नहीं?
+VERGANK PANCHAL:  और बनाने पड़ेंगे तो क्या reason है? क्यों, yes sir, बनाने पड़ेंगे।
+VERGANK PANCHAL:  वजह उसकी ये है कि आपके network में different devices भी आएँगी, जिनके ऊपर IP होगा। जैसा कि printer की मिसाल ले लें, या और दूसरी हों, तो इसलिए आपको scope को 255 से above ले जाना पड़ेगा।
+VERGANK PANCHAL:  Okay। नहीं सर, scope का उस time पर, उस time पर बना सकते हैं।
+VERGANK PANCHAL:  Okay. So, Naveen जी, जहाँ आपका, sorry, Khalid जी ने IP address बताया।
+VERGANK PANCHAL:  जी, जी। Javedar ने answer दिया कि हमारे network में और भी network devices होंगे।
+VERGANK PANCHAL:  मैं overall बात कर रहा हूँ कि मेरे network में 135 devices हैं, employees के लिए। अच्छा, ठीक है।
+VERGANK PANCHAL:  तो अब क्या लगता है, एक से ज्यादा scope बनाना पड़ेगा? नहीं, अगर हमारी requirement, desired state पूरी हो रही है, तो फिर जाहिर है नहीं, मेरी knowledge के मुताबिक।
+VERGANK PANCHAL:  Okay. Sarfaraz जी?
+Sarfraj Ahmad:  नहीं बनाना पड़ेगा, ना सर? जब 135 में पूरा हो रहा है, तो ठीक है। हम आगे in future मल्टीपल बना लेंगे दूसरा।
+VERGANK PANCHAL:  नहीं सर, ज्यादा बनाने पड़ेंगे।
+Speaker 3:  मैं जीत गया।
+VERGANK PANCHAL:  ठीक है सर। So, लड्डू भाई जी। नहीं, नहीं, नहीं, सर, इसमें देखो, बहुत सारे reason हैं।
+VERGANK PANCHAL:  पहला reason तो ये है कि DHCP हमें option देता है multiple scopes बनाने के। तो हमें आना चाहिए कि क्यों बना, मतलब कैसे बना, पहला reason।
+VERGANK PANCHAL:  दूसरा reason, अभी ये जो IP address है, ये सारे के सारे IP address आपके employees use करेंगे। ओह।
+VERGANK PANCHAL:  Right? तो ये आपकी company के employees के IP address हैं।
+VERGANK PANCHAL:  Company के अंदर आपका server infrastructure भी चल रहा होगा। तो क्या risk है कि यही IP address range use कर रहा है?
+VERGANK PANCHAL:  अगर यही IP address range use कर रहा है, तो सबसे बड़ा risk communication है, आपका server को IP range हमेशा different range चलनी चाहिए। Same range में नहीं चलनी चाहिए।
+VERGANK PANCHAL:  अब समझ में आ गया, वो 172 वाला concept। Sure, sure, sure, sure, sure, sure, sure, sure, sure, sure, sure, बहुत प्यारी बात कही।
+VERGANK PANCHAL:  बड़ी गहरी बात कही आपने। 
+VERGANK PANCHAL: ठीक है, ये पहला reason। दूसरा reason आ गया। तीसरा reason ये है कि जब हम DHCP server scope को define कर रहे होते हैं, तो हमारी companies के अंदर हम कभी भी एक range use नहीं करते।
+VERGANK PANCHAL:  एक range मतलब जैसे मैंने बोला कि 100 employees हैं, 135, 144 devices हो गए total, तो ये range क्या sufficient है? नहीं।
+VERGANK PANCHAL:  हम इस पूरी range के अंदर एक drawback आएगा। Drawback क्या आएगा?
+VERGANK PANCHAL:  कि मान लो कि network में कोई एक ऐसा device है जो अभी network में connect किया गया है। तो सोचो, वो 134 devices को जाकर broadcast message तो जरूर भेजेगा।
+VERGANK PANCHAL:  भेजेगा या नहीं भेजेगा? तो वो broadcast unnecessarily हमारे devices को distribute करेगी।
+VERGANK PANCHAL:  अभी तो एक device के बारे में मैंने बात की। 134 devices ऐसे network में आकर connect हो गए, तो 15 devices कितना बड़ा broadcast करेंगे?
+VERGANK PANCHAL:  Unwanted noise हो जाएगा। बढ़ जाएगा, तो broadcast होने के chances ज्यादा हैं।
+VERGANK PANCHAL:  तो ऐसे case में हम इतने बड़े subnet को छोटे subnets में divide करेंगे। और छोटे-छोटे subnets define करके number of scopes बनाते हैं।
+VERGANK PANCHAL:  और scopes के अंदर हम क्या नाम रखते हैं? जैसे let's suppose कि मैंने एक IT के लिए बना दिया, एक मैंने sales के लिए बना दिया, एक मैंने अपना HR के लिए बना दिया।
+VERGANK PANCHAL:  तो सभी का departmental wise अलग-अलग जाएगा। सर, आप great आदमी हैं हमारे।
+VERGANK PANCHAL:  जबरदस्त। तो ये एक reason है जिसकी वजह से हम number of scopes ज्यादा बनाते हैं। 
+VERGANK PANCHAL: ठीक है? ठीक है? 
+VERGANK PANCHAL: ठीक है? बिल्कुल। Sarfaraz जी, साथ में आप जवाब देंगे।
+Sarfraj Ahmad:  सर, मैं फिर VLAN के concept को भी क्या कहूँगा?
+VERGANK PANCHAL:  बिल्कुल। VLAN के concept के लिए अगर हम बात करें, बिल्कुल ठीक है आपकी, आप बिल्कुल correct point पे हैं। Network team switches पर VLAN define करती है।
+VERGANK PANCHAL:  हम उस VLAN के अंदर क्या IP range, यानी कि क्या subnet चलेगा, इनके अंदर define करेंगे। ताकि उनके department को यहाँ से IP address मिले।
+VERGANK PANCHAL:  वो VLAN में configure नहीं होंगे।
+Sarfraj Ahmad:  आपकी जो, आपका जो concern था कि हम 135, हमारे पास total devices हैं।
+VERGANK PANCHAL:  जी।
+Sarfraj Ahmad:  ठीक है। उसमें हमें 135 में हमें उस time scope बनाने की जरूरत नहीं है। लेकिन अगर हम बात कर रहे हैं, अब हमें बात करते हैं security की, तो definitely हम server को एक अलग VLAN में या एक अलग subnet में रखेंगे।
+Sarfraj Ahmad:  Definitely। उसके बाद हो सकता है IP को एक अलग subnet में रखेंगे।
+Sarfraj Ahmad:  तो वहाँ पर अलग-अलग scopes बनाएँगे। लेकिन जब बात आती है 135, हमारे पास available है, तो वहाँ उसके हिसाब से मैंने कहा, नहीं, मुझे नहीं, जरूरत नहीं पड़ी कि मैं बनाऊँ।
+Sarfraj Ahmad:  मैं future में बहुत कुछ change कर सकता हूँ। ये मेरा, वो मेरा, फिर से मैं VLAN के लिए तो, obviously sir, मैं उसको DHCP में रखूँगा, अपने servers को।
+Sarfraj Ahmad:  Obviously। तो इस वजह से कोई नहीं।
+Sarfraj Ahmad:  जिस हिसाब से आपने कहा, जब सुना है मैंने भी, वही कि मैं scope को अलग-अलग कर दूँ, अलग-अलग।
+VERGANK PANCHAL:  आप ही लोग एक बार कहाँ से पकड़ के खड़ा हैं।
+Sarfraj Ahmad:  नहीं, नहीं, नहीं, वो VLAN के concept अलग हो जाएगा। वो अलग चीज हो जाएगा।
+VERGANK PANCHAL:  So yes, मतलब pay में अगर हम ऐसे बात करें, तो वो single वाला सही है। लेकिन क्योंकि हम training को company के proof का रूप में लेकर चल रहे हैं, तो उस proof का हमारे क्या नए-नए opinions होने चाहिए। So I believe कि अब आगे वाली, आने वाली क्लासेस में मेरे को फिर Sarfaraz जी से और नए examples मिलेंगे।
+VERGANK PANCHAL:  I believe क्योंकि ये already work कर रहे हैं, and servers के अंदर भी बहुत time से ये काम कर रहे हैं। तो इस तरीके के जब examples को समझ गए कि वरदान क्या answer सुनना चाहता है, तो आने वाले sessions में वो answer जरूर देने वाले हैं।
+VERGANK PANCHAL:  Good। Right?
+VERGANK PANCHAL:  But yes, उस point of view, yes Sarfaraz जी, you were right कि अगर हमारे पास total devices ही 134 हैं और हमें वही communicate कराना है, तो we are good कि हम एक subnet बनाते हैं और उससे ज्यादा बनाने की जरूरत नहीं है। लेकिन अगर company के proof का reference चाहिए, तो company के proof का reference आपका as a big DHCP admin suggestion होना चाहिए company को।
+VERGANK PANCHAL:  कि नहीं, नहीं, भाई, हम एक scope नहीं बनाएँगे। क्यों नहीं बनाएँगे?
+VERGANK PANCHAL:  उसके reasons suggest करने चाहिए। क्योंकि भाई, सबसे बड़ा reason कि भाई, एक ही subnet दे दिया, broadcast हो गया, तो broadcast disturb करेगा हमारे network को।
+VERGANK PANCHAL:  तो, क्योंकि आज जब server build हो रहा है, हम server की कमियाँ या हम server के benefit नहीं बताएँगे owner को या अपने management को, वो नहीं सुनेंगे। लेकिन कल कोई issue आ गया, तो management फिर हमारी band बजाते हैं कि भाई, ये issue क्यों आया?
+VERGANK PANCHAL:  क्या आपने जब ये network setup design किया था, तो आप लोगों ने plan नहीं किया था? Right?
+VERGANK PANCHAL:  तो मेरा point of view थोड़ा उस point of view भी है। Right?
+VERGANK PANCHAL:  तो training and company के अंदर क्या infrastructure चल रहा है, वो दोनों को merge करके हमको मिलना चाहिए। 
+VERGANK PANCHAL: ठीक है सर? बहुत, बहुत। So हमें अगर हम बात करें केवल network को communication कराने की बात की, तो yes, single scope is sufficient।
+VERGANK PANCHAL:  हमें कोई additional settings नहीं करनी। But that would be very simple task।
+VERGANK PANCHAL:  लेकिन company के proof का reference, we require multiple scopes, we need to create। Apart from that, multiple DHCP servers जब ये scope create कर रहे हैं, अभी कोई और solution सर, अभी तक के लिए कि भाई, हमारा DHCP server हमने बना दिया, लगा दिया, company में लगा दिया।
+VERGANK PANCHAL:  तो अब in future हमें क्या requirement हो सकती है? क्या ये हमारा server sufficient होगा network में?
+VERGANK PANCHAL:  नहीं, redundancy भी चाहिए होगी। Yes, we require the redundancy as well as।
+VERGANK PANCHAL:  तो इसका मतलब जब मैं अपने environment में PPT हम open कर लेते हैं।
+VERGANK PANCHAL:  और redundancy चाहिए, और क्या चाहिए? हमने broadcast को भी कम कर दिया।
+VERGANK PANCHAL:  Hmm, broadcast तो already है।
+Nadeem Siddiqi:  जी, ये आपका, आपका, आपका, आपका, आपका, आपका, आपका, आपका, बहुत प्यारा कि broadcast जो है, आप लगा देंगे तो, यानी कि आप, आप, you need to separate the networks क्योंकि आप अपना isolate करना चाहते हैं management and employees। Very good point।
+VERGANK PANCHAL:  जी, जी, जी, जी। So ये मेरा domain है। Domain का हम कहीं name mention कर लेते हैं या कहीं insert में।
+VERGANK PANCHAL:  S-NetworkZone।
+VERGANK PANCHAL:  Yes, NetworksZone।
+VERGANK PANCHAL:  ये मेरा domain name है। अब इस domain के अंदर हमने बनाई एक site। 
+VERGANK PANCHAL: ठीक है? So अभी हालांकि हम लोगों ने sites पढ़ा नहीं, आगे active directory आएगी, site and services पढ़ेंगे। लेकिन हम मान के चलते हैं हमारी site।
+VERGANK PANCHAL:  इस site के अंदर हम लोगों ने previous session में एक server पढ़ा था, which is DNS। DNS हमने लगाकर छोड़ दिया था।
+VERGANK PANCHAL:  और ये भी पढ़ा था कि हर site के अंदर at least कोशिश कीजिएगा कि दो DNS server आप लगा लो, so that आपका load balancing और fault tolerance manage हो। Load balancing इसलिए कि भाई, अगर multiple DNS requeries ज्यादा आ रही हैं, तो you can manage it, और otherwise fault tolerance हो जाएगा।
+VERGANK PANCHAL:  आज की क्लास के अंदर हम लोग लगाने जा रहे हैं network के server। So let's suppose these are the DHCP server।
+VERGANK PANCHAL:  So हमने एक DHCP server बनाया था। DHCP server बना के, जैसा कि हमने पढ़ा कि ये subnet बना रहा है, यानी कि ये scope configure कर दिया।
+VERGANK PANCHAL:  तो क्या ये sufficient है? अभी answer आया कि नहीं, सर, ये sufficient नहीं है।
+VERGANK PANCHAL:  क्योंकि हमारा अगर ये DHCP server है और कल को यही server due to some reason crash हो गया, might be कि OS खराब हो गया, corrupt हो गया, virus attack आ गया, या might be server का motherboard खराब हो गया, CPU खराब हो गया, memory खराब हो गया, कुछ भी हो गया। तो ऐसे case में हमारे network के अंदर again से drop issues आ जाएंगे।
+VERGANK PANCHAL:  हम network के अंदर बहुत ज्यादा broadcast generate हो जाएगा, या companies में IP address dynamically नहीं design होगा। तो solution ये निकला कि सर, मैं DHCP एक और लगाता हूँ, DHCP secondary।
+VERGANK PANCHAL:  Primary और secondary जैसे DHCP server बना लेते हैं। हालांकि इसमें primary-secondary कुछ नहीं है।
+VERGANK PANCHAL:  DNS के case में जो हमने बनाया था, मैंने बताया था कि ये primary है, ये secondary है। लेकिन यहाँ के case में अभी इसमें कोई primary-secondary नहीं है, हम कोई भी primary-secondary मान के रख सकते हैं।
+VERGANK PANCHAL:  तो यहाँ दोनों ही primary हैं, दोनों ही secondary हैं। अब जब मैंने ये बनाया, तो secondary कैसे बनाऊँ?
+VERGANK PANCHAL:  Any idea, सर, कोई suggestion? क्योंकि सर, इसको जो है ना, वो कराएँगे, sync कराएँगे।
+VERGANK PANCHAL:  Okay। इसके साथ, ताकि same data जो है, वहाँ पे रहेगा।
+VERGANK PANCHAL:  मतलब जो network में आपने scope यहाँ बनाया, वो scope यहाँ भी आ जाएगा। जी, जी।
+VERGANK PANCHAL:  जी, जी।
+VERGANK PANCHAL:  पर उस case में आपको पहले उसके फिर clustering configure करनी पड़ेगी। दोनों servers की।
+VERGANK PANCHAL:  समझ गए? जी।
+VERGANK PANCHAL:  Failover हमारे पास एक chapter आता है, yes of course we can do that, और that is also a good suggestion कि हम दोनों को sync कर सकते हैं। लेकिन दोनों के case में आपको फिर पहले इनकी clustering करनी पड़ेगी, और clustering करने के बाद, yes of course आप network के अंदर दो या दो से ज्यादा servers भी implement कर सकते हैं।
+VERGANK PANCHAL:  लेकिन अगर आप clustering use नहीं करना चाहते, जैसा कि अभी हमने पढ़ी भी, तो हम बिना sync के कोई और तरीका जिसकी help से हम इसके साथ काम कर सकें? I am sorry, नहीं पता।
+VERGANK PANCHAL:  Okay। नहीं, मुझे याद नहीं आ रहा।
+VERGANK PANCHAL:  Sarfaraz जी?
+Sarfraj Ahmad:  जी सर, sorry, मैंने कुछ करा रहा था। जी सर, आपने क्या कहा था, question किया?
+VERGANK PANCHAL:  Question ये है सर, primary और secondary अगर हमें बनाना है, तो Khalid जी ने बोला था कि इनको sync कराओ। Sync मतलब failover cluster बनाना पड़ेगा। But अगर cluster अगर नहीं बना, तो क्या ये solution है कि ये दोनों server network के अंदर काम करें और एक server अगर down भी हो जाए, तो network में impact ना हो?
+Sarfraj Ahmad:  सर, load balance या hot start by भी करा सकते हैं?
+VERGANK PANCHAL:  Load balance कर सकते हैं या hot start by भी कर सकते हैं। Active-passive बना के।
+VERGANK PANCHAL:  हाँ, cluster बना के। अभी हम cluster नहीं बना रहे, बिना cluster के हम काम कर रहे हैं।
+VERGANK PANCHAL:  सर, तो क्या करेंगे?
+VERGANK PANCHAL:  मैं बताता हूँ। Microsoft कहता है कि आप by default, it is not a must, but आप by default एक काम कर सकते हैं, इनके अंदर AP20 rule use कर सकते हैं। 
+VERGANK PANCHAL: ठीक है? This is known as a golden rule। AP20 को हम golden rule बोलते हैं।
+VERGANK PANCHAL:  But this rule is not fixed। जैसे आपको 100 IP address चाहिए, तो आप क्या करोगे?
+VERGANK PANCHAL:  80 IP का scope आप DHCP server 01 में configure कर दो, और 20 IP का scope आप दूसरे secondary server में कर दो। इससे आपको फायदा क्या होगा?
+VERGANK PANCHAL:  कि अगर आपका एक server fail हो जाता है, you have the secondary server, yes of course network down तो जाएगा, लेकिन completely network नहीं down जाएगा। लेकिन this rule is not fixed।
+VERGANK PANCHAL:  आप change भी कर सकते हो, जरूरी नहीं है कि आपको AP20 use करना है। आप चाहें तो 70-30 कर सकते हो।
+VERGANK PANCHAL:  आप चाहो तो 60-40 कर लो। 
+VERGANK PANCHAL: ठीक है? आप चाहो तो 50-50 कर लो। यानी काम बढ़ जाएगा।
+VERGANK PANCHAL:  हाँ। मतलब आपका solution तो हो जाएगा।
+VERGANK PANCHAL:  आप वो use कर सकते हो, पहली चीज। दूसरी चीज, अगर आप यही golden rule use कर लें, तो I will suggest a option जिसमें आपका पूरा network भी down नहीं होगा, या कुछ भी network down नहीं होगा, impact नहीं आएगा, और सारी की सारी चीजें चलती रहेंगी, with the help of this rule as well।
+VERGANK PANCHAL:  कैसे? भाई, आपको Microsoft ने ये कहा है ना कि आप AP20 rule बना लो।
+VERGANK PANCHAL:  हम खुद का customize क्यों नहीं कर सकते? जैसे 100, मेरे पास answer है, 134 IP address की जरूरत है।
+VERGANK PANCHAL:  तो 134 का scope इसपे configure कर दो, और 134 का scope इसपे configure कर दो, या पूरा का पूरा range इसपे ले लो, और दूसरा range इसपे define कर लो। जैसे इस rule को रखते हैं side में, और थोड़ा सा अलग तरीके से खेलते हैं।
+VERGANK PANCHAL:  जैसे ये मेरा server 01, और this is the server 01। 
+VERGANK PANCHAL: ठीक है? तो इस server पे मैं क्या करता हूँ, एक range configure कर लेता हूँ, 192.168.0.0 ही कर लेते हैं, slash 24, ये पूरी range आपस में communicate करेगी।
+VERGANK PANCHAL:  इसी तरीके से मैं इस server पर आता हूँ, और इसपे एक range configure कर लेता हूँ, इसे बोलता हूँ 1.0। लेकिन इसमें मुझे एक help लेनी पड़ेगी, मुझे एक device लगाना पड़ेगा, and that device will know as a router.
+VERGANK PANCHAL:  Router तो वैसे भी company में लगेगा ही लगेगा। 
+VERGANK PANCHAL: ठीक है? तो उसकी कोई challenges नहीं आएँगी। तो आप अगर router use कर लोगे, router और router, both words are correct, तो आपको क्या करना होगा?
+VERGANK PANCHAL:  आपको router को connect करना होगा यहाँ, ऐसे। जैसे मैंने connect कर दिया, और इस network को भी इससे connect कर दिया।
+VERGANK PANCHAL:  तो अब जो भी traffic जाएगा, वो इसके through इससे communicate करेगा। तो कल को अगर आपका DHCP server 01 down हो जाता है, you have the DHCP server 02।
+VERGANK PANCHAL:  इसके through आपका DHCP server network में IP address provide करा सकता है, और आपका पूरा network भी down नहीं होगा, पूरा क्या, बिल्कुल भी नहीं। क्या बात है, भैया।
+VERGANK PANCHAL:  तो आप use कर सकते हो। या तीसरा एक तरीका है कि अगर आप subnet, मतलब router use नहीं करना चाहते हैं।
+VERGANK PANCHAL:  कुछ case में क्या होता है, company कहती है, नहीं नहीं, हमारा router का budget नहीं है, या we don't want to use it। तो आप subnet में DLS या CIDR, जिसे हम बोलते हैं, छेड़खानी कर सकते हैं subnet के साथ।
+VERGANK PANCHAL:  आप इसको कर दो network ID को 23। 23 यहाँ पर भी, और 23 यहाँ पर भी।
+VERGANK PANCHAL:  तो आपको जरूरत नहीं पड़ेगी। और ये दोनों range आपस में communicate करेंगे।
+VERGANK PANCHAL:  इसका मतलब क्या, मेरा subnet mask change हो जाएगा? दोनों जगह पर मैं subnet mask दूँगा, 255.255.255.254 से।
+VERGANK PANCHAL:  बहुत सारा डाटा है। 
+VERGANK PANCHAL: ठीक है? अब मुझे router की भी जरूरत पड़ेगी। तो इस range में, और इस range में, मैं ये subnet mask दे देता हूँ, बिना router के, ये communicate करेगा।
+VERGANK PANCHAL:  Right? तो भी आप कर सकते हैं।
+VERGANK PANCHAL:  और वही AP20 rule, जैसे उन्होंने suggest किया, हमने वही follow किया। हमने AP20 नहीं रखा, हमने 100-100 कर दिया।
+VERGANK PANCHAL:  सही, सही, सही। भाई, हमारा AP down हो जाएगा, तो भी ये चल रहा है।
+VERGANK PANCHAL:  Right? तो।
+VERGANK PANCHAL:  चीजें हैं। Clear है, सर?
+VERGANK PANCHAL:  तो you can get with this AP20 rule, and हम network के अंदर अपने DHCP को, failover में हमने अभी configure नहीं किया है, तो हम इसको use कर सकते हैं। Failover cluster को in future we will see, जब हम अपना failover cluster, यानी कि clustering पढ़ रहे होंगे Windows के अंदर, तो मैं उस time पे आपको failover cluster दिखाऊँगा।
+VERGANK PANCHAL:  अभी नहीं। Right?
+VERGANK PANCHAL:  So this failover clustering हम कैसे configure करते हैं, that will be part में, और in future जब हम failover cluster कर रहे होंगे, clustering का chapter आएगा, तो मैं आपको उस time पे दिखाऊँगा। Right?
+VERGANK PANCHAL:  सर, सर, इसमें इतना time down रहेगा network। इसमें down नहीं रहेगा।
+VERGANK PANCHAL:  नहीं, मेरी, मेरी, मेरी, मैंने, मेरा network connect है 0.10.10 पर। हाँ।
+VERGANK PANCHAL:  Server down हो गया 0.1। जो आपका 0.0.0.0, तो उसको 15 सेकंड में थोड़ा time लगेगा।
+VERGANK PANCHAL:  Yes, yes, सर, 15 सेकंड का time लगता है। But इसमें कुछ चीजें, नहीं, इसमें कुछ-कुछ चीजें हैं।
+VERGANK PANCHAL:  अब आप ये देखो कि आपने कहा कि आपका server down हो गया। तो क्या आपका impact पड़ता है, किस case में आपका server down होगा?
+VERGANK PANCHAL:  ये जरा पहले चीजें, इसको reason को समझते हैं। So let's suppose कि आपकी सुबह shift start होती है 10 बजे।
+VERGANK PANCHAL:  Server, for an example, 11:30 बजे crash हो गया। तो जब 11:30 बजे crash हुआ दिन के अंदर, तो 11:30 तक almost सारे network devices, जो dynamically रोज आमतौर पर IP address लेते हैं, वो DHCP से IP address ले चुके होंगे।
+VERGANK PANCHAL:  तो for a day, at least for a day, अभी उसपे भी हम बात करेंगे, क्या lease period होता है। So for a day, वो IP address अब आपको allot हो गया, अब DHCP server ना भी काम कर रहा हो, तो भी कोई दिक्कत नहीं आएगी।
+VERGANK PANCHAL:  दिक्कत केवल उन devices को आएगी, जो network में नए आए। यानी कि उन employees के लिए, जो network में आज late पहुँचे, 11:30 बजे के बाद पहुँचे।
+VERGANK PANCHAL:  अब वो अपने network में जब अपने router, अपने devices को connect कर रहे हैं, उनके devices as usually connect होंगे। अब मेरी इस server पर ना जाकर SPS जाएगी, तो आपके network में किसी तरीके का कोई impact नहीं आएगा।
+VERGANK PANCHAL:  लेकिन दूसरी चीज, आप कहते हो, नहीं नहीं सर, मेरी shift तो 10 बजे start हो गई, 10 बजे ये server crash हो गया। तो query इसपे ना जाकर इसपे जाएगी।
+VERGANK PANCHAL:  भाई, भाई।
+VERGANK PANCHAL:  तो ऐसे case में आपका network वैसे down नहीं हो रहा। 0.1 का running में।
+VERGANK PANCHAL:  हाँ, हाँ। अगर 0.1.0 से चल गया, और अब ये server down हो गया, for a day you are having that idea।
+VERGANK PANCHAL:  आपका IP change नहीं होगा, वो आपके पास reserved है। And in the meantime, आपके पास time है, आप इसे restore भी कर सकते हैं।
+VERGANK PANCHAL:  तो हम देखेंगे restore कैसे करना है, वो भी सही चीज है। 
+VERGANK PANCHAL: ठीक है। ठीक है? 
+VERGANK PANCHAL: ठीक है। Thank you. So इस तरीके से हम आमतौर पे DHCP server company के अंदर easily configure कर सकते हैं, in a simple way।
+VERGANK PANCHAL:  And जैसा कि हम लोगों ने अभी पढ़ा, आज ये दो parts में भी configure हो सकता है, with failover cluster and without failover cluster। तो अभी हम लोगों ने जो देखा है, या देखेंगे आज अभी lab में, this is the without failover cluster। 
+VERGANK PANCHAL: ठीक है? सर, लगता है आपने industry में खूब काम किया है।
+VERGANK PANCHAL:  कोशिश कर रहे हैं, काम कर रहे हैं। जबरदस्त।
+VERGANK PANCHAL:  Great। Full concept।
+VERGANK PANCHAL:  आपको अगर मैं बात करूँ, server admin अगर आपका role है, और आपको किसी company का infrastructure समझना है, तो DNS होना कैसी चीज है? दो servers अटके, आप पहले उनकी detail निकालो, कि उसमें हो क्या रहा है।
+VERGANK PANCHAL:  फिर आप अपनी query लिख के KT लो, यानी कि knowledge transfer लो, या जो आपका process चल रहा है company में project समझने के लिए, फिर आप समझो। क्योंकि DHCP server आपका 90% company का infrastructure design पता लगा के दिखा देता है, कि ये है ये चीज।
+VERGANK PANCHAL:  हो गया, हो गया। क्योंकि अब आपको, जैसे आपको किसी से पूछना है, भाई हमारे यहाँ कौन-कौन से department हैं, कोई जरूरत नहीं है।
+VERGANK PANCHAL:  DHCP से पूछना पता लग जाएगा, कि भाई ये सब, ये सब, ये सब चल रहा है, क्योंकि उसमें department का नाम ना लिखे हो, उसमें आपको VLAN ID या VLAN number या departmental wise कुछ तो दिखाई देगा। आज अभी हम ये project करेंगे, उसमें देख के पता लग जाएगा।
+VERGANK PANCHAL:  फिर उसे आप अपने roughly paper पे note down करके रख लो, कि भाई मैंने ये बना लिया, और ये हमारा कुछ ऐसा चल रहा है। तो जब आपको information दी जा रही होगी, company के बारे में knowledge दी जा रही होगी, आपको reverse KT मिलती होगी, उस project पे या company के अंदर काम करने के लिए, आप देखो, आपको query admin वाली ही जाएगी उसके पास।
+VERGANK PANCHAL:  ये नहीं जाएगा कि यार हमारे कितने department हैं, अभी क्या चल रहा है, हमारा gateway क्या है, हमारा कुछ नहीं। आधे-आधे query आपको DHCP में clear हो जाएगी।
+VERGANK PANCHAL:  कुछ बचती है वो DNS में जाते हो, DNS के अंदर आपको basic ID, ID आती है आपकी resource report। हाँ, वो अलग-अलग है, resource report से आप ये identify नहीं कर सकते कि कौन सा server क्या है, but ज्यादातर identify हो जाती है।
+VERGANK PANCHAL:  जैसे DHCP वाले हैं, तो उनको आगे आपने DHCP पूरा लिख दिया, DNS वाले हैं, तो उन्होंने NS लिख दिया, NS solver बन गया, या कुछ code में बना दिया, that would be possible। Fingerprints मिल जाते हैं।
+VERGANK PANCHAL:  हाँ, basic ID आपको मिल जाता है, लेकिन on a level आपको detailing मिल जाती है, और वहाँ से देख के ये भी पता लग जाता है कि आपके infrastructure के अंदर ज्यादातर कितने servers हैं। तो वो भी एक ID आती है।
+VERGANK PANCHAL:  जबरदस्त। बहुत-बहुत शुक्रिया, सर।
+VERGANK PANCHAL:  Very, very nice। So अभी हम क्या कर रहे हैं, Windows Server 2025 पे अभी हम बैठे हैं, और 22 भी हमारे पास है।
+VERGANK PANCHAL:  वैसे DHCP server अगर हमें configure करना है, तो किसी भी server का आप configure कर सकते हैं, such as, कोई issue नहीं है। मैं फिलहाल के लिए इन दोनों servers की, 22 की और 25 की, दोनों की setting last class में ये bridge थी, मैं इसे post-only कर रहा हूँ।
+VERGANK PANCHAL:  आज की, आज की, आज की। दोनों की post-only कर देता हूँ। 
+VERGANK PANCHAL: ठीक है? ठीक है, सर। तो दोनों IP मैंने post-only कर दिया।
+VERGANK PANCHAL:  22 पे configure करना है या 25 पे, किसी पे भी कर सकते हैं, steps are same। 
+VERGANK PANCHAL: ठीक है? आप 19, 22, 25, किसी पे भी करें, अभी कोई changes नहीं हैं DHCP के अंदर लेकर। और DHCP पे भी हमारा ऐसा नहीं है कि theoretical section is completed।
+VERGANK PANCHAL:  So अभी lab में हम आए हैं, तो lab में आने का मतलब ये है कि मैं basic चीजें जितनी अभी दिखाई हैं, आपने पहले configure की हैं, फिर उसमें हम आगे चलेंगे। So, but एक चीज है कि जब आप DHCP server बना रहे होंगे, तो yes, of course, एक बड़ा basic सा question है कि भाई DHCP server बना रहे हो, तो DHCP server की requirement क्या होगी?
+VERGANK PANCHAL:  Right? तो requirement on click करेंगे, requirement of DHCP।
+VERGANK PANCHAL:  So किस तरीके से हम DHCP server बना सकते हैं? आप DHCP server किसी भी server OS को बना सकते हो।
+VERGANK PANCHAL:  आप DHCP server किसी भी L2 या L3 switch को भी बना सकते हो।
+VERGANK PANCHAL:  और वो जो switch है, manageable होना चाहिए।
+VERGANK PANCHAL:  ऐसा नहीं है कि non-manageable switch लाकर आपने L2 कह दिया कि allowed switch बन गई। Manageable switch, ठीक है?
+VERGANK PANCHAL:  So L2, L3 आपके पास manageable switch हैं, आप उसको भी DHCP service को configure कर सकते हो। आप router को भी as a DHCP server बना सकते हो।
+VERGANK PANCHAL:  Choice is yours कि आपको किसको बनाना है। क्योंकि हम Windows की classes पढ़ रहे हैं, तो हम server पे बात करेंगे, और server OS के अंदर हम लोग जो use कर रहे हैं, वो, क्योंकि Windows की training चल रही है, तो Windows पे हम बात करेंगे।
+VERGANK PANCHAL:  But अगर चाहें तो English में भी आप बना सकते हो। तो अभी हम Windows में बात कर रहे हैं।
+VERGANK PANCHAL:  दूसरी requirement आपको क्या चाहिए? जिस server को आप DHCP बना रहे हो, उस server पर आपको manually IP address assign करना पड़ेगा, यानी कि static IP address configure करना पड़ेगा।
+VERGANK PANCHAL:  For an example, जैसे मेरा IP address है 192.168.0.14, जिस machine को IP दिया हुआ है, उसका IP 103 है। 
+VERGANK PANCHAL: ठीक है? हमने 101, 102, 103 configure किया था previously आपका। तो Windows Server 2025 को अगर हम DHCP बना रहे हैं, तो इसका IP 103 है। 
+VERGANK PANCHAL: ठीक है? तो wise address यहाँ लिख लिया। And दूसरा, तीसरा, हमें क्या requirement है?
+VERGANK PANCHAL:  आपका gateway IP क्या है? ये आपको पता होना चाहिए।
+VERGANK PANCHAL:  So जो भी आपका gateway है, वो आप बता दो। For an example, अभी हम मान लेते हैं 0.1.168.0.1, हम अपना gateway मान लेते हैं for an example।
+VERGANK PANCHAL:  फिर हमें हमारा DNS का IP भी पता होना चाहिए, कि हमारा DNS server का IP क्या है। अगर आपके पास एक ही DNS server है, यानी कि primary या जो भी है, एक ही server चल रहा है, तो उसकी detail?
+VERGANK PANCHAL:  दो हैं, तो दोनों की detail। Multiple हैं, तो multiple की detail।
+VERGANK PANCHAL:  तो जितने भी DNS server हैं, सबकी IP address detail आपको दे दो। So 192.168.0.102 and 103।
+VERGANK PANCHAL:  फिलहाल के लिए हम 103 मान के चलते हैं कि हमारा DNS server है। 
+VERGANK PANCHAL: ठीक है? ये हमें detail देनी पड़ेगी। Then हमें detail देनी पड़ेगी हमारे domain की, कि हमारा domain name क्या है।
+VERGANK PANCHAL:  तो हमें वो बताना पड़ेगा, DHCP जब कभी IP assign करेगा, तो client को ये भी बता देगा कि हमारे domain का नाम क्या है। तो हमें आसानी रहेगी। 
+VERGANK PANCHAL: ठीक है? इसके अलावा, अगर आप NTP बनाते हो, that would be the additional। So NTP could be additional।
+VERGANK PANCHAL:  ये requirement नहीं आता। 
+VERGANK PANCHAL: ठीक है? तो basically आप ये requirement fulfill करनी पड़ेगी। But एक requirement जो सबसे बड़ी है, हमने अभी mention नहीं करी, आपको चाहिए IP range।
+VERGANK PANCHAL:  जो हमें distribute करनी है। तो ये कौन देगा?
+VERGANK PANCHAL:  ये information हमें मिलेगी हमारे network, ये network team बताएगी कि क्या IP address range हमें देनी है। तो हमें अगर इस तरीके की, आमतौर पे जब server build कर रहे होते हैं, तो हमारे पास company के अंदर change बनती है, और change के अंदर हमारे पास ये request generate होकर आती है।
+VERGANK PANCHAL:  और हालांकि उसके अंदर network team already requirement fulfill करके रखती है, बता के रखती है कि ये IP address range आपको distribute करनी है। लेकिन अगर कोई missing है, तो in that case, what you will have to do, आपको अगर वो missing है, तो आपको email भेजनी होगी network team को, वो change number जरूर mention करें, कि I got this change number, and in this change I identified the IP range for this subnet or your VLAN।
+VERGANK PANCHAL:  तो आप उनको mail भेजेंगे, और वो mail को आप attach करके, आप अपने task के अंदर mail को attach कर देंगे। इससे benefit आपका ये होगा कि कल को अगर change delay हो जाए, क्योंकि कई बार change के अंदर time लिया होता है, कि भाई आपको, let's suppose, आज 5 तारीख है, तो 5 तारीख को ये task आपका 7 बजे हो जाना चाहिए।
+VERGANK PANCHAL:  और 6:30 बजे तक आपने find out किया कि यार मेरे पास network team वाले response ही नहीं कर रहे। Might be they are busy in their work, but they are busy, हम लोग भी तो busy हैं।
+VERGANK PANCHAL:  तो ऐसे case में अगर आपने, सर, अभी तक कोई action नहीं लिया, तो हम फंस जाएंगे। हम, मतलब, हम server team फंस जाएंगे, क्योंकि हम लोगों ने, company को ये लगेगा कि हमने उसको कोई action ही नहीं दिया।
+VERGANK PANCHAL:  और हम 6:30 बजे जबरदस्ती network team को हिला के पूछ रहे हैं कि भाई हमें इसके बारे में बताओ, क्या IP address range है। तो अगर आपने ये change task आपके पास 2 दिन पहले आ गया होता, या 3 दिन पहले आ गया होता, क्योंकि अक्सर इस तरीके के task 2 दिन, 3 दिन, 1 दिन पहले हमारे पास आ जाता।
+VERGANK PANCHAL:  तो जब आ जाता है, और उसमें कुछ missing है, immediately you will have to take a email, आप email भेजो, email भेज के उस email को आप attachment में लगा दो, until unless you are not getting any update। Update आ गया है, आपको क्या configure करना है, yes, of course, आप वो task को close कर सकते हो।
+VERGANK PANCHAL:  Otherwise, आपके पास project proof होगा, आप बोलोगे कि भाई ये मैंने network team को mail भेजा था, मेरे पास कोई update नहीं आया, जिसकी वजह से मेरा SLA breach हुआ। So network team would be responsible for that task।
+VERGANK PANCHAL:  वो आपकी वजह से delay नहीं हुआ, network team की वजह से हुआ। लेकिन अगर आपने कोई भी इस तरीके का work नहीं किया, या आप 6:30 बजे बैठ के, या 7:30 बजे बैठ के, आप mail भेज रहे हो, और वो लगा रहे हो, that would not be acceptable।
+VERGANK PANCHAL:  वो होगा ही नहीं, क्योंकि 2 दिन पहले अगर आपके पास task आया था, तो आपने पहले delay में change कर दिया। 
+VERGANK PANCHAL: ठीक है? ये back-to-recent में compliance के अंदर कर देते हैं। 
+VERGANK PANCHAL: ठीक है? So IP range आपका network team बताएगी। और वैसे तो ये सारी की सारी information जितनी भी हमने mention करी है, network team ने ही नहीं बताई।
+VERGANK PANCHAL:  तो अब हम क्या करते हैं, अपने DHCP server पे चलते हैं, और DHCP server के अंदर configure करते हैं configuration। So सबसे पहले, guys क्योंकि हम Windows server use कर रहे हैं, but फिर भी एक बार recording session के अंदर verify कर लेते हैं, क्या-क्या चीजें use कर रहे हैं।
+VERGANK PANCHAL:  So मैं start पे आता हूँ, और यहाँ पर, या run में आता हूँ, right click करके run। और यहाँ type करता हूँ command win run, and check करता हूँ मैं क्या server use कर रहा हूँ।
+VERGANK PANCHAL:  So right line पे मैं use कर रहा हूँ Windows Server OS, Windows Server 2025, datacenter edition है, और ये 24H2 है। Right?
+VERGANK PANCHAL:  25H2 नहीं है, ना 26H2 है। तो ये 24H2 है, no issues।
+VERGANK PANCHAL:  Apart from that, इस server को मुझे IP address चाहिए। So IP address हम यहाँ configure कर देते हैं।
+VERGANK PANCHAL:  अच्छा, एक हमने requirement pass कर दी अभी भी।
+VERGANK PANCHAL:  हमें admin access चाहिए server पर।
+VERGANK PANCHAL:  तभी तो deploy कर पाएंगे। अगर हमारे पास access नहीं होगी, तो हम deploy नहीं कर पाएंगे।
+VERGANK PANCHAL:  So हमें IP address चाहिए, तो admin access हमने already server के administrator से lock किया हुआ है। Right?
+VERGANK PANCHAL:  तो it is fine. Now, change adapter setting।
+VERGANK PANCHAL:  एक बार IP address check कर लेते हैं, दोनों का, एक disable। So जो आपने enable किया हुआ है, उसका IP address check कर लेते हैं।
+VERGANK PANCHAL:  IP address 4, हमने दिया हुआ है, 192.168.0.14। 
+VERGANK PANCHAL: ठीक है? Alternate में हमने primary का address दिया हुआ है, no issues। अभी के लिए हम इसे रहने देते हैं, but हमने 103 भी लिया हुआ है।
+VERGANK PANCHAL:  Fit and fine. Yes, चलते हैं।
+VERGANK PANCHAL:  Close। Close करने के बाद आप आ जाओ server manager की console में।
+VERGANK PANCHAL:  तो जब आप server manager की console में आएंगे, यहाँ पर आपने click करना है add VLAN feature। जब कभी भी कोई भी नया router install करना है, आपने AC click करके आना होगा।
+VERGANK PANCHAL:  Next। DNS के लिए आ गए, अभी हमने AC add किया।
+VERGANK PANCHAL:  And ये हमारा server का नाम, server का IP, server OS, सारी चीजें correct हैं। काफी सारे role हैं।
+VERGANK PANCHAL:  Role में select करेंगे DHCP server। आप ये select कर लो।
+VERGANK PANCHAL:  And next। अच्छा, अभी हमने इसे install नहीं किया।
+VERGANK PANCHAL:  Install से पहले server के भी हम services check कर लेते हैं कि इस server के भी क्या DHCP के नाम पर DHCP client की services दिख रही हैं, या DHCP server की दिख रही हैं।
+VERGANK PANCHAL:  So यहाँ अगर check करें, कोई नाम पर हमें client server नहीं मिल रहा अभी।
+VERGANK PANCHAL:  Server आएगा जब role install हो जाएगा। ओह, अच्छा।
+VERGANK PANCHAL:  Sorry, मैं DNS देख रहा था, sorry। So DHCP हमारे पास अभी है नहीं।
+VERGANK PANCHAL:  So चलते हैं आगे। Next।
+VERGANK PANCHAL:  DHCP server के role को deploy करने के लिए भी आपको server के restart की जरूरत नहीं है। But अगर आपके पास इस तरीके की activity कर रहे हो, I will suggest कि आप server के reboot का approval लेके रखें।
+VERGANK PANCHAL:  क्योंकि अगर server पे आपने patching की है, और उसके बाद भी server reboot नहीं हुआ है, तो 100% है आपका server reboot मांगेगा ही मांगेगा। तो requirement में आप ये point mention कर सकते हैं।
+VERGANK PANCHAL:  क्या? Restart।
+VERGANK PANCHAL:  Server reboot is optional, but mandatory। एक approval for reboot। 
+VERGANK PANCHAL: ठीक है? कल को अगर patch हुआ है, तो server reboot होगा ही होगा। जैसे Thursday वाले update team ने, या patch team ने patch किया था।
+VERGANK PANCHAL:  आज हमारे पास task आया है कि कुछ हमने DHCP configure करना है। तो DHCP role install करने लगे, तो install करने वाले server पे क्योंकि patch भी हुआ था, तब restart नहीं किया था, तो आज होगा वो।
+VERGANK PANCHAL:  इसलिए आपके पास reboot का approval भी होना चाहिए। तो सर, ये ध्यान रखना पड़ेगा हमें।
+VERGANK PANCHAL:  So this is our also responsibility। ये नहीं है कि हम फिर patching team से पूछें, या जो भी आपको देखना है, आप internally फिर आपको देखना पड़ेगा। 
+VERGANK PANCHAL: ठीक है सर? Clear। तो ये चीजें हमें अक्सर ध्यान रखनी पड़ती हैं।
+VERGANK PANCHAL:  तो फिलहाल के लिए मैं अभी ये check लगा लेता हूँ। हालांकि ये restart नहीं लेगा, क्योंकि server पे किसी तरीके की कोई patching नहीं हुई है।
+VERGANK PANCHAL:  ये तो काफी सारी टीमें involve हो जाती हैं। Yes.
+VERGANK PANCHAL:  Windows Server 2025 time लगाता है ज्यादा। जी सर, मेरे यहाँ ये बड़ा slow चल रहा है।
+VERGANK PANCHAL:  19 और अगर 22 में कर रहे होते, तो अब तक install भी हो चुका होता। जी।
+VERGANK PANCHAL:  मेरे सर पहले अच्छे चल रहे थे तीनों, अभी थोड़े slow हो गए। पता नहीं क्यों।
+VERGANK PANCHAL:  Update नहीं हुई सर Windows। अभी update नहीं किया सर, वो आपने मना किया था, तो नहीं किया था वो।
+VERGANK PANCHAL:  उसे ना host-only पे ही चलाओ, बेस्ट है। Host-only पे update हो जाएगा।
+VERGANK PANCHAL:  ओह, अच्छा। अगर bridge पे रख के चलाओगे, तो वो आज नहीं तो कल update मांग ही लेगा।
+VERGANK PANCHAL:  अच्छा, अच्छा। 
+VERGANK PANCHAL: ठीक है। सही। Host-only कर देता हूँ फिर।
+VERGANK PANCHAL:  क्योंकि आप चलाते हो ना रोज। मैं चलाता हूँ weekly, weekly, weekly।
+VERGANK PANCHAL:  हालांकि backend पे भी update हो सकते हैं। लेकिन मेरे पास इसलिए एक और image रखी है, copy करके मैं फिर दोबारा paste करके चला लूँगा।
+VERGANK PANCHAL:  आपका machine सही चल रहा है, मेरा ही नहीं चल रहा है। तो ऐसा नहीं है।
+VERGANK PANCHAL:  Machine अगर मैं भी रोज चलाऊँगा, तो मेरे को भी issue करेगा। अच्छा।
+VERGANK PANCHAL:  अब ये छोटी-छोटी बातें पता ही नहीं हैं। नहीं, इसलिए पता है।
+VERGANK PANCHAL:  हाँ, regular जब use करेंगे, आपको पता लग जाएगा। And अभी recently मैंने एक blog बनाया था, datacenter से related।
+VERGANK PANCHAL:  क्योंकि datacenter cloud आने के बाद क्या impact आ रहा है, क्या compliantry खत्म होते जा रही है, क्या चल रही है। कुछ उससे related, I believe आप में से काफी सारे teammates ने देखा भी होगा।
+VERGANK PANCHAL:  But अगर नहीं देखा है, तो अभी मैं आज की class के अंदर दोबारा उसका link share कर दूँगा आप सभी के साथ। I will suggest कि एक बार आप उसे go through कर लें।
+VERGANK PANCHAL:  And once you find कि ठीक है, तो like कर सकते हैं। कुछ suggestion है तो आप मुझे या तो YouTube के portal पे ही comment कर सकते हैं कि भाई, suggestion है तो suggestion दे सकते हैं।
+VERGANK PANCHAL:  नहीं तो one-on-one WhatsApp पे भी share कर सकते हैं। 
+VERGANK PANCHAL: ठीक है? तो अभी datacenter के comment में आपको काफी सारी और videos भी मिलेंगी। But इस week actually मैं Nutanix के कुछ project पे work की वजह से busy था।
+VERGANK PANCHAL:  But अभी कुछ और भी pipeline में है कि datacenter में backend में हम लोगों की क्या activities होती हैं, क्या roles होते हैं। अक्सर हम एक चीज सुनते हैं कि, यार, बम फट गया।
+VERGANK PANCHAL:  तो बम फट गया का मतलब datacenter के अंदर कुछ इस तरीके का critical task आ गया। P1 आना।
+VERGANK PANCHAL:  बम फटना मतलब हमारा IT industry के अंदर होता है P1 आना। P2 आना is also kind of bump।
+VERGANK PANCHAL:  वो आता है कि बम आ गया हमारे यहाँ, फटा नहीं, गिरा नहीं। अभी just गिरा है, फटा नहीं।
+VERGANK PANCHAL:  लेकिन P1 आना मतलब बम फट गया। तो अब हमने उसे बचाना है।
+VERGANK PANCHAL:  क्योंकि उसके अंदर कई बार ऐसा भी होता है, depend करता है case to case, vary भी करता है। कई बार even इस तरीके का भी आ जाता है कि manager किसी, जिसके नाम पे especially, उसकी नौकरी तक खा जाता है।
+VERGANK PANCHAL:  Depend case to case होता है। ऐसा नहीं है कि हर case में P1 आ गया तो उस time पे मैं आने के लिए बोला, मैं तो फ्री हूँ, मैं तो बाहर गया था ये करने के लिए।
+VERGANK PANCHAL:  नहीं। करने की भी जरूरत नहीं है।
+VERGANK PANCHAL:  Depend करता है case to case। अगर हमने सही-sही solutions लिए हैं, doesn't matter उसका solution नहीं है।
+VERGANK PANCHAL:  But उसपे क्या-क्या हम update कर रहे हैं, वो अगर हमने ले लिया, checklist कर ली, follow, तो that would be fine। 
+VERGANK PANCHAL: ठीक है? कुछ हो जाएगा। सर, एक बात आ रही थी ज़हन में, suggestion के ऊपर।
+VERGANK PANCHAL:  जी। अभी datacenter से मुतालिक, अगर आप इसपे अगर serious हो, अभी बैठे-बैठे दिमाग में आया है।
+VERGANK PANCHAL:  فرض करें मैंने datacenter बनाना है अपना। तो अगर आप mini datacenters या public datacenter जो कहलाते हैं, इसका concept देंगे ना, तो बहुत— Actually datacenter की मेरी लगभग सर अभी 7-8 videos हैं।
+VERGANK PANCHAL:  अच्छा, अच्छा। और उसके अंदर अभी जो most probably आपको Tuesday में वो देखने को मिलेंगे, अभी next video मैंने session लगाया हुआ है, वो मैंने share कर चुका हूँ YouTube पे।
+VERGANK PANCHAL:  अच्छा। So उसपे ये भी discuss किया है कि server room, क्या server room को ही datacenter बोल सकते हैं, या server room अलग होता है और datacenter अलग होता है।
+VERGANK PANCHAL:  इस तरीके की भी मैंने काम किए। Tier क्या होता है?
+VERGANK PANCHAL:  Tier 1, Tier 2, Tier 3 जैसी चीजें। ये क्या होती हैं?
+VERGANK PANCHAL:  मैंने काफी तरीके की उसमें कोशिश की है। और इसलिए मैंने वो series बनाई कि datacenter is not a small talk।
+VERGANK PANCHAL:  तो अगर मैं उसपे 3-4 घंटे भी बैठूँगा, तो बैठ के बात कर सकता हूँ। और फिर 3-4 घंटे बाद अगर उस session को देखूँगा, तो फिर भी उसके बाद मैं या आप लोग बोल देंगे, मेरे को कमियां निकाल कर बता देंगे, या मैं खुद भी निकाल लूँगा कि ये-ये चीजें miss हो गईं।
+VERGANK PANCHAL:  तो miss न हो, इसलिए मैंने उसपे कुछ 6-7 videos का series बनाया है। तो अभी काम चल रहा है।
+VERGANK PANCHAL:  कुछ मैं already बना चुका हूँ। एक अभी बना के publish हो गई।
+VERGANK PANCHAL:  एक already बना चुका हूँ, अभी Tuesday को आ रही है। और बाकी 6-8 वीडियो हैं।
+VERGANK PANCHAL:  सही। सही।
+VERGANK PANCHAL:  जबरदस्त सर। ऐसे ही, चूँकि अब, अब, अब, अब, अब, अब, अब, अब, अब, फर्ज़ कर लें सर, मैं ले आता हूँ 4 servers।
+VERGANK PANCHAL:  तो अब मैंने अगर service देनी है, तो हाँ भाई, आप कैसे खड़े हो जाएँगे? तो बहुत सारे लोगों के पास जो है ना, एक अच्छा सा, एक बहुत बड़ा सा वो आ जाएगा, आप दे देंगे उनको, दिमाग दे देंगे।
+VERGANK PANCHAL:  जी, जी, जी।
+VERGANK PANCHAL:  चलो भाई, अगला सवाल। अगला सवाल 2025 के configure करने का।
+VERGANK PANCHAL:  बहुत देर लगा। इतने दिन में हम DHCP configure करना चालू कर देते, तब तक तो।
+VERGANK PANCHAL:  ये भी part of the learning है ना सर। मैं, मैं, वो पता ही है सर, ये टाइम लगाता है।
+VERGANK PANCHAL:  सही, सही। Physical server भी बढ़िया चलता है।
+VERGANK PANCHAL:  नहीं, नहीं, यानी कि part of the learning हमारे लिए है कि भाई, चीजें टाइम लगाती हैं, ये मैं कहना चाह रहा हूँ। VMware पे ये सही चलता है, workstation पे ही इसे challenges आते हैं।
+VERGANK PANCHAL:  सर, अगर जब तक ये नहीं हो रहा, तो थोड़ा सा एक सवाल कर लूँ और? हाँ, हाँ, बिल्कुल सर।
+VERGANK PANCHAL:  वो जो आपने पीछे लफ्ज़ इस्तेमाल किए ना, L1, L3 जो switches हैं, और फिर उसको manageable कहा। तो मेरा background IT का नहीं है ना, तो सर, थोड़ा सा ऊपर से गुजर गया।
+VERGANK PANCHAL:  तो अगर आप इस टाइम बताना पसंद करें, तो बड़ी मेहरबानी। हाँ, हाँ।
+VERGANK PANCHAL:  सरफराज जी भी हमारे already technical person हैं, और IT background रखते हैं, बहुत अच्छा। So सरफराज जी के साथ शायद, सर, कितने?
+VERGANK PANCHAL:  3 साल हो गए सर? 3 साल पहले हम लोगों ने VMware का patch किया था क्या?
+VERGANK PANCHAL:  4 साल? जी सर, 2023।
+VERGANK PANCHAL:  2023 में किया था। जी, 3 साल हो गए सर।
+VERGANK PANCHAL:  ये already networking में माहिर हैं। जिस तरीके से मैं भी projects लेके काम करता हूँ, इस तरीके से ये खुद के भी अपने projects लेके काम करते हैं।
+VERGANK PANCHAL:  So I believe कि आप इन्हें भी परेशान कर सकते हैं, मेरी अपेक्षा। अच्छा, सही है सर।
+VERGANK PANCHAL:  तो आप कुछ suggest करना चाहेंगे L2, L3 switches के बारे में? Regarding?
+VERGANK PANCHAL:  मैंने question-question सुना रहे थे, भैया। L2, L3 switches के differences क्या हैं, and manageable, non-manageable switches क्या होते हैं?
+Sarfraj Ahmad:  सर, आप मेरी तरफ क्यों देख रहे हैं?
+Sarfraj Ahmad:  मैं, मैं, मैं अगर मैं teacher थोड़ी बन रहा हूँ। मैं तो question करूँगा।
+Sarfraj Ahmad:  मैं, मैं, मैं।
+VERGANK PANCHAL:  आपका question भेजने का, देखो, दो reason हैं।
+VERGANK PANCHAL:  पहला reason तो ये कि सरफराज जी answer कर देंगे, मैं पढ़ाने से बच जाऊँगा, कम पढ़ाऊँगा। दूसरा reason ये कि अगर सरफराज जी को पता है, और वो बता रहे हैं, तो like, I believe कि आप दोनों की bonding बहुत अच्छी हो जाएगी।
+VERGANK PANCHAL:  आपकी bonding ये है कि मैं दूसरों को explain कर रहा हूँ, तो मैं चीजें बहुत अच्छे से समझा पाऊँगा। इसके अलावा, Khalid Khan को या Nandini को भी पता लग जाएगा कि अली पर वर्तमान को नहीं, सरफराज जी को भी परेशान किया जा सकता है।
+VERGANK PANCHAL:  और तीसरा, knowledge भी बाँटोगे, उतनी बढ़ेगी। So that's the reason।
+VERGANK PANCHAL:  सर, एक सेकंड। मैं, मैं, मैं कुछ— जी, जी।
+VERGANK PANCHAL:  सरफराज, मैं कुछ share करूँ? जी सर, जी सर।
+VERGANK PANCHAL:  जी, जी, सर। आप अपनी बात مکمل करें, माफ़ी चाहता हूँ।
+VERGANK PANCHAL:  चलिए, चलिए, आप अपनी बात तो बोलिए।
+Sarfraj Ahmad:  मैंने, मैं, मैं तो medical master किया, तो मेरे घर वालों ने कहा, PhD कर लो, पढ़ा लो। मैंने कहा, मैं सब काम कर सकता हूँ, बच्चों का, बच्चों का future नहीं बिगाड़ूँगा।
+Sarfraj Ahmad:  मुझे पढ़ाया ही नहीं जाता। लेकिन कई बार switches के तो, तो, तो, मेरे, मेरे, जो मेरी knowledge है, L2 switch, आपका data, data, data के अंदर आपका काम करता है, और L3 networking के अंदर आपका काम करता है।
+VERGANK PANCHAL:  सही।
+Sarfraj Ahmad:  अच्छा, एक MAC address पे काम कर रहा है, एक IP address पे काम कर रहा है। और 90% L3 switch, sorry, 100% switch L2 manageable है। अब L2 भी manageable है, लेकिन same way में manageable है।
+Sarfraj Ahmad:  100% नहीं।
+VERGANK PANCHAL:  जी।
+Sarfraj Ahmad:  Manageable में आपको VLAN चाहिए, access point, access port बनाते हैं, port बनाते हैं। बना होता है L2 में भी, सर। ऐसा नहीं है कि नहीं बना सकते, लेकिन, लेकिन सब, सभी में नहीं है।
+Sarfraj Ahmad:  L2 ज्यादा।
+VERGANK PANCHAL:  जी, जी। So आज, आज, आज, आज, आज, आज, आज, आज, आप जो कह रहे हो, देखो, कितनी अच्छी-अच्छी चीजें बता रहे हो आप। सर, मैं, मैं, मैं, मैं, मैं, मैं, मैं, मैं ये बात, ये बात, example ले लिया।
+VERGANK PANCHAL:  नहीं, नहीं, आपने सब बताया, माशाल्लाह।
+Sarfraj Ahmad:  तो, तो, तो, मैंने, मैंने, मुझसे बिल्कुल clear कहा गया कि भाई, PhD करो। आपने MSc की है mathematics में, तो भाई, करो।
+VERGANK PANCHAL:  जी, जी। अब पढ़ाओ। मैंने कहा, मैं, मैं नहीं पढ़ा सकता, भाई, बच्चों का नहीं, career खराब नहीं कर सकता।
+VERGANK PANCHAL:  मुझसे पढ़ाओ। लेकिन ये fact है कि अगर आपको कोई चीज सीखनी है, तो उसे सीखो, पढ़ो।
+VERGANK PANCHAL:  और कोई चीज master करनी है, तो उसे पढ़ाओ। सर, पता नहीं training में बोलना चाहिए या नहीं बोलना चाहिए।
+VERGANK PANCHAL:  In the study time, like, मेरा जो education background से related है, हालांकि I am also done by MCA। So, but, मुझे पता है कि MCA मैंने कैसे किया है।
+VERGANK PANCHAL:  But अगर मैं schooling की बात करता हूँ, अपने college के अंदर मैं बात करता हूँ, college somehow it was better, but schooling time was not good। So मुझे पता है, मैंने कैसे मरम्मत की, वहाँ से वो 12th पास करी, और उसके बाद जब मैं graduation में आया, so because there the topic was related from the computer।
+VERGANK PANCHAL:  So in computer I felt very comfortable। तो मैंने शायद BCA कर ली।
+VERGANK PANCHAL:  But BCA में भी काफी सारे subjects ऐसे थे जो critical थे for me। So programming के अंदर, सर, हालांकि programming also I have done, and मैंने काफी सारे projects पे काम किया है, programming पे भी।
+VERGANK PANCHAL:  जो मेरे CV अभी show नहीं करता experience को, मैंने वहाँ programming पे भी काम किया। And you will not believe कि मैं, शायद, मैं ये नहीं कहूँगा तारीख, but I was a good developer BCA और MCA जब मैंने project किया था।
+VERGANK PANCHAL:  So I was the person जो अपनी, अपना, मतलब team बोल सकते हैं, या अपना group बोल सकते हैं, जो college में दोस्तों का था। तो अपने alaida मैंने अपने दोस्तों के लिए भी projects बनाए।
+VERGANK PANCHAL:  क्योंकि हमारा क्या होता है, BCA और MCA जब complete हो रहा होता है, तो final year के अंदर आपसे project लिया जाता है। और project के अंदर आपका software, और उसका backend पे आपने जो भी database वगैरह use किया है, वो क्या use किया है, उसके पूरा proper source code के साथ वो पूरी detail ली जाती है।
+VERGANK PANCHAL:  और उसकी पूरी book बनती है, book print होती है। अच्छी-खासी होती है, 300-400 pages की मेरी बनी थी।
+VERGANK PANCHAL:  एक question है। उस group में कितने लोग IT field में हैं?
+VERGANK PANCHAL:  सर, मैं अकेला ही हूँ। अकेले?
+VERGANK PANCHAL:  तो यही problem है, सर। जिसको जिस चीज में interest होता है, वो वही काम करने में लग जाता है।
+VERGANK PANCHAL:  मैंने कहा, मुझे उसमें, जैसे आपने कहा, हम काफी BCA किए। मैंने कहा, A level किया, बस।
+VERGANK PANCHAL:  MSc mathematics में सब। और मैं computer में चला आया।
+VERGANK PANCHAL:  तो वही है, सर। Question।
+VERGANK PANCHAL:  ऐसा नहीं है कि मैंने कभी सोचा था कि मैं एक trainer बन सकता हूँ। That was a coincidence।
+VERGANK PANCHAL:  कि जहाँ मुझे लगेगा, शायद मैं trainer बन गया। क्योंकि मेरा जो mind में हो सकता है कि initial days पे, अभी का पता नहीं कैसा है, लेकिन initial days पे, when I was learning, तो मैं, मेरे trainer अक्सर ये कहते थे कि वर्गा में तुम जाकर बता दो।
+VERGANK PANCHAL:  या मेरा एक friend था कि यार, आप जाकर बता दो। तो हम लोगों को पहले-पहले आप मिलती थीं कि इसको ये issue आ रहा है, ये बता देगा।
+VERGANK PANCHAL:  जैसे मैंने अभी आपके साथ बोला कि आप L2, L3 switches के बारे में बताओ। So same way मेरे से भी।
+VERGANK PANCHAL:  और वही process को मैंने आगे जब training में use करना चालू किया, मुझे compliments मिलने चालू हो गए। और फिर उसको बताने के लिए मुझे पैसे मिलने लगे।
+VERGANK PANCHAL:  तो मुझे लगा, यार, इससे बढ़िया तो काम कुछ नहीं है। फिर ये तो मैं कर ही सकता हूँ।
+VERGANK PANCHAL:  नहीं सर, आपका जो style है ना, वो step-by-step में है। और zero to higher है।
+VERGANK PANCHAL:  बहुत जबरदस्त है, यकीन करें। मुझ जैसे के लिए तो बहुत जबरदस्त है।
+VERGANK PANCHAL:  बेहतरीन है। So अभी हम L2, L3 के बारे में बात कर रहे थे।
+VERGANK PANCHAL:  L2, L3 switches में अगर हम बात करें, हमने switches को दो category में divide करके रखा है। L2 और L3।
+VERGANK PANCHAL:  पहले L2 switches ही आते थे, लेकिन अभी काफी सालों से L3 switches भी आ रहे हैं। L3 का मतलब ये advanced switches हैं।
+VERGANK PANCHAL:  इन switches के अंदर आप switching की functionality तो use कर सकते हैं, routing की भी काफी हद तक functionalities use कर सकते हैं। That's why it is called L3 switches।
+VERGANK PANCHAL:  क्योंकि router OSI के अंदर अगर हम बात करते हैं, layers होती हैं सात layers। जो पहली layer है, वो physical layer है, जो हमारी, जिस पे computers काम करते हैं।
+VERGANK PANCHAL:  Hub काम कर रहा है हमारा। हालांकि hub हम आज के time में market में use नहीं करते।
+VERGANK PANCHAL:  तो physical layer हमारी काम करती है ethernet layer पे, ethernet port पे, या bits पे। तो जिस पे bits पे हम काम करते हैं, data हमारा इस तरीके के format में काम होता है, वो physical layer है।
+VERGANK PANCHAL:  Second layer हमारी data link layer है, जिस पे switches काम करते हैं। तो अगर एक network के अंदर एक device को दूसरे device से communicate करवाना है, we require bits switches।
+VERGANK PANCHAL:  तो that's why it is called L2 switch। OSI दूसरे layer का switch है।
+VERGANK PANCHAL:  अब जब हम दूसरे layer के switch पे गए, तो यहाँ दो तरीके के switch की category हो जाती है आगे, L2 में। Manageable और non-manageable।
+VERGANK PANCHAL:  Non-manageable का मतलब आप market से switch purchase करके ले आए, 8 port का, 16 port का, 24 port का, लाकर उसमें power supply connect कर दी, और उसमें सारे computers connect हो गए। Now all the computers are communicating, आपने कुछ भी नहीं करना।
+VERGANK PANCHAL:  So these are known as non-manageable switches। आप उसमें किसी तरीके की कोई services, कोई setting नहीं लगा सकते।
+VERGANK PANCHAL:  लेकिन एक switch आता है manageable switches। इनमें आप configuration कर सकते हैं।
+VERGANK PANCHAL:  जैसे मान लो, मुझे port-wise security लगानी है। कि मैं कहता हूँ कि ये port number 5 है, और इसमें अगर, let's suppose, Ishak का computer connect होगा, तो ये port up हो जाए।
+VERGANK PANCHAL:  Otherwise, इसमें किसी और का laptop या desktop लगाया जाएगा, तो ये port काम करना बंद कर देगा। So that is a port-wise security।
+VERGANK PANCHAL:  तो ये port-wise security लगानी है, आपने VLAN configure करना है, STP-RSTP configure करना है, आपने VLANs बनाने हैं, तो वो सारे के सारे काम आप L2 switches पे कर सकते हैं। लेकिन इसका एक advanced version आ गया market के अंदर, I think ये अगर मैं बात करूँ, मैं 2010 तक मैंने networking पढ़ाई थी, और 10 के अंदर L3 switches आते थे।
+VERGANK PANCHAL:  आते 8 और 9 में भी। तो उस time से हमारी L3 की generation start हो गई थी।
+VERGANK PANCHAL:  उससे पहले हम सारे L2 के switches use करते थे, 2008 से पहले। तो L3 switches आ गए।
+VERGANK PANCHAL:  L3 switches में switching plus routing की fundamental कुछ basic चीजें आप use कर सकते हैं। जैसे आप company में कहते हो, within a network मुझे router भी चाहिए और switches भी चाहिए।
+VERGANK PANCHAL:  तो आप switch use कर लो, L3 switch। उसमें दोनों ही functionality हो गई, आपको router purchase करने की जरूरत नहीं है।
+VERGANK PANCHAL:  तो L3, जैसा कि अभी सरफराज ने बताया भी था, कि L3 जितने भी switches हैं, वो सारे manageable ही आते हैं, non-manageable ही आते हैं। सही, सही।
+VERGANK PANCHAL:  Clear, clear। बहुत-बहुत शुक्रिया, आप दोनों हज़रात का।
+VERGANK PANCHAL:  बहुत-बहुत शुक्रिया। So now finally हमारी DHCP की service install हो गई है server में।
+VERGANK PANCHAL:  हम इसे करते हैं close। और यहाँ हमें DHCP console यहाँ पर भी दिखा रहा है कि आप यहाँ से भी अगर कुछ चीजें करना चाहें, तो देख सकते हैं, configure कर सकते हैं।
+VERGANK PANCHAL:  But यहाँ से नहीं हम करेंगे। हम इसे close कर देंगे।
+VERGANK PANCHAL:  And close करने के बाद run में आएँगे, type करेंगे DHCP MGMT। MGMT dot M।
+VERGANK PANCHAL:  MSC। MSC का मतलब है Microsoft Services Console।
+VERGANK PANCHAL:  सही है। So ये DHCP console का shortcut भी आप इसको use कर सकते हैं।
+VERGANK PANCHAL:  या फिर आप start button पे आ सकते हैं, क्योंकि 2025 में काम कर रहे हैं। तो यहाँ admin tool नहीं आ रहा होगा, administrative tool नहीं आ रहा होगा।
+VERGANK PANCHAL:  तो आप अगर यहाँ DHCP search करेंगे, तो आपको DHCP की console मिल जाएगी। लेकिन 2022 तक start button में जाते हैं, तो administrative tool आता है, और उसमें DHCP की console आप देख सकते हैं। 
+VERGANK PANCHAL: ठीक है ना, यहाँ पर ये आ गया। आप इसे open कर सकते हैं। चाहो तो इसे pin भी कर सकते हो, कि मैंने taskbar में pin कर लिया, या start menu में pin कर लिया।
+VERGANK PANCHAL:  तो अब जब आप start button open करेंगे, तो आपको यहाँ कहीं दिखना चाहिए। चलो भाई, यहाँ क्यों नहीं आया?
+VERGANK PANCHAL:  आना तो चाहिए। All apps पे एक बार go through कर लेते हैं।
+VERGANK PANCHAL:  Start button का या तो हो सकता है यहाँ ना हो। वापस से मैं back करके एक बार दुबारा check कर लेता हूँ।
+VERGANK PANCHAL:  DHCP। नहीं, नहीं।
+VERGANK PANCHAL:  Pin to start। दुबारा एक बार try करें यार।
+VERGANK PANCHAL:  Start button पे pin pin क्यों नहीं हो रहा? ये कुछ तो हंगामा है।
+VERGANK PANCHAL:  Grey हो रहा है? हाँ, बार-बार वो हट जाता है।
+VERGANK PANCHAL:  But हो जाता है। 
+VERGANK PANCHAL: ठीक है, तो pin करके करते हैं, यहाँ पे भी दिखाई देगा। लेकिन अभी नहीं चलेगा। तो अगर मैं ये console बंद कर दूँ, तो taskbar में भी आ गया।
+VERGANK PANCHAL:  आप DHCP का ही अगर ये server है, again and again जरूरत पड़ती है, तो आप इसको open कर सकते हैं। So अभी ये जो server rule है, ये काम कर रहा है port number 67 पर।
+VERGANK PANCHAL:  जो सभी को automatically IP address provide करेगा। और जो IP address receive करेंगे computers या network devices, वो port number 68 पे काम करेगा। 
+VERGANK PANCHAL: ठीक है? So यहाँ क्या करना है, आपने server दिख रहा है, server के अंदर दोनों ही आपको IP address दिख रहे हैं। IP version 4 and IP address।
+VERGANK PANCHAL:  अब ये IP दिखा, तो इस IP address से related एक सबसे बड़ा major question। कि server जो हम DHCP use कर रहे हैं, Windows Server 2025 में इस DHCP का version क्या है?
+VERGANK PANCHAL:  ये बड़ा common सा question है। आमतौर पे interview में पूछा जाता है।
+VERGANK PANCHAL:  DHCP version। 
+VERGANK PANCHAL: ठीक है? तो अगर मैं DHCP version के बारे में बात करूँ, तो Windows Server 2008 से लेकर 2025 तक DHCP का version 6 है, which is called 6.0। 
+VERGANK PANCHAL: ठीक है? अब इसकी पहचान कैसे होगी, कैसे पता लगेगा? इससे पहले भी जो हम DHCP server use करते थे, उसमें हमारे पास DHCP के management के अंदर IP version 4 ही आता था।
+VERGANK PANCHAL:  तो उस DHCP का version था 4। लेकिन 2008 से version 6 भी आ गया।
+VERGANK PANCHAL:  तो ये हमारा DHCP IP version 4 और 6 दोनों को support करता है। So इसका DHCP का जो version रख दिया गया ना, that is DHCP version 6।
+VERGANK PANCHAL:  ये बड़ी बात है। तो don't be panicked कि DHCP का version क्या है।
+VERGANK PANCHAL:  So बड़ा basic question है। In general, आमतौर पे कई बार interview में पूछ लेते हैं।
+VERGANK PANCHAL:  But ज्यादातर ये question freshers के लिए जरूर आता है। Mind में ये हो सकता है आप लोगों के लिए clear ही ना आए, लेकिन हो सकता है। 
+VERGANK PANCHAL: ठीक है? So that's why मैं अभी जैसे ही console open हुई, तभी मैंने कहा कि DHCP security, हमारा security construction सारा complete नहीं हुआ है। आप जैसे-जैसे काम करेंगे, कुछ-कुछ चीजें अभी generate हो जाएँगी।
+VERGANK PANCHAL:  तो हम instantly उन चीजों को discuss करेंगे। So DHCP version 6 हम use कर रहे हैं यहाँ पर।
+VERGANK PANCHAL:  Choice आपकी है कि आपको version 4 configure करना है या 6 configure करना है। So अभी फिलहाल हम 6 use नहीं कर रहे, हम 4 को use करेंगे।
+VERGANK PANCHAL:  4 में हमने क्या करना है, काफी सारे options दिखाई दे रहे हैं, server options, policies, and filters। So ये filter का जो section है, आगे मैं करना बात करता हूँ।
+VERGANK PANCHAL:  बड़ा अच्छा feature है, इसपे भी हम बात करेंगे कि ये क्या काम करता है। लेकिन उससे पहले scope बनाओ।
+VERGANK PANCHAL:  तो scope कैसे बनेगा? Scope बनाने के लिए IP version 4 पर right click कर दो, new scope का option आपको यहाँ दिख जाएगा। 
+VERGANK PANCHAL: ठीक है? So same way आप यहाँ IP version 6 में भी कर सकते हैं। अगर नया scope बनाना है, तो आप यहाँ नया scope define कर सकते हैं।
+VERGANK PANCHAL:  So अभी हम version 4 को use कर रहे हैं, तो version 4 के लिए नया scope design करेंगे। जैसे ही click किया, एक wizard open हो जाएगी, click कीजिएगा next।
+VERGANK PANCHAL:  ये कह रहा है scope का नाम देना है। तो ये जो scope का नाम देना है, हमें अपनी मर्जी से नहीं देना है।
+VERGANK PANCHAL:  ये maybe हमारे पास जो change आया है, उस change के अंदर जो CTASK number है, उस CTASK number के अंदर mention होगा कि क्या नाम देना है। जैसे let's suppose कि ये change आप IT department के लिए बना रहे हो, तो इसका नाम आप IT दे दोगे।
+VERGANK PANCHAL:  या sales के लिए बना रहे हो, तो आप इसका नाम sales दे दोगे। या आपको इसकी जगह कोई VLAN number देना है, तो VLAN number जो भी आपको दिया है, जैसे let's suppose आपको VLAN बोला है 1573। 
+VERGANK PANCHAL: ठीक है? 1573। ये VLAN number है।
+VERGANK PANCHAL:  तो आपने ये इस तरीके से define करना है। हम अपनी मर्जी से कुछ भी खुद नहीं लिखेंगे।
+VERGANK PANCHAL:  जो given होगा, वो value में हम लिखेंगे। तो सर, यहाँ पे कि क्या लिखना है?
+VERGANK PANCHAL:  सर, यहाँ पे एक सवाल आ रहा था। ये जो आपने VLAN का जिक्र किया है, तो VLAN का ये port number होता है या full VLAN जो कहलाता है, उसका number होता है ये?
+VERGANK PANCHAL:  Yes, ये VLAN का port number होता है। ये network team ही बनाती है। 
+VERGANK PANCHAL: ठीक। तो network में जिस तरीके से अभी हमने बोला, network में broadcast हो सकता है। Broadcast को avoid करने के लिए VLAN का concept use करते हैं।
+VERGANK PANCHAL:  सही। तो हम उन्हें subnets में define कर लेते हैं, छोटे-छोटे subnets बना लेते हैं।
+VERGANK PANCHAL:  ये तो हम key addressing के अंदर कर रहे हैं। लेकिन switch को कैसे बताएँ कि हम different-different broadcast में, subnet में काम कर रहे हैं।
+VERGANK PANCHAL:  तो उसे by default जो हमारे जितने भी manageable switches होते हैं, L2 और L3। By default वो VLAN 0 में काम कर रहे होते हैं, सारे ports।
+VERGANK PANCHAL:  चाहे उसमें 8 का port है, 24 ports हैं। लेकिन फिर हम बनाना चालू करते हैं, जैसे VLAN 1, VLAN 2, VLAN 3।
+VERGANK PANCHAL:  तो जब ये बनाते हैं, इनका नाम भी define करते हैं। जैसे VLAN 1 बनाया, तो ये मैंने marketing के लिए बना दिया।
+VERGANK PANCHAL:  VLAN 2 बनाया, तो ये sales के लिए बना दिया। तो कुछ ऐसा।
+VERGANK PANCHAL:  सही। तो ये हम pin करते हैं switches over the switches। 
+VERGANK PANCHAL: ठीक है। ठीक है? शुक्रिया।
+VERGANK PANCHAL:  तो data hypothesis के लिए हमें name network team ही given करती है। तो जो भी वो दे रही है, वो हम define कर देते हैं।
+VERGANK PANCHAL:  So मैंने let's suppose नाम दिया, AS Network Zone Lab। 
+VERGANK PANCHAL: ठीक है? Description। Description में क्या लिखना है?
+VERGANK PANCHAL:  तो जो भी आपका CTASK number है, वो CTASK number यहाँ mention कर दोगे। अगर आपके company में कोई ticketing tool नहीं चल रहा है, बहुत छोटी सी company है, या किसी company के project पे काम कर रहे हैं, जहाँ infra setup करना है, सारी चीजें अभी हमने खुद कर ली हैं, कोई हमारे पास ticket-विकट कुछ नहीं आ रहा।
+VERGANK PANCHAL:  तो ऐसे case में description में आप अपना नाम, जो ऊपर लिखा था, वही नीचे mention कर सकते हो। But आमतौर पे ये सारा systematic तरीके से होना चाहिए।
+VERGANK PANCHAL:  यानी कि जब ये अपनी तरीके से infra बनता भी है, तो कायदे में ये सारा आपका पहले ticketing tool वगैरह configure होता है, और उसी के basis पे आप ये सारी चीजें design कर लेते हो। अच्छी multi-national companies में ऐसे ही होता है।
+VERGANK PANCHAL:  छोटी companies में हो सकता है कि नाम न हो। तो आप direct अपना नाम ही ticketing के description में डाल दो।
+VERGANK PANCHAL:  या year date डाल दो, जिस date में ये build हो रहा है। जैसे आज build हो रहा है, तो आज 5 तारीख है।
+VERGANK PANCHAL:  मैंने यहाँ लिखा 5 दिसंबर 2026। तो in future, कल को मैं company में न भी रहूँ, मेरे बाद कोई और admin आएगा, तो उसे पता लग जाएगा कि ये वाला scope किस date में बना था। 
+VERGANK PANCHAL: ठीक है? ठीक है। Next।
+VERGANK PANCHAL:  IP range बतानी है। तो again, ये IP range आपकी network team ने बताई होगी, तो आप यहाँ define कर सकते हो।
+VERGANK PANCHAL:  मैंने कहा 192.168.0.1 से IP start करो। और 192.168.0.254।
+VERGANK PANCHAL:  4। 
+VERGANK PANCHAL: ठीक है? IP address। और वही जैसे अभी हम बात कर रहे थे subneting वाली।
+VERGANK PANCHAL:  अगर आपने दो range use करनी है, तो इसे कम कर दो। Subnet हो जाएगा 255.255.254.0।
+VERGANK PANCHAL:  अगर ये use करना है। या default रखना है, तो default रखो।
+VERGANK PANCHAL:  Choice is yours। ये तभी change होना है जब network team ने task में mention किया हो कि subnet कितना करना है।
+VERGANK PANCHAL:  तो तब करेंगे। ये कम भी हो सकता है, ये ज्यादा भी हो सकता है।
+VERGANK PANCHAL:  24 से ज्यादा भी हो सकता है। 
+VERGANK PANCHAL: ठीक है? तो band कितना हमने रखना है, जितना उसमें mention है, उतना ही हम यहाँ पर लिखेंगे। फिलहाल default रहने देते हैं।
+VERGANK PANCHAL:  Click करते हैं next। अब ये पूछ रहा है, वो कौन से IP जो आप चाहते हो network में assign न हों किसी company को।
+VERGANK PANCHAL:  क्योंकि इस thing से related हो सकता है कि कुछ IP address आपकी company में ही चल रहे हों। तो अगर आपकी company में चल रहे हों, conflict न हो जाए, सर, तो हमें बता दो क्या-क्या है।
+VERGANK PANCHAL:  So जैसे मैंने कहा 192.168.168.0.1 से लेकर 192.168.0.
+VERGANK PANCHAL:  क्योंकि मेरे पास physical computers भी चल रहे हैं इस network में, वैसे physical नहीं आएँगे अभी। मैं मान के चलता हूँ, चलो 20 तक।
+VERGANK PANCHAL:  मैं अपने पास reserve करके रख लेता हूँ कि मेरे को अगर in future कल को server बनाना है, तो मैं server बनाऊँ। तो मैं exclude कर सकता हूँ, add कर सकता हूँ।
+VERGANK PANCHAL:  जैसे इस खुद system का IP 103 है, तो वो भी आप define कर सकते हो 192.168.0.103। 
+VERGANK PANCHAL: ठीक है? यही IP address आप आगे भी लिख दोगे। 192.168.0.103।
+VERGANK PANCHAL:  दोनों जगह same ही IP है। और add कर दिया।
+VERGANK PANCHAL:  तो वो भी accept कर लेगा। 
+VERGANK PANCHAL: ठीक है? अगर आपके पास जैसे multiple IP address हैं, जैसे आपका DNS हो गया, आपका gateway हो गया, आपका DHCP का server IP address हो गया, या कुछ range हो गई जो आप नहीं देना चाहते हो, वो यहाँ define कर लो। सही है।
+VERGANK PANCHAL:  Next। Clear।
+VERGANK PANCHAL:  Now it's asking about the lease period। ये lease period हमने बात नहीं करी थी।
+VERGANK PANCHAL:  तो lease period की बात कर लेते हैं। Lease period मतलब, जैसे for an example, हम सभी classroom में बैठे हैं, और मैंने इशाक से बोला कि इशाक, sorry, आज pan लेकर आओ, तो आप मुझे थोड़ी देर के लिए pan दे दो।
+VERGANK PANCHAL:  तो सर, वो pan जब मैं मांगूँगा, तो मुझे कब तक अपने पास रखना चाहिए और कब वापस देना चाहिए? क्लास खत्म हो जाएगी।
+VERGANK PANCHAL:  जब क्लास complete हो जाए, तो मुझे तब तक अपना उनका pan अपने पास रख सकता हूँ, और जब क्लास complete हो जाएगी, उनके जाने से पहले पहले pan दे देना चाहिए? जी, जी।
+VERGANK PANCHAL:  अखलाकी तौर पर तो यही है। As a parent, मुझे करना चाहिए।
+VERGANK PANCHAL:  हाँ, वो अलग बात है कि अगर मैं अभी colleague हूँ या मैं अभी student हूँ, और मुझे इशाक का वो pan बहुत अच्छा लगा, तो मैं चाहूँगा कि इशाक बिना बोले चुपचाप चले जाएँ, और ये pan मैं कल को बोलूँगा, मैं तो यहीं रख दिया था, भाई, मेरे को नहीं पता pan क्या है। लेकिन अखलाक तो, इशाक भाई तेज हैं, वो आपको बगैर cap के देंगे।
+VERGANK PANCHAL:  नहीं, मैं gift कर दूँगा।
+VERGANK PANCHAL:  नहीं, ऐसे cases हो सकते हैं ना। जी हाँ।
+VERGANK PANCHAL:  Right, right। चलो, अब मेरे को ऐसे Khalid जी ने बता दिया कि बिना pan जो है, आपको cap के भी नहीं देंगे।
+VERGANK PANCHAL:  मैं भी ऐसे ही करूँगा। मैं भी ऐसे ही करूँगा।
+VERGANK PANCHAL:  ताकि वो वापस देना ही पड़े, मजबूरी बने जाए। 
+VERGANK PANCHAL: ठीक है? But ये चीजें हम especially school में करते थे। और school में अक्सर पता है क्या होता है, सर?
+VERGANK PANCHAL:  मैं जैसे pan दे दिया, और cap अपने पास रखता था, और cap paper में टिका के रख लेता था आगे pocket में, कि भाई, मेरे को भी याद रहे कि pan लेना भी है। तो वो अक्सर, but कई बार क्या होता था ना, जैसे let's suppose कि मेरा pan, मैंने नदीम जी को दे दिया, या Khalid जी को दे दिया।
+VERGANK PANCHAL:  है ना? So indirectly में कोई दूसरा या तीसरा person आ गया, मतलब मेरे दोस्त का दोस्त आ गया, या हम लोगों के group में से कोई दूसरा एक और friend आ गया।
+VERGANK PANCHAL:  तो वो आकर जैसे चलते-फिरते यूँ छीन लिया, या निकाल लिया, बिना पता लगे, या कंधे पे हाथ रखा और वो धीरे से ढककर निकाल लिया, पता लगा नहीं। तो कई बार ऐसा भी हो जाता है। 
+VERGANK PANCHAL: ठीक है? So ये depend करता है आपकी दोस्ती कितनी गहरी है। अगर ज्यादा गहरी है, तो इस तरीके से भी कांड हो जाते हैं।
+VERGANK PANCHAL:  खैर। So ideally, there would be a lease period।
+VERGANK PANCHAL:  जब हम किसी से कोई भी चीजें borrow करते हैं, तो उसका एक time period होता है। Same way, DHCP के अंदर।
+VERGANK PANCHAL:  DHCP आपको dynamicly, यानी कि automatic IP address तो देता है, लेकिन कभी भी permanent नहीं देता। आपके systems पे IP address, यानी किसी भी network device पे IP address assign करने के दो ही तरीके हैं।
+VERGANK PANCHAL:  पहला है static, दूसरा है dynamic।
+VERGANK PANCHAL:  So जब static हम देते हैं, static IP address must be always permanent। 
+VERGANK PANCHAL: ठीक है? जब तक आपको कोई issue न आ जाए, आप उस IP address को change नहीं कर सकते। 
+VERGANK PANCHAL: ठीक है? अगर आपके पास request आ गई, नहीं नहीं, इस system का IP address आप change कर दो, तब आप change करोगे और उस system पे आपको जाना पड़ेगा repose, और जाकर फिर आप उसको manually change करोगे। Otherwise, वो permanent है।
+VERGANK PANCHAL:  कभी नहीं हटेगा वो system से, जब तक उस system का OS crash न हो जाए, या कुछ और issues न आ जाएँ। तो वो system पे चलता रहेगा।
+VERGANK PANCHAL:  लेकिन dynamic, ये temporary आपका होगा। तो इसका एक time window होगा, कुछ time के लिए, और उसके बाद ये IP address वापस आपके पास से हटकर DHCP server के पास चला जाएगा।
+VERGANK PANCHAL:  तो क्या होगा इसका time period? ये हमारा Windows के अंदर जो dynamic का time period है, तो यहाँ हम एक को मैं लिख लेता हूँ, ये temporary नहीं था, और इसका जो temp का time period है, या lease period है, वो किस तरीके से है?
+VERGANK PANCHAL:  Minute, hours, या इसे हम लिख लेते हैं ऊपर की तरफ, minutes, hours, and minute, hours, यही होता है, छोटा नहीं है इसमें, days। 
+VERGANK PANCHAL: ठीक है?
+VERGANK PANCHAL:  Minimum time क्या हो सकता है, वो भी देखेंगे।
+VERGANK PANCHAL:  Default time क्या होता है, वो भी देखेंगे। And maximum time क्या हो सकता है, वो भी देखेंगे। 
+VERGANK PANCHAL: ठीक है? So minimum time DNS, DHCP के अंदर अगर हम assign कर रहे हैं, तो minimum time could be 1 minute। 
+VERGANK PANCHAL: ठीक है? 1 minute के लिए भी आप IP address assign कर सकते हैं। So जब कभी हम काम कर रहे हैं, 1 minute के लिए assign कर सकते हैं।
+VERGANK PANCHAL:  बाकी 0, 0 कर दो, आपको कोई फर्क नहीं पड़ेगा, no issue। But क्या हम real environment में ऐसा करते हैं?
+VERGANK PANCHAL:  Answer would be no. क्योंकि 1 minute के लिए assign किया, 1 minute बाद दोबारा device फिर IP address मांगेगा, फिर 1 minute बाद फिर मांगेगा, फिर 30-40 मिनट बाद फिर।
+VERGANK PANCHAL:  तो अगर 9 घंटे की या 8 घंटे की आपके यहाँ offices के अंदर shifts होती हैं, तो आप उसे multiply कर सकते हैं, और देख सकते हैं कि हर 1 minute बाद कितना change हो जाएगा। Unnecessary network में traffic generate हो जाएगा।
+VERGANK PANCHAL:  But that is minimum। कि कल को अगर आपको कम रखना है, या आप let's suppose किसी government office के अंदर आप काम कर रहे हैं, और आपको लगता है कि आपके यहाँ पर आकर बहुत सारे बंदे कहते हैं कि signals नहीं आ रहे, मुझे Wi-Fi connect करना है, तो उनका काम ज्यादा से ज्यादा आधा घंटा, 1 घंटे का, इससे ज्यादा नहीं।
+VERGANK PANCHAL:  तो आपको लगता है कि इतने time period के बाद उसका IP expire हो जाना चाहिए, हट जाना चाहिए। तो आप 1 hour कर सकते हैं।
+VERGANK PANCHAL:  But वो depend करता है on the responsibility। But company के अंदर 1 hour नहीं करते, क्योंकि वहाँ employees की shifts होती हैं।
+VERGANK PANCHAL:  8 hour, 9 hour, जो भी है, उस हिसाब से आप allocate कर सकते हैं। Minimum default time क्या होता है?
+VERGANK PANCHAL:  Default time होता है हमारा 8 days। तो सर, ये minimum वाली की application हमारी cafe वगैरह में आ जाएगी।
+VERGANK PANCHAL:  जी।
+VERGANK PANCHAL:  Cafe में दे सकते हैं, yes, of course, क्योंकि कई बार cafe में भी हम internet दे सकते हैं। But yes, depending on the environment कि किस तरह से काम करना है। 
+VERGANK PANCHAL: ठीक है? So default 8 days है। Maximum क्या होता है?
+VERGANK PANCHAL:  Maximum होता है, minute होती है हमारी 59, maximum जो होती है, हाँ, यही है, ऊपर, 59 minutes। Hours में अगर हम बात करते हैं, तो hours होते हैं 23, ठीक है, in a day, 24 होते हैं, लेकिन इधर minutes भी हमने लिखे हुए हैं, तो minutes को count करने के बाद, लगभग 23।
+VERGANK PANCHAL:  And days कितने हो सकते हैं? 35।
+VERGANK PANCHAL:  ये इसका maximum हो सकता है। तो क्या हम maximum कर दें DHCP को?
+VERGANK PANCHAL:  Answer would be no। Maximum भी नहीं करना चाहिए।
+VERGANK PANCHAL:  Maximum करने का आपके scope पे ही drawback आएगा। कि let's suppose आज आपने किसी एक computer को एक IP address assign कर दिया, तो कितने time के लिए रहेगा, सर?
+VERGANK PANCHAL:  1 साल होता है 365 दिन का। तो आप बोल रहे हो, कितने दिन का?
+VERGANK PANCHAL:  999 days। यानी कि almost 3, 3.5 साल, वैसे ही वो IP चला गया।
+VERGANK PANCHAL:  3 साल के लिए तो चला गया, 2.5 साल के लिए तो चला ही गया। तो आपकी range ही complete खत्म होनी चाहिए, हो जाएगी।
+VERGANK PANCHAL:  वो भी दिक्कत है। तो हमें क्या रखना चाहिए?
+VERGANK PANCHAL:  So best practice है कि आपके जो भी office के अंदर hours हैं, job hours, उतने days के लिए आपको ये रखना चाहिए। 
+VERGANK PANCHAL: ठीक है? जैसे 8 hours है तो 8 hours, 9 hours है तो 9 hours। इससे ज्यादा नहीं रखना चाहिए।
+VERGANK PANCHAL:  तो company उसी के according काम करती है, और आपको यहाँ पर आप ये lease period assign कर सकते हैं। 
+VERGANK PANCHAL: ठीक है? So recommendation, again, this information would be given by the network team। तो जितना mention हो, आप यहाँ पर दे सकते हैं।
+VERGANK PANCHAL:  तो days अगर मैं बात करूँ, मैं आपको दिखा भी देता हूँ। 999 लिख रहा हूँ मैं जैसे ही।
+VERGANK PANCHAL:  इससे ऊपर नहीं जाएगा। देखो, arrow बटन दबा रहा हूँ ऊपर वाला।
+VERGANK PANCHAL:  वो 3 digit से ज्यादा ही नहीं है। ये maximum 3 digit है।
+VERGANK PANCHAL:  दिखा रहा है, लेकिन ऊपर नहीं जाएगा, 999 से ऊपर नहीं जाएगा। Same hours में अगर मैं 23 लिखता हूँ, तो 23 से ऊपर नहीं जाएगा, नीचे आ सकता है।
+VERGANK PANCHAL:  So same thing। ऐसे ही minute के अंदर अगर मैं 59 लिख देता हूँ, 59 से ऊपर नहीं जाएगा, नीचे आ सकता है।
+VERGANK PANCHAL:  So maximum time I have shown you, minimum आप कर सकते हो 1 minute, और इन्हें कर दो 0, 0। 
+VERGANK PANCHAL: ठीक है? Minimum अलग तरह का है। But this should not be happen।
+VERGANK PANCHAL:  आपको default, मतलब default भी नहीं रखना 8 दिन के लिए, क्यों रखना है? तो हम जैसे 9 घंटे की shift है, 9 घंटे रख सकते हैं।
+VERGANK PANCHAL:  8 घंटे की shift है, 8 घंटे रख सकते हैं। So जितने भी hours की shift हैं, उसमें आप कोशिश कीजिएगा कि आधा घंटा, 1 घंटा extra ही रखें।
+VERGANK PANCHAL:  क्योंकि हम IT वाले मजदूर हैं, हम लोगों को कई बार क्या होता है, shift stretch करनी पड़ जाती है। और सबसे ज्यादा issue इस पर आता है, जैसे हमारी छुट्टी होने का time होता है, पता लगा कोई issue आगे बढ़ गया, और अब हमें बैठना पड़ेगा, shift stretch करनी पड़ेगी। 
+VERGANK PANCHAL: ठीक है? तो ऐसे case में थोड़ा सा time आप इसे extra ही रखें। तो जैसे 8 घंटे की shift है, 9 घंटे कर लो।
+VERGANK PANCHAL:  क्योंकि किसी भी employee को आधा घंटा, 1 घंटा तो रोकने का हमारा हक बनता है ना। सही है।
+VERGANK PANCHAL:  बहुत जबरदस्त। So उस हिसाब से हम ये रख सकते हैं।
+VERGANK PANCHAL:  Next। ये कह रहा है कि क्या इसके scope के options को अभी configure करना चाहते हैं आप, या बाद में configure करेंगे?
+VERGANK PANCHAL:  हमने कहा, भाई, अभी पढ़ रहे हैं तो अभी configure कर लेते हैं। Click करते हैं next।
+VERGANK PANCHAL:  So now it's asking, अगर हम no कर देते तो ये options नहीं आते, wizard finish हो जाती। अब क्योंकि हमने yes किया, तो ये सारे options हमसे configure करवा लेगा।
+VERGANK PANCHAL:  फिर पूछ रहा है कि आपका default gateway का IP address क्या है, वो मुझे बता दो। मैंने कहा, ठीक है।
+VERGANK PANCHAL:  192.168.0.1। है ना?
+VERGANK PANCHAL:  So मैं अब। हालाँकि हम आगे 20 रखेंगे, but फिलहाल के लिए हमने 1 रख लिया, क्योंकि मैंने host only कर लिया था।
+VERGANK PANCHAL:  Bridge पे काम करूँगा तो 20 ही रखूँगा मैं। 
+VERGANK PANCHAL: ठीक है ना, सर? तो कुछ ये चीजें हैं। और ये देखिएगा कि scope configure कर रहे हैं, gateway रखा था मेरे पास, तो मैंने allow कर दिया।
+VERGANK PANCHAL:  अगर मेरे CSAP के अंदर वो नहीं होगा, और मैं अब पूछने लगूँ network team को call करके, भाई, इसमें आपने gateway तो दिया ही नहीं था, क्या configure करूँ? तो वो कैसे बताएगा?
+VERGANK PANCHAL:  तो वो challenge है। इसलिए आप जब कभी इस तरीके की activities आती हैं, तो I will suggest preference ये होनी चाहिए कि आप पहले उस task को पढ़ लो, कि आपको वो सारी information दे दें जो configure करने के time पे ठीक रहेगी, या कुछ missing है तो आप पूछ सकते हो over the email।
+VERGANK PANCHAL:  Verbally बात कर लो, but आप mail भी डाल दो। कि मैंने आपसे as discussed over the phone call, I am sending you the email, and this information is missing, I will suggest kindly share this information ASAP।
+VERGANK PANCHAL:  छोटी-छोटी। और एक mail डाल दो।
+VERGANK PANCHAL:  Mail डाल के उस mail को attachment कर दो अपने task के अंदर। आपका काम complete हो गया। 
+VERGANK PANCHAL: ठीक है? No one is going to say कि ये incomplete पे पड़ा है, या आपने ये change क्यों नहीं complete किया। आप बोल सकते हो कि भाई, network team ने नहीं दिया, मेरे को दिया ही नहीं, तो क्या करूँ?
+VERGANK PANCHAL:  But इसका मतलब ये नहीं कि आपने एक बार mail डाल दिया, that is sufficient। Before performing that SLA, आप at least एक और उसको follow-up mail डालोगे।
+VERGANK PANCHAL:  कि भाई, मान लो आपने परसों task आया था, और आपने एक email डाल दी। तो that is your responsibility।
+VERGANK PANCHAL:  Next day आके आप उसपे एक email डाल दो। कि भाई, मैंने दो बार पूछ लिया था, आज क्यों नहीं डाली, भाई, आज तो मैं अभी काम कर ही रहा था, already मैं इतने सारे tasks में occupied था, अब इस काम पर आया तो मैंने देखा network team ने दिया ही नहीं।
+VERGANK PANCHAL:  So आपने अगर दो बार email कर दी, no one is going to ask। एक बार भी कर दिया, तो कोई नहीं पूछने वाला।
+VERGANK PANCHAL:  Network team से ही पूछा जाएगा कि भाई, ये SLA breach हुआ है, now you will have to use the pattern। So उनकी team will decide।
+VERGANK PANCHAL:  और उनकी team के अंदर उनके बम फटेंगे, बात बाहर नहीं जाएगी। लेकिन अगर आप email कर देते हैं, then it is a good sign।
+VERGANK PANCHAL:  Right? ये दिखेगा कि आप ये वो वाला समझो कि काम कर लो या करो, काम की चर्चा जरूर करो।
+VERGANK PANCHAL:  तो अब आप भले कर रहे हैं, लेकिन दूसरे को बता रहे हो कि भाई, तुम्हारे यहाँ से ये task नहीं हो पाएगा, भाई, देख लो क्या करना है। 
+VERGANK PANCHAL: ठीक है? Company के अंदर जो सबसे ज्यादा आपका ये कह सकते हैं कि rank बनता है, वो emails के basis पे, और task closures के basis पे बनता है। यानी कि जो आपका performance बनता है, वो किस basis पे बनता है, ये सबसे measurement करते हैं।
+VERGANK PANCHAL:  यही अगर visibility में नहीं है, तो इसका मतलब आप अपने manager से ये नहीं कह सकते कि मुझे increment चाहिए। 
+VERGANK PANCHAL: ठीक है? Now you can showcase कि भाई, आप बोल सकते हो ना कि भाई, सबसे ज्यादा आप mail डालो, team के अंदर वो सबसे ज्यादा value दिखेंगी। आप task closures देखोगे तो वो मेरे दिखेंगे।
+VERGANK PANCHAL:  उसके बाद भी अगर मुझे increment नहीं मिल रहा है, so what is the issue? 
+VERGANK PANCHAL: ठीक है? So that's the thing। Great, great।
+VERGANK PANCHAL:  Thank you, sir। Click करते हैं next।
+VERGANK PANCHAL:  Now it's asking about your DNS server। हालाँकि DNS जो मेरे इस server पे configured है, वो automatically इसने ले लिया है।
+VERGANK PANCHAL:  But अगर आपको लगता है नहीं, नहीं, इसने नहीं लिए हैं, या आपके पास ये नहीं है, तो आप क्या कर सकते हैं, आप manually भी assign कर सकते हैं। जैसे for an example, आपके domain का नाम है asnetworkzone.com।
+VERGANK PANCHAL:  इनका नाम दे दो। और resolve click करो।
+VERGANK PANCHAL:  हालाँकि अभी पता नहीं ये resolve करेगा या नहीं करेगा, क्योंकि हम domain के काम में आ गए। Domain काम करते तो ये दिखा देता वैसे।
+VERGANK PANCHAL:  जी, अभी हमारा domain set नहीं हुआ था। हाँ, verbal में ही हम काम कर रहे थे, तो शायद ये issue हो सकता है।
+VERGANK PANCHAL:  But no worry। या आप direct IP address भी लिख सकते हो।
+VERGANK PANCHAL:  192.168.0.103। क्योंकि हम verbal में काम कर रहे हैं, so sometime यहाँ पे issue आ जाता है। 
+VERGANK PANCHAL: ठीक है? या आप server का name दे सकते हो, या फिर DN भी दे सकते हो। चलो, मैं एक बार दोबारा try कर लेता हूँ।
+VERGANK PANCHAL:  मैं server का नाम डालूँगा win-srv-8s-nz-03। 
+VERGANK PANCHAL: ठीक है? एक बार resolve करते हैं। तो ये देखो, आ गया।
+VERGANK PANCHAL:  इसे उठा लिया इसने, but domain name से नहीं ले रहा था। अगर आप domain में होते, तो ये उठा लेता।
+VERGANK PANCHAL:  खैर, now it's fine। आप इसे add कर सकते हैं।
+VERGANK PANCHAL:  Ideally थोड़ा सा time लगाता है इस तरीके से।
+VERGANK PANCHAL:  زبردست، سر۔ بہت بہت شکریہ۔
+VERGANK PANCHAL:  So now click on next। अब ये आपसे पूछेगा, क्या आपकी company Wiz services भी use करती है?
+VERGANK PANCHAL:  अगर use करती है, तो उसकी detail दे सकते हो। वैसे ही server का नाम दोगे, IP आ जाएगा, add कर दोगे, and you can click on next।
+VERGANK PANCHAL:  But आज के time में no one is using the Wiz, so we can click next। Now ये पूछ रहा है कि भाई, scope बनाया है, मैं इसकी services को अभी activate कर दूँ या बाद में activate करूँ?
+VERGANK PANCHAL:  मैंने कहा, भाई, अभी बनाया है तो अभी activate कर दो। Choice yours।
+VERGANK PANCHAL:  ये भी आपके task में mention होगा कि इसे अभी activate करना है या बाद में करना है। So as per the task requirement, आप enable/disable कर सकते हो।
+VERGANK PANCHAL:  मैंने कहा, अभी activate कर दो। So finished।
+VERGANK PANCHAL:  अगर सर, हमें बाद में activate करना होता है, तो फिर हम इसको activate कैसे करेंगे? यहीं task पे, आप इस पे जो आपका scope बना है, ये deactivate होता है।
+VERGANK PANCHAL:  अभी तो ये activate है। मैं इसे दिखा देता हूँ।
+VERGANK PANCHAL:  अगर मान लो ये deactivated है, तो इस पे ये red-red का alert आ रहा है। दिख रहा है?
+VERGANK PANCHAL:  जी हाँ, दिख रहा है। आप right click करके activate कर सकते हैं।
+VERGANK PANCHAL:  शुक्रिया। बहुत बहुत शुक्रिया।
+VERGANK PANCHAL:  Click हो जाता, तो ये authorize हो जाता। मतलब अब ये इसके अंदर जो settings दी गई हैं, वो eligible हैं और IP address assign कर सकते हैं।
+VERGANK PANCHAL:  सही, सही। शुक्रिया, शुक्रिया।
+VERGANK PANCHAL:  So अब हम क्या करते हैं, test करते हैं इसके server का, कि क्या ये IP address assign करवा दिया या नहीं। तो हम दूसरे computer पर आ गए।
+VERGANK PANCHAL:  और दूसरे computer पर हम क्या करेंगे, network पे property पर जा रहे हैं। क्योंकि server पे भी IP address already assigned था, तो हम IP address हटा रहे हैं।
+VERGANK PANCHAL:  हाँ।
+VERGANK PANCHAL:  IP address हटाया। So मैं इसे obtain पे डाल रहा हूँ।
+VERGANK PANCHAL:  And ok कर रहा हूँ। Oh, obtain पे डाल दिया। 
+VERGANK PANCHAL: ठीक है, ठीक है। So now let's see, शायद मिल भी गया इसे IP address। ज़रा इसपे double click करते हैं, और detail में जाके check करते हैं क्या IP आ रहा है।
+VERGANK PANCHAL:  आ गया। हाँ, इससे मिला या गलत आया, सर।
+VERGANK PANCHAL:  क्यों मिला, उसपे भी बात करेंगे। So उसको IP मिला 192.168.126.128। 
+VERGANK PANCHAL: ठीक है? So ये आप लोगों की गलती नहीं है, ये मेरी lab की ही गलती है। So इसको ठीक कर लेते हैं।
+VERGANK PANCHAL:  हो सकता है आपकी lab setup में भी ये दिक्कत आ जाए। तो उसको हमने कैसे correct करना है, वो मैं दिखा देता हूँ।
+VERGANK PANCHAL:  तो इसके लिए क्या करना है, आपने VMware मतलब menu को open करना है। आपने जाना है edit के अंदर, और edit में आ रहा है virtual network editor।
+VERGANK PANCHAL:  इसको open कर लें। ये तो अच्छी चीज हो गई। 
+VERGANK PANCHAL: ठीक है? So virtual network editor में आपके पास ये ऐसी कुछ console open हो जाएगी। इसमें click करेंगे आप change setting पे।
+VERGANK PANCHAL:  और जब change setting पे click करेंगे, तो इस box का दूसरा एक और version खुलेगा। कुछ ऐसा।
+VERGANK PANCHAL:  तो zero जो यहाँ देख रहे हैं VMnet zero, ये bridge के लिए काम करता है। VMnet one आपका host only, and VMnet eight netting service के लिए।
+VERGANK PANCHAL:  तो आप VMnet one select करेंगे। And इसके नीचे देखेंगे, क्या यहाँ last का box, checkbox 'Use DHCP' checked है या नहीं।
+VERGANK PANCHAL:  अगर है, तो इसे uncheck कर दो, सर। 
+VERGANK PANCHAL: ठीक है? Uncheck करके आप कर दो apply। And ok। 
+VERGANK PANCHAL: ठीक है? So अब मैं क्या करता हूँ, वापस से इसे full screen करता हूँ। इस IP address को हटाना है, तो क्या करूँगा, LAN card को वापस से disable करके enable कर दूँगा।
+VERGANK PANCHAL:  ओह, ये भी shortcut है। हाँ जी।
+VERGANK PANCHAL:  तो अब ज़रा check करते हैं इसको, IP मिला नहीं मिला। अभी तो unidentified मिल गया, शायद।
+VERGANK PANCHAL:  मिल गया। Unidentified network।
+VERGANK PANCHAL:  अब ज़रा check करते हैं, double click, detail। और अब मुझे ये IP address दिखा रहा है, सर, बिल्कुल correct।
+VERGANK PANCHAL:  21। 192.168.0.21।
+VERGANK PANCHAL:  क्योंकि 1 से 20 तक हमने reserve करे थे, और 123, 103 reserve किया था। तो ये IP भी दिखा रहा है।
+VERGANK PANCHAL:  आज की date and time दिखा रहा है कि आज हमने reserve किया है, और इस date को ये expire होगा। यानी आज से 9 घंटे बाद ये expire हो जाएगा।
+VERGANK PANCHAL:  इसके अलावा मेरा gateway ये है, मेरे DHCP server का नाम ये है, मेरे DNS server का नाम ये है। तो इसने आपको काफी सारी detailing बता दी। 
+VERGANK PANCHAL: ठीक है? अब मुझे ये check करना है कि क्या यही मेरा DHCP को IP address मिला है। तो check कर सकते हैं, DHCP पे जाते हैं।
+VERGANK PANCHAL:  DHCP पे एक section है, आपका address lease। Address lease पे आएंगे, तो यहाँ पर आपको दिखेगा किस-किस को इसने IP address दे दिया।
+VERGANK PANCHAL:  तो जिन-जिन computers को IP address assign कर दिया, वो यहाँ आपको दिखते चले जाएंगे। तो अगर आपको लगता है कि भाई, ये जो IP address आपके system को मिला है, और ये मेरे boss के system का है, इसको IP तो मिलना चाहिए, लेकिन 21 नहीं मिलना चाहिए, इसे मिलना चाहिए, let's say 39 या कुछ और।
+VERGANK PANCHAL:  कई बार इस तरीके की activities भी आ जाती हैं, जैसे print servers हैं, या printers हैं, या कुछ और servers हैं, या management के कुछ computers हैं, उनको कहा जाता है कि आप इनके IP को fix कर दो। Fix कर दो या reserve कर दो।
+VERGANK PANCHAL:  So that network में जैसे ही आएँ, वो बार-बार कोई नए IP के लिए fight ना करें। या अगर आपका ये pool भर गया, full हो गया, तो भी हमारे जो management के कुछ specific devices हैं, या highly important कोई bosses हैं, managers हैं, उनको fight नहीं करना पड़े।
+VERGANK PANCHAL:  उनके devices immediately connect हो जाएँ। तो ऐसे case में उनके IP address को, या devices को reserve कर दिया जाए।
+VERGANK PANCHAL:  हालाँकि उस case में हमें उनके devices की MAC address की जरूरत होती है। तो अभी हमारे पास MAC address तो आ ही रहा है।
+VERGANK PANCHAL:  हमें दिख रहा है कि ये इसका MAC address है। तो मैं इसको reserve भी कर सकता हूँ।
+VERGANK PANCHAL:  कैसे? इसपे ही right click करेंगे, वैसे तो reservation का section अलग है।
+VERGANK PANCHAL:  यहाँ पर आप आके new reservation करके, और जो भी आपको IP, पहले तो यहाँ नाम दे दो, या आपके जो भी C task number या task number है, वो आप यहाँ पे mention कर दोगे। क्या IP आपने उस device को allot करना है, वो यहाँ डाल दो, यानी अपने boss का IP, और उस boss के MAC address का detail यहाँ दे दो।
+VERGANK PANCHAL:  और description में आप कुछ detail अगर mention करना चाहते हो, तो वो कर दो। नीचे कुछ चीजें दी हैं, DHCP और boot भी।
+VERGANK PANCHAL:  Boot भी अगर मैं बात करूँ, तकरीबन सर, 2000 से पहले हमारे जो devices चलते थे, वो boot भी चलते थे, यानी DHCP के protocol चलते थे। लेकिन 2000 के बाद से सारे के सारे devices boot के काम नहीं करते, DHCP के काम करते हैं।
+VERGANK PANCHAL:  But हमारा DHCP कह रहा है कि अगर आपके network में पुराने devices या पुरानी चीजें भी हैं, उनको भी assign कर देगा ये। तो both रहने देने पे हमें कोई दिक्कत नहीं है। 
+VERGANK PANCHAL: ठीक है? और अगर आपको पता है कि उनके system पे DHCP client की services चल रही हैं, then you can suggest the DHCP option। तो choice yours।
+VERGANK PANCHAL:  बहुत option नहीं रहने देते, तो यहाँ से भी आप reservation कर सकते हैं। But एक तरीका ये भी है कि address के अंदर आपने देख लिया कि क्या-क्या IP जैसे ये boss के लिए assign करना था, तो इसी पे right click किया, add to reservation कर दिया।
+VERGANK PANCHAL:  तो जब add to reservation करोगे, ये reservation section के अंदर reserve हो जाएगा। मगर अब आपको पता लगा कि नहीं, आपने तो ये 21 reserve कर दिया, 21 नहीं करना था, कुछ और करना था।
+VERGANK PANCHAL:  तो आप इसपे right click करके property पे भी आ सकते हो। या आपको MAC address चाहिए, तो MAC address ले लो।
+VERGANK PANCHAL:  हालाँकि हम IP तो नहीं यहाँ change कर सकते, लेकिन MAC address तो copy कर ही सकते हैं। तो जो मैंने MAC address ले लिया यहाँ से, ok कर दिया।
+VERGANK PANCHAL:  तो अब क्या कर सकते हैं, मैं इसकी reservation यहाँ से delete कर देता हूँ, और दोबारा reserve कर देता हूँ। Right click, new reservation।
+VERGANK PANCHAL:  Reservation का कोई भी एक नाम दे दिया। जैसे मैंने बोला, boss PC। 
+VERGANK PANCHAL: ठीक है? क्या IP देना है, 192.168.0.1। अब मैंने बोला, क्या देना है, 35 कर दिया। 
+VERGANK PANCHAL: ठीक है, उसका MAC address क्या है? ये MAC address। Reservation कुछ देना है, again, दे सकते हो।
+VERGANK PANCHAL:  नहीं है तो जिसके लिए reserve कर रहे हो, उसकी detail। Add and close।
+VERGANK PANCHAL:  So ये मैंने reserve कर दिया। अब lease में अगर देखोगे, ये यहाँ से हट गया, pool वाली address वाली detail हटा दी है।
+VERGANK PANCHAL:  इधर अब 35 नहीं आ रहा। इधर 35 ही आना होगा।
+VERGANK PANCHAL:  तो इधर क्या करना होगा, या तो MAC address को disable/enable करो, अभी, क्योंकि नया आपने refresh किया है। या आप CMD open कर सकते हैं, या PowerShell open कर लो, choices yours।
+VERGANK PANCHAL:  And in past purchases, run as administrator करके open करो, that would be good approach। यहाँ क्या लिखना है, IP config forward slash release।
+VERGANK PANCHAL:  R-E-L-E-A-S-E। 
+VERGANK PANCHAL: ठीक है? तो जो IP अभी आपके machine को मिला होगा, वो IP release हो जाएगा। नया IP चाहिए, तो release की जगह हम लिखेंगे renew। 
+VERGANK PANCHAL: ठीक है? तो ये DHCP पे दोबारा request भेजेगा कि मुझे नया IP भेज दो।
+VERGANK PANCHAL:  ओह, thank you, thank you सर, thank you, thank you। Welcome सर।
+VERGANK PANCHAL:  So now ये नया IP address obtain कर रहा होगा। मिल गया वैसे तो।
+VERGANK PANCHAL:  Yes? आ गया।
+VERGANK PANCHAL:  और बताओ, बताओ। बता भी रहा है 35 मिला।
+VERGANK PANCHAL:  क्यों? क्योंकि हमने reserve ही 35 कराया है।
+VERGANK PANCHAL:  तो अब अगर आप यहाँ लिखोगे IP config, enter, तो आपके system पे detail दिखा देगा। या आप अपनी command लिख सकते हो, IP config space forward slash all।
+VERGANK PANCHAL:  तो भी आपको यहाँ पे detail दिखा देगा। 
+VERGANK PANCHAL: ठीक है? कि ये आपका IP address है, ये इस date में मिला है, इस date में expire हो जाएगा। ये आपका gateway है, ये आपका DNS है, sorry, DHCP है, ये DNS है। 
+VERGANK PANCHAL: ठीक है? तो इस तरीके से आप DHCP के साथ काम कर सकते हैं, and DHCP के थ्रू IP address allot कर सकते हैं। 
+VERGANK PANCHAL: ठीक है सर? Yes, clear, very clear।
+VERGANK PANCHAL:  So next, अभी-अभी हमने क्या करना है, नीचे कुछ और एक section आ रहा है, which is filter। अच्छा, filter से पहले, अभी हम scope options में देख लें कि कुछ और options हमें दिखाई दें।
+VERGANK PANCHAL:  Scope options में अगर देखें, अभी आपका system DHCP जब किसी भी machine को IP address दे रहा है, तो वो क्या बता रहा है? आपके router का IP और आपके DNS का IP।
+VERGANK PANCHAL:  Domain name इसलिए नहीं बता रहा क्योंकि machine ये खुद workload में काम कर रहा है। So अगर आपका system domain में होगा, तो domain की detail भी बता देगा।
+VERGANK PANCHAL:  But अगर आप additional कुछ services, additional run करना चाहते हो, तो आप run कर सकते हो। जैसे हमने MTP की बात करी थी, अक्सर कंपनी कर लेती है।
+VERGANK PANCHAL:  तो आप यहाँ से कर सकते हो। क्या?
+VERGANK PANCHAL:  या तो scope option पे right click कर दो, या खाली area में right click कर दो, configure option का एक section आ रहा है। आप इसपे click करेंगे, and यहाँ से आप configure कर सकते हैं।
+VERGANK PANCHAL:  जैसे router की detail तो ये बता रहा है। Time server बताना है, तो ये वाली services select करनी पड़ेगी।
+VERGANK PANCHAL:  इसको select करोगे, आपने server की detail बतानी है, जिस भी server को जो आपका MTP होगा, उन्हीं की यही MTP होगी। कोई और है, उस server का नाम आप यहाँ बता सकते हो।
+VERGANK PANCHAL:  अभी यही है, तो इसी की detail भी दे सकते हो। जैसे मैंने बोला, WinSRV-ASNZ-03, and resolve पे click किया, तो system का IP आ जाएगा।
+VERGANK PANCHAL:  Add button पे click करोगे, apply करोगे, तो ये as a time server भी काम करेगा। तो इस system का जो भी time zone है, ये वो time zone भी उसके साथ shrink कराएगा।
+VERGANK PANCHAL:  वैसे आगे हमारे पास ADMI भी policies आएँगी, जिसके through हम काम कर सकते हैं। और rule भी है स्पेसिफिक, तो हम उसपे बात करेंगे, चर्चा करेंगे, आगे क्या करना है, कैसे करना है।
+VERGANK PANCHAL:  But अगर आप ऐसे ही बनाना चाहें, तो बना सकते हैं। Ok कर देंगे।
+VERGANK PANCHAL:  Then we have the filter option। Filter option बड़ा अच्छा feature है।
+VERGANK PANCHAL:  अगर आपके network में, जैसे कई बार क्या होता है, हमारे घर में कोई ऐसे रिश्तेदार आ जाते हैं, जिन्हें हम नहीं बोलना चाहते। तो हम उन्हें मना तो नहीं कर सकते, लेकिन उनसे बचने के हम बहुत सारे बहाने ढूँढ लेते हैं।
+VERGANK PANCHAL:  जैसे मान लो, phone करके वो पूछ रहे हैं कि भाई, हम अभी आज जाने का plan कर रहे हैं। तो हम उन्हें phone पे बोल देते हैं, यार, अभी तुम्हारा निकलने का plan होगा, कल आ जाना, या परसों आ जाना।
+VERGANK PANCHAL:  तो कई बार चीजें delay हो जाती हैं। या कई बार जैसे ही वो आ गए, तो हम कुछ बहाना बनाने लगते हैं कि यार, अभी-अभी निकलना है, कहीं जाना था, तो कुछ plan कर रहे थे, और फिर एकदम से आ गए।
+VERGANK PANCHAL:  तो ऐसे cases में। ऐसे कैसे हो सकता है?
+VERGANK PANCHAL:  हमारे पास अनऑथराइज़्ड devices हमारे network के अंदर आ जाते हैं। तो अगर मैं ऐसे devices को, unauthorized devices को चाहता हूँ कि DHCP IP address न दे, तो हमारे पास वो option है।
+VERGANK PANCHAL:  या अगर मैं चाहता हूँ कि हमारे कंपनी में कौन-कौन से authorized devices हैं, मतलब जो हमने कंपनी के लिए purchase किए हैं, जो हमने अपनी कंपनी के assets भी बोलते हैं। तो हमारे पास inventory होगी, तो हम उनके MAC addresses को add करा सकते हैं कि इन-इन को मिल जाए, बाकी किसी को नहीं।
+VERGANK PANCHAL:  Choice yours। अब आपको पता है, जैसे आपके boss के साथ कोई बंदा आ रहा है, जिसको आप IP address नहीं देना चाहते।
+VERGANK PANCHAL:  तो उसका consent address निकालकर, MAC address लेकर, आप deny section में right click करके, इसे पहले enable कर दो। और enable करके आप new filter बनाओ, और उसके device का MAC address दे दो।
+VERGANK PANCHAL:  सही है। और add कर दो।
+VERGANK PANCHAL:  Add करने का मतलब ये है कि उसके computer को अगर आपने बता भी दिया, या network में connect भी करवा दिया, तो भी उसको DHCP हमारा IP address दे देगा। या same way, allow।
+VERGANK PANCHAL:  Allow के अंदर क्या है? Allow को जब आप enable करते हो, तो allow में आपको new filter बनाना पड़ेगा, और एक-एक करके सभी computers की assets inventory करनी पड़ेगी।
+VERGANK PANCHAL:  तो जब आप assets की inventory कर देते हो, MAC addresses define कर देते हो, तो इन्हीं computers को IP address मिलेगा, किसी और को नहीं मिलेगा। सही, सही।
+VERGANK PANCHAL:  तो choice yours कि आपने क्या करना है। अच्छा, इसी में guest options भी होता होगा फिर, या नहीं?
+VERGANK PANCHAL:  Guest options मतलब सर? यानी guest options, जिसको temporary देना है, बस।
+VERGANK PANCHAL:  नहीं, नहीं, temporary तो सभी को ही है सर। No contact, no filter वैसे ही रहने जाएगा।
+VERGANK PANCHAL:  नहीं, नहीं, for the time being, for one hour या two hour, उसको guest नहीं होता। 
+VERGANK PANCHAL: ठीक है। उसमें customization चाहिए। अच्छा।
+VERGANK PANCHAL:  Normal। Normal। 
+VERGANK PANCHAL: ठीक है। शुक्रिया। इसी से, जैसे server का backup लेना है, तो आप server name पे right click करोगे, एक section आ रहा है backup।
+VERGANK PANCHAL:  आप backup पे click कर दो। जैसे ही backup पे click करोगे, तो एक path अपने आप ढूँढ भी रहा है।
+VERGANK PANCHAL:  C drive के अंदर, Windows folder। Windows folder के अंदर अगर हम देखेंगे, तो ये कहीं नीचे की तरफ scroll करें हम, ये आया है system32।
+VERGANK PANCHAL:  इसमें DHCP और इसमें backup। Backup के अंदर एक folder बना है new।
+VERGANK PANCHAL:  आप चाहें तो C drive में backup रख सकते हैं, लेकिन अगर किसी और path पे चाहते हैं, जैसे D drive, E drive अगर आपके पास server पे है, तो वहाँ भी रख सकते हो। या storage अगर आपके पास है, और आपके पास NAS वगैरह है, SN वगैरह है, वहाँ रखना चाहते हैं, तो you can do that।
+VERGANK PANCHAL:  But आपके पास वो path होना चाहिए। अभी हमारे पास नहीं है, तो फिलहाल हम यही रखते हैं।
+VERGANK PANCHAL:  Backup के अंदर हम क्या करते हैं, new में नहीं रखते, एक नई date बना देते हैं आज की। जैसे आज है 5 तारीख, 12वाँ महीना, start date 2026।
+VERGANK PANCHAL:  2026। 
+VERGANK PANCHAL: ठीक है, मैंने आज की date डाल दी। Ok किया? Ok किया।
+VERGANK PANCHAL:  तो अभी जो server के अंदर configuration है, इस configuration का backup उस location पे store हो गया होगा। ज़रा एक बार check भी कर लेते हैं। 
+VERGANK PANCHAL: ठीक है। So इसमें open कर दिया। C drive open करता हूँ मैं।
+VERGANK PANCHAL:  Windows। Windows 32।
+VERGANK PANCHAL:  And DHCP।
+VERGANK PANCHAL:  DHCP। और date वाला आ जाएगा।
+VERGANK PANCHAL:  नहीं, back, back। ओह, sorry, backup।
+VERGANK PANCHAL:  और backup के अंदर हमारी date वाला folder। और फिर यहाँ पर ये backup file आ जाएगी।
+VERGANK PANCHAL:  Clear। So now, कल को अगर मान लो आप DHCP पे कुछ काम कर रहे हैं, and काम करते हुए गलती से आपसे कुछ हट जाता है, जैसे let's suppose आपका reservation।
+VERGANK PANCHAL:  तो reservation ही मान लो आपका reservation delete हो गया। या इस period में कुछ पढ़ा था, वहाँ से हट गया।
+VERGANK PANCHAL:  या pool में से कुछ हट गया। जैसे आपका DNS की detail हट गई, गलती से।
+VERGANK PANCHAL:  For an example। So what you can do, आप restore कर सकते हैं।
+VERGANK PANCHAL:  But उस case में आपको ये ध्यान रखना होगा, जब restore करेंगे, तो for a time being, DHCP की services restart भी होंगी। तो if you can take a risk, restore के case में, तो आप risk ले लें।
+VERGANK PANCHAL:  पहली चीज तो, overwrite आपको delete unauthorized के लिए करनी नहीं चाहिए, कुछ भी। लेकिन अगर आपने कर दिया, तो DHCP की services एक बार reboot भी होंगी।
+VERGANK PANCHAL:  तो अब अगर आपने restore भी करना है, तो restore आप कर सकते हैं। ये by default उसी path पे चला जाएगा, जहाँ आपने backup लिया था।
+VERGANK PANCHAL:  So backup हमने लिया था इस folder के अंदर। इसे click करते हैं ok।
+VERGANK PANCHAL:  ये बोल भी रहा है कि आपकी DHCP की services in fact होंगी, एक बार reboot होगी। अरे ठीक है।
+VERGANK PANCHAL:  Reboot तो नहीं बोल रहा, ये कह रहा है stop होगी और restart। अरे ठीक है, कोई issue नहीं होगा।
+VERGANK PANCHAL:  Ok। Great, great।
+VERGANK PANCHAL:  Thank you सर, thank you। So now you can click now, it's successfully restored।
+VERGANK PANCHAL:  Ok। दोबारा retry करते हैं।
+VERGANK PANCHAL:  और check करते हैं scope options। Reservation sheet तो हमारे पास, देखो reservation वापस आ गई है।
+VERGANK PANCHAL:  और जब हम pool में जाएंगे, तो pool के अंदर हमारा एक option वापस आ गया है। बहुत ही आराम, बहुत ही आराम।
+VERGANK PANCHAL:  So because system32 से हम इसके अंदर काम कर सकते हैं। Clear?
+VERGANK PANCHAL:  Yes। चले आगे थोड़ा-थोड़ा।
+VERGANK PANCHAL:  जी, जी। चले आगे।
+VERGANK PANCHAL:  बिल्कुल, बिल्कुल। So अब मैं क्या करता हूँ, इसके अंदर एक और scope बना देता हूँ। 
+VERGANK PANCHAL: ठीक है? scope बनाया, let's suppose मैंने इस बार नाम दे दिया, AS Network Zone Prod।
+VERGANK PANCHAL:  Prod मतलब ये production के लिए। वो lab के लिए था, ये prod के लिए।
+VERGANK PANCHAL:  Next, range दे दी हमने, let's suppose 168। 168, 0।
+VERGANK PANCHAL:  Sorry, 168। 1.
+VERGANK PANCHAL:  168। 190।
+VERGANK PANCHAL:  68। 1.254 तक हमने ले लिया। 
+VERGANK PANCHAL: ठीक है, clear। Next, exclude कुछ करना है IP तो कर सकते हैं। फिलहाल मैं नहीं कर रहा।
+VERGANK PANCHAL:  जितने भी time के लिए आपको ये रखना है, उतने time के लिए रख सकते हैं। मैं इसे भी 9 hours के लिए ही रख रहा हूँ।
+VERGANK PANCHAL:  Next, activate कर लेते हैं, configure कर लेते हैं services। अभी ये सब कुछ नहीं कर रहा मैं फिलहाल। 
+VERGANK PANCHAL: ठीक है? क्योंकि ये पता लग गया। आप कर सकते हैं, but फिलहाल के लिए मैंने छोड़ दिया।
+VERGANK PANCHAL:  जी। तो ये दो scopes बन गए।
+VERGANK PANCHAL:  अब मैं मान के चलता हूँ कि ये जो दोनों scopes थे, ये दोनों scopes पे हमने setting करी थी, 190 to 168, 0.1 वाली series और 190 to 168, 1.2 वाली series। इनमें मैंने /23 किया हुआ था।
+VERGANK PANCHAL:  यानी कि 255, 255, 254.0 किया हुआ था। Now, ये दोनों ही range हैं, prod और lab, दोनों ही एक साथ काम करती हैं।
+VERGANK PANCHAL:  या एक ही department के लिए, अभी तो मैंने अलग-अलग नाम दिया, but लिखा तो मैंने यही है ना, AS Network Zone, दोनों में। एक lab है, prod है, बस इतना ही फर्क है, nothing else।
+VERGANK PANCHAL:  But ये दोनों एक ही के लिए काम करती हैं। तो अब मैं क्या चाहता हूँ, दोनों एक ही group के अंदर रखे जाएँ।
+VERGANK PANCHAL:  तो हमारे पास एक section होता है, which is called scope के नीचे, ये एक section आ रहा है, super scope। कई बार interviews में पूछा जाता है, what is super scope।
+VERGANK PANCHAL:  So super scope is a collection of multi scopes। So अगर अब आप यहाँ next करेंगे, scope का कोई भी नाम दे दो।
+VERGANK PANCHAL:  Let's suppose मैंने नाम दिया AS Network Zone, या short में लिख देते हैं AS Network Zone underscore IP। 
+VERGANK PANCHAL: ठीक है? Next किया। तो यहाँ जितने भी आपने scopes बना रखे होंगे, आपने चाहे 2 बना रखे हों या 10 बना रखे हों, सबकी list दिखा रहा होगा।
+VERGANK PANCHAL:  तो आपको उस group के अंदर कौन-कौन से रखने हैं, वो आप choose करेंगे। तो कैसे?
+VERGANK PANCHAL:  Control button दबाना है, और key से select करना है। 
+VERGANK PANCHAL: ठीक है? दो तो होंगे कम से कम, दो से ज्यादा भी हो सकते हैं, दो तो होंगे। कम से कम।
+VERGANK PANCHAL:  तो आप select करेंगे control button के साथ। Next and finish।
+VERGANK PANCHAL:  तो ये दोनों एक ही group के अंदर देखने को नज़र आएँगे। So this is your super scope।
+VERGANK PANCHAL:  So कई बार पूछा जाता है, what is super scope। So super scope is a collection of scopes।
+VERGANK PANCHAL:  जहाँ पर हमारे पास एक से ज्यादा range होती है, हम range को हम group बनाकर रख लेते हैं। And for manageable purpose, it is good for us।
+VERGANK PANCHAL:  हम easily identify कर सकते हैं। So that's why we have created super scope। 
+VERGANK PANCHAL: ठीक है? सही। तीसरा, इसमें एक section दिखता है, new multicast scope।
+VERGANK PANCHAL:  It's rare कि हम इसे कंपनी में configure करें, but अगर जरूरत पड़ती है, we can do that। But जरूरत interview में पड़ेगी, ये पूछा जा सकता है, पहला scope क्या होता है, दूसरा super scope क्या होता है, तीसरा multicast scope क्या होता है।
+VERGANK PANCHAL:  तो multicast scope तब काम किया जाता है, जब आपकी कंपनी के अंदर multicasting के devices लगेंगे। So let's suppose कि अभी मैं इसे test नाम से बना रहा हूँ।
+VERGANK PANCHAL:  So now you can see, it's asking about the IP version 4 का D class। देखो, 224.0.0.0 से लेकर 239.254.200।
+VERGANK PANCHAL:  तो D class का IP पूछ रहा है। सही।
+VERGANK PANCHAL:  अगर आपके कंपनी में multicast करने के लिए devices लगे हैं, तो आप इसको use करेंगे, otherwise suggest नहीं करेंगे। सही। 
+VERGANK PANCHAL: ठीक है? So ज्यादातर ये हमारे applications या services पे चलते हैं। इनका हम बहुत rare use करते हैं।
+VERGANK PANCHAL:  अगर है, तो you can use it। Otherwise, इसकी जरूरत नहीं पड़ेगी।
+VERGANK PANCHAL:  So multicast scope is for multicasting devices और multicasting network work। सही। 
+VERGANK PANCHAL: ठीक है? So फिलहाल मैं इसे create नहीं कर रहा हूँ।
+VERGANK PANCHAL:  Clear है सर? बिल्कुल, मुझे clear है।
+VERGANK PANCHAL:  Very clear। इस तरीके से हम DHCP server बना सकते हैं।
+VERGANK PANCHAL:  अभी जो हमने आज DHCP देखा है, इसमें कोई failover नहीं करा, यानी failover cluster कुछ नहीं बनाया हमने। कोई high availability enable नहीं करी, बस एक ही server बनाया।
+VERGANK PANCHAL:  Same way, आप क्या कर सकते हैं, दूसरा एक और server ले सकते हैं lab के अंदर, और एक और server पे DHCP का rule बना लें, जैसे हमने बात करी थी rule के अंदर, कि आप क्या कर सकते हैं, range use कर सकते हैं दो different, जो PPT में हम discuss कर रहे थे, sorry, header में, कि एक server पे ये range दे दी, एक server पे ये range दे दी। और उसके बाद आप क्या करो, एक server को down करो।
+VERGANK PANCHAL:  आपके पास तीन machines होनी चाहिए। तो तीसरे, तीसरी machine पे आप जाके check करो, down करने के बाद, क्या हमें ये वाला machine IP दे रहा है या नहीं दे रहा है।
+VERGANK PANCHAL:  यानी कि LAN card disable enable कर दो, या IP config release renew command चला सकते हो। तो उसके बाद आप identify करके देखो कि क्या दूसरे DHCP आप IP ये दे रहा है या नहीं दे रहा है।
+VERGANK PANCHAL:  That you can do। 
+VERGANK PANCHAL: ठीक है? Yes सर। So ये हम लोगों ने lab setup कर लिया।
+VERGANK PANCHAL:  Failover cluster we will see, जब हम failover का chapter पढ़ रहे होंगे, तब उसको देखेंगे। 
+VERGANK PANCHAL: ठीक है? किसी का कोई query है सर, तो आप पूछ सकते हैं।
+VERGANK PANCHAL:  बस थोड़ा सा, एक बार-बार अटक रहा है सर, वो जो दो scope बनाए थे ना आपने, वो थोड़ा समझा दें, 23 वाला। 24 से 23, बस वो थोड़ा सा समझा दें, तो revise हो जाएगा मुझको।
+VERGANK PANCHAL:  दो scopes सर, समझाने में कौन से वाले? जब आप दो network बनाते हैं ना सर, scope के अंदर, 24 था ना, तो हमने वहाँ पे दो बना दिए थे।
+VERGANK PANCHAL:  हाँ। जी।
+VERGANK PANCHAL:  बस वो थोड़ा सा बस। So अभी उसकी division कैसे हुई थी बस?
+VERGANK PANCHAL:  अभी तो हमने subnet masters का 255.254.0 ही रखा था। जी हाँ, जी हाँ।
+VERGANK PANCHAL:  आप 255.254.0, 254.0 करके रखें, और आप अपने कंप्यूटर को free IP attach करें। जी, जी। 
+VERGANK PANCHAL: ठीक है? तो आप जब lab setup करोगे, तो lab setup के लिए आपने ये जो PPT वाला example है, ये subnet रखना है। एक machine को आपने IP address दे दिया, for example 2, और दूसरे server को IP दे दिया 2, subnet mask ये वाला, दोनों में।
+VERGANK PANCHAL:  सही है, सही है। 
+VERGANK PANCHAL: ठीक? तो अब आपने क्या करना है? अब आपने ये करना है, पहले server पे, आप जब pool बनाओगे, पहले server पे pool बनाया आपने, let's suppose 190 to 168, 0.0.0, sorry, 1 से लेकर कहाँ तक दे सकते हैं?
+VERGANK PANCHAL:  254 आ जाएगा। 254 तो आ जाएगा, लेकिन हम इसमें ज्यादा भी दे सकते हैं।
+VERGANK PANCHAL:  254 ही रख लेते हैं। चलो, 254 ही रख लेते हैं।
+VERGANK PANCHAL:  254। अच्छा, ये वाला keyboard इधर से काम नहीं करेगा।
+VERGANK PANCHAL:  254। 
+VERGANK PANCHAL: ठीक है? सबनेट ले लिया। फिर इसी पे ही आपने एक और pool बना लिया, 190 to 168, 0.0, sorry, 1.0, 1 से लेकर 254। 
+VERGANK PANCHAL: ठीक है? /20। ये दो scopes बनेंगे।
+VERGANK PANCHAL:  सही है। 
+VERGANK PANCHAL: ठीक है? Same way आप दूसरे server पे भी करोगे। दूसरे server पे करोगे।
+VERGANK PANCHAL:  या इतना पूरा आपको ले जाने की जरूरत नहीं पड़ेगी। आप एक काम कर सकते हो, इसे कम ही कर लो।
+VERGANK PANCHAL:  आप 1 से लेकर 100 तक इस पे configure कर लो। जी, जी, सही बात है।
+VERGANK PANCHAL:  इतना ले जाने की जरूरत नहीं है ना? जी, जी, बिल्कुल clear।
+VERGANK PANCHAL:  1 से 100 तक कर लेते हैं। जी, जी।
+VERGANK PANCHAL:  ये practice रहेगी। और यहाँ पर हम लिख सकते हैं, 168 और 254 या जहाँ तक भी आपको ले जाना है, आप ले जाएँ।
+VERGANK PANCHAL:  Same way कि आप 101 से start करेंगे, और 254 तक ये range चली जाएगी। तो अब इसके बाद, जब आपने ये पहले server पे दो scope बना लिए, दूसरे server पे दो scope बना लिए, फिर कोई भी एक server down कर दिया, और दूसरे server का आप client machine पे जाके देखो कि ये दूसरी machine से IP address मिल रहा है या नहीं मिल रहा है।
+VERGANK PANCHAL:  सही है। बिल्कुल।
+VERGANK PANCHAL:  तो हमने इसलिए बनाए थे, क्योंकि ये दोनों IP department के लिए थे, तो हमने इसको use किया। सही।
+VERGANK PANCHAL:  Clear है सर। 
+VERGANK PANCHAL: ठीक, ठीक। बहुत-बहुत शुक्रिया। और कोई query सर?
+VERGANK PANCHAL:  आप मान के चल सकते हैं खामोशी को। 
+VERGANK PANCHAL: ठीक। So फिर आज के session में हम इसमें इतना ही रखने वाले हैं, DHCP के अंदर। And once the lab will be completed, then it would be good।
+VERGANK PANCHAL:  And कल फिर हम इसमें आगे कुछ और basic चीजें हैं अभी जो मेरे को और पढ़ानी हैं, अभी मैं क्योंकि उनसे recall नहीं कर पा रहा हूँ, but I will have to check the book first। And book में से एक बार मैं refer करके फिर मैं करूँगा।
+VERGANK PANCHAL:  But coming week जो हमारा होगा, उसमें हमारे फिर parallelly chapters जितने भी हैं, वो सारे के सारे आपको पहले ही मिल जाएंगे, ये वाले वाले। लेकिन कल की क्लास तक, अभी हम लोग, मैं एक बार book देखूँगा, और book देख के फिर मैं decide करूँगा कि हमें कल क्या करना है।
+VERGANK PANCHAL:  Right? But अभी DHCP की आप एक बार practice करके देखें, कोई challenges आएँगे, then you can ask।
+VERGANK PANCHAL:  जी, बहुत बेहतर है। 
+VERGANK PANCHAL: ठीक है। एक चीज और मेरा सर, आप लोगों से, सभी से, support required। And the support is, again, I will go over the YouTube।
+VERGANK PANCHAL:  आप जब AS Network Zone के channel को open करते हैं, तो इस channel के अंदर अगर आप देखेंगे, एक section आता है यहाँ पर post का। So इसमें daily मैं कुछ post publish करता हूँ।
+VERGANK PANCHAL:  Right? सही, सही।
+VERGANK PANCHAL:  तो इसके अंदर कुछ critical parts भी हैं, या interview से related information भी है, you can refer कि अभी आज की ये post है, 6 घंटे पहले ये post publish हुई है। Apart of the daily, लगभग I think ये 9 बजे या 11 बजे का कुछ time period है, जिस time पे ये विशाल ने post किए हुए questions।
+VERGANK PANCHAL:  So लगभग 9 बजे, I think 11 बजे के आसपास, 11-12 बजे आप एक बार इस session में ये post वाला section खोल के देख लें, तो आपको यहाँ पर question of the day मिल जाएगा। ये questions VMware, cloud computing, networking से related मिलते हैं।
+VERGANK PANCHAL:  So इसका कोई marks नहीं है, ऐसा नहीं है कि कोई lab से हमारे marks कट जाएंगे, but you will get the few questions। So आपको question मिलेगा, चार options मिलेंगे, you can give the answers।
+VERGANK PANCHAL:  So आपको जो भी best लग रहा है, वो आप answer choose कर सकते हैं। जैसे ही आप click करेंगे, click करने के बाद, अगर आपने सही select किया है तो भी, और गलत select किया है तो भी, explanation should be कि why this answer is।
+VERGANK PANCHAL:  Right? So I will suggest कि आप एक बार इस section को जरूर देखें, और ये चीज, इसमें participate भी जरूर करें।
+VERGANK PANCHAL:  So daily अगर नहीं भी मिल रहा है आपका, तो कोशिश जरूर करें कि हर, कम से कम alternate days पे आप इसे open कर लें अपने assays। मैं तो रोजाना कर रहा हूँ।
+VERGANK PANCHAL:  अच्छा, अच्छा। Thank you सर, thank you so much।
+VERGANK PANCHAL:  But बाकी teammates I don't know कि अभी आप लोगों को पता था या नहीं, but ये हम लोगों के AS Network Zone के channel में post section के अंदर ये चीजें आती हैं, so आप इससे refer कर सकते हैं। 
+VERGANK PANCHAL: ठीक है? So it will give you the assistance। और अगर आपका कुछ query है, explanation से भी solve नहीं हो पाया, I will suggest कि पहले तो वैसे आप Google वगैरह की reference ले लें कि आपको क्यों नहीं समझ में आया, but still question है, तो you can take it as a parking, और आप वो query आप अपना-अपना class में भी discuss कर सकते हैं, as a theoretical level पे भी क्या challenge है।
+VERGANK PANCHAL:  क्योंकि अब जैसे VMware से related question है, तो अब यहाँ VMware की class तो कर नहीं रहे, but in general बात करके, discussion करके, उसको sort out कर सकते हैं। Cloud कर रहे हैं, तो cloud की class में आप लोग पूछ सकते हैं, क्योंकि almost हम काफी सारे teammates cloud की class में हैं, तो cloud वाले session में हम discuss कर लेंगे।
+VERGANK PANCHAL:  Server का है, तो server का यहाँ आप discuss कर सकते हैं। Right?
+VERGANK PANCHAL:  So I will be, I would be very happy अगर आपको कोई query नहीं समझ में आ रही, तो हम यहाँ पर भी discuss कर सकते हैं। सही है।
+VERGANK PANCHAL:  बहुत-बहुत शुक्रिया। ये कर सकते हैं।
+VERGANK PANCHAL:  बिल्कुल। सर, इसमें एक और request करनी थी।
+VERGANK PANCHAL:  जी। क्योंकि आप लोग तो ये बना ही रहे हैं, तो क्या जो-जो बनते जा रहे हैं, उसका एक folder में आप लोग add कर सकेंगे?
+VERGANK PANCHAL:  क्योंकि ये तो अच्छा खासा, बेहतरीन चीज बन जाती है। हाँ सर, बिल्कुल।
+VERGANK PANCHAL:  मेरे पास almost booking मैं ही ये pass कर देता हूँ विशाल को, और फिर वो इसे publish करते हैं। क्योंकि इसे publish करने में काफी अच्छा खासा time लग जाता है, क्योंकि schedule करने में।
+VERGANK PANCHAL:  जी, जी। एक ही morning में, सुबह 11 बजे बैठे, और post में login कर दिया, और post डाल दिया।
+VERGANK PANCHAL:  कहीं-कहीं छूट जाती है। ऐसे case में monthly schedule करके छोड़ देते हैं।
+VERGANK PANCHAL:  तो questions ज्यादातर case के अंदर मैं ही authorize करता हूँ, मैं ही बनाता हूँ, और फिर मैं share करता हूँ। So post है, but वो post अगर मैं share करूँगा, तो मेरे को उसमें से फिर answers remove करने पड़ेंगे पहले।
+VERGANK PANCHAL:  अच्छा। क्या answers?
+VERGANK PANCHAL:  जी, जी। मिल जाएंगे?
+VERGANK PANCHAL:  मिल जाएगी ना? वो कहते हैं ना post की खोज।
+VERGANK PANCHAL:  वो मिल जाएगी, दिक्कत हो जाएगी। सही है।
+VERGANK PANCHAL:  But मैं as a reference, जो पिछले months के हैं, वो share करूँगा। हाँ, नहीं, जो सहूलत हो, कोई ऐसा नहीं है जो time लगे।
+VERGANK PANCHAL:  क्योंकि मैं सोच रहा था, मैं इसको ना screenshot लेके जमा करूँ, फिर इसकी एक PDF बना दूँ, कुछ, मेरा दिमाग ऐसा चल रहा था। उसकी, उसकी जरूरत नहीं पड़ेगी, वैसे मेरे पास बाकी doc files हैं, वो मैं आपके साथ share कर दूँगा।
+VERGANK PANCHAL:  इस month की, previous months की हैं, वो मैं आपके साथ share कर दूँगा। आपकी मदद से।
+VERGANK PANCHAL:  जी, जी। अंतराल जब हो जाएगा, तो फिर मैं आपको दे दूँगा।
+VERGANK PANCHAL:  सही है, सही है। बहुत-बहुत शुक्रिया सर। 
+VERGANK PANCHAL: ठीक है ना सर। अच्छा, कल हम Azure की है या आपकी मसरूफियत है? कल के लिए भी मैं, क्योंकि ये थोड़ा सा Nutanix का मेरा बस ये है, मेरा almost ending में बैठे हैं।
+VERGANK PANCHAL:  क्योंकि उनके हम लोगों ने आज hypervisors deploy कर दिए थे, उनका जैसे VMware में vCenter होता है, यहाँ presence central होता है, तो हमने deploy-डिप्लॉय कर दिया, cluster-व्लस्टर सब बना दिया। अभी हमने last, आज क्या किया है, ESS, जो हमारे AHB होते हैं, हाइपर CNAPPs, उनपे हमने बस patch करके update किया है।
+VERGANK PANCHAL:  क्योंकि जो हमारे नवंबर month तक के patch आए हैं, वो हमने deploy किए हैं। तो कल हमने एक बार उसका बस testing करनी है, कुछ VM वगैरह की बना के deploy करके, कि वो सही काम कर रहा है या नहीं।
+VERGANK PANCHAL:  और DR की एक छोटी सी testing करनी है, हमने उसको drill करनी है, तो उसमें वो test करके हमारा वो fix हो जाएगा। तो for Nutanix, sorry, for Azure, शायद मैं कल के लिए और time नहीं दे पाऊँगा, but उसके बाद आएगा।
+VERGANK PANCHAL:  नहीं, नहीं सर, सही है, जैसा आपको सहूलत है, उसमें कोई issue नहीं है। बस ज़रा हम आराम से सो जाएँगे, इसलिए पूछ रहे थे।
+VERGANK PANCHAL:  हाँ, हाँ, नहीं, नहीं, कल, कल के लिए नहीं कर पाएँगे, but उसके बाद finally कर देंगे। अच्छा, एक और सर, मैं ज्यादा कंबल हो रहा हूँ, हो सकता है आप भी बोलें।
+VERGANK PANCHAL:  नहीं, नहीं। अच्छा, हमें भी छोटे-छोटे से project मिल जाएँ, तो हमारी practice हो जाएगी।
+VERGANK PANCHAL:  मेरी इसके regarding नवीन जी से भी बात हो रही थी, कि ये subcourse की अभी हम जो-जो चीजें करते जा रहे हैं, उससे related कुछ चीजें मेरे को मिलेंगी। तो definitely आपको मिलेंगी।
+VERGANK PANCHAL:  बहुत शुक्रिया। और अगर ये कुछ case में लगेगा कि आप लोग already वो सारी की सारी चीजें कर सकते हैं, तो मैं आप लोगों से, मैं direct बोल दूँगा कि भाई, मुझे ये बताओ कि भाई, मेरे पास ये काम है, आप इसे कितने time में complete कर देंगे?
+VERGANK PANCHAL:  इसका ऐसा-ऐसा, और-और ना, आप इसे charge लोगे, मुझे बता दो, और आप। सर, हमें पैसे का तो कुछ नहीं है, बस काम आना चाहिए।
+VERGANK PANCHAL:  है सर, मेरे को है, क्योंकि अगर मैं आपसे काम करवाऊँगा, मान लो आपने गलत किया, तो मैं आपको डाँट भी सकता हूँ। अच्छा, अच्छा, फिर सही है।
+VERGANK PANCHAL:  आप वैसे भी डाँट रहे हैं, अभी भी तो डाँटा ना आपने, कि सवाल जिससे पूछो, वो पूरा जवाब दे। तो मतलब internal, मतलब मेरा इस तरीके से रहता है कि कई बार इस तरीके के projects होते हैं, तो मैं student के साथ ही share कर लेता हूँ।
+VERGANK PANCHAL:  Student को बता देता हूँ, भाई देखो, मेरे को इतना मिल रहा है, मैं आपको इतना दूँगा, if you are agree, आप इसको deploy कर दो, या ये चीजें कर दो, ये-ये कर दो। या कई बार support projects होते हैं, तो support के projects में ये रहता है कि जैसे tech supports हैं, कई बार कुछ student कहते हैं कि सर, मैं 4 घंटे के लिए free हूँ, और 4 घंटे मेरे slot free हैं, तो इस time के लिए मेरे को अगर कुछ इस तरीके का tech support
+VERGANK PANCHAL:  work मिल जाए, जो remote base पे हो, तो मैं ऐसा कर सकता हूँ। हालाँकि मेरे tech support के projects थोड़े कम चल रहे हैं, कम क्या, ना के बराबर ही हैं, but last year मेरे पास काफी सारे थे, तो you will not believe कि जितनी मैं earning salary से ले रहा था, उससे ज्यादा मैं tech support student को अपने pay करने के बाद भी बचा पा रहा था। Right?
+VERGANK PANCHAL:  तो इस year मेरे पास अभी कम है, reasoning might be कि मैं अपने office के अंदर ज्यादा मशगूल था, so मैं उस तरीके के projects नहीं ले पाया। But इस तरीके का भी work आता है, तो of course मैं students को involve कर लेता हूँ।
+VERGANK PANCHAL:  जो-जो मुझे बोलता है, मैं उसको tick mark कर देता हूँ। मुझे कर लीजिए सर, tick mark, बिल्कुल, red colors से नहीं, अच्छे वाले colors से कर लें।
+VERGANK PANCHAL:  जी, जी, जी। 
+VERGANK PANCHAL: ठीक है। ठीक है। कोई-कोई नहीं। 
+VERGANK PANCHAL: ठीक है। ठीक है जी सर, आज के लिए इतना ही, और कल के session में फिर आगे further चीजें start करते हैं, एक बार। बहुत शुक्रिया, बहुत शुक्रिया।
+VERGANK PANCHAL:  Thank you, thank you। Have a good night।
+VERGANK PANCHAL:  Thank you, thank you. Happy weekend, enjoy your day.
+VERGANK PANCHAL:  Thank you सर, thank you।

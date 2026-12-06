@@ -1,0 +1,54 @@
+﻿Front,Back
+What does DHCP stand for?,Dynamic Host Configuration Protocol
+What is DHCP's main job?,To give IP addresses (and settings like gateway and DNS) to devices automatically
+Name the four types of communication,"Unicast, multicast, broadcast, anycast"
+Unicast means?,One sender to one receiver (one-to-one)
+Multicast means?,One sender to a chosen group (like a class)
+Broadcast means?,One sender to everyone on the network (like a loudspeaker or FM radio)
+Anycast means?,One address shared by several devices; the packet goes to the nearest one
+Which IP version has no broadcast?,IPv6 (it uses multicast instead)
+Why does a new device broadcast on the network?,It has no IP and doesn't know who the DHCP server is
+Two ways to stop a device broadcasting for an IP?,"Give it a static IP by hand, or put a DHCP server on the network"
+Where is the DHCP Client service and do you install it?,Built into every OS (services.msc → DHCP Client); no install needed
+Which ports does DHCP use?,"Server UDP 67, client UDP 68"
+Address a Windows PC gives itself when no DHCP answers?,APIPA: 169.254.x.x
+"Besides the IP, what does DHCP give clients?","Subnet mask, default gateway, DNS server(s), domain name (optionally a time server)"
+What does NTP stand for?,Network Time Protocol
+What is a scope?,A range of IP addresses the DHCP server hands out
+"In 192.168.0.0/24, how many bits are network ID and host ID?","24 bits network ID, 8 bits host ID"
+"How many usable hosts in a /24, and why?",254: 256 values minus the network (.0) and broadcast (.255) addresses
+What does CIDR stand for?,Classless Inter-Domain Routing (slash notation like /24)
+Subnet mask for /24 and for /23?,/24 = 255.255.255.0; /23 = 255.255.254.0
+Why create multiple scopes in a company?,"Less broadcast, servers separate from users, one scope per department/VLAN, easier management"
+Who creates VLANs and who creates the matching DHCP scopes?,The network team creates VLANs on switches; the server team creates a scope for each VLAN's subnet
+What is the 80/20 golden rule?,"Split one network's addresses: 80% on DHCP Server 01, 20% on Server 02, with no overlap"
+Is the 80/20 split fixed?,"No: 70/30, 60/40 or 50/50 also work"
+"In Windows, how do two servers split one scope?",Create the same scope on both and use exclusions so each gives out only its part
+"If a DHCP server crashes at 11:30, who is affected?",Only devices that need a new IP after the crash; devices with a lease keep working
+What does a router need so DHCP works across subnets?,"A DHCP relay agent (IP helper), because broadcasts don't cross routers"
+Which feature syncs two DHCP servers without a cluster?,DHCP Failover (Windows Server 2012+): Load Balance or Hot Standby
+L2 switch vs L3 switch?,L2 switches by MAC address in one network; L3 also routes by IP address
+Managed vs unmanaged switch?,"Unmanaged = plug and play, no settings; managed = configurable (VLANs, port security, STP)"
+Three kinds of devices that can be a DHCP server?,"A server OS (Windows/Linux), a managed L2/L3 switch, a router"
+Requirements before installing DHCP?,"Static IP, gateway, DNS IP(s), domain name, IP range from the network team, admin access, reboot approval"
+Info missing from a change task: what do you do?,"Email the network team at once (with the change number), attach the email to the task, send a follow-up"
+Static vs dynamic IP?,"Static = set by hand, permanent; dynamic = from DHCP, temporary (leased)"
+"Minimum, default and maximum lease in Windows DHCP?",Min 1 minute; default 8 days; max 999 days 23 hours 59 minutes
+Instructor's best practice for lease time?,"Match the shift plus a buffer, e.g. 9 hours for an 8-hour shift"
+When does a client try to renew its lease?,At 50% of the lease time (again at 87.5%)
+What are the four DORA steps?,"Discover, Offer, Request, Acknowledge"
+Run command for the DHCP console?,dhcpmgmt.msc
+Which DHCP protocols does Windows Server 2008+ support?,DHCPv4 and DHCPv6
+What are exclusions?,"IPs inside the scope that DHCP must not hand out (gateway, servers, printers)"
+Activate a scope vs authorize a server?,Activate = the scope starts giving IPs; authorize = allow the DHCP server in Active Directory (domain only)
+Client got 192.168.126.x in the VMware lab. Why and fix?,VMware's own DHCP on VMnet1; untick 'Use local DHCP service' in Virtual Network Editor
+Commands to give back and get a new IP?,"ipconfig /release, then ipconfig /renew"
+Command to see DHCP server and lease times?,ipconfig /all
+What is a reservation and what does it need?,A fixed IP always given to one device; needs the device's MAC address
+"Scope option numbers for router, DNS and domain name?","003 Router, 006 DNS Servers, 015 DNS Domain Name"
+Deny filter vs Allow filter?,Deny = listed MACs get no IP; Allow = only listed MACs get an IP
+Default DHCP backup folder?,C:\Windows\System32\dhcp\backup
+What happens during a DHCP restore?,The DHCP service stops and restarts
+What is a superscope?,A group of scopes managed together (used for several subnets on one physical network)
+What is a multicast scope and which range?,A scope for multicast apps/devices; Class D 224.0.0.0 – 239.255.255.255
+"VMware VMnet0, VMnet1, VMnet8?","Bridged, Host-only, NAT"

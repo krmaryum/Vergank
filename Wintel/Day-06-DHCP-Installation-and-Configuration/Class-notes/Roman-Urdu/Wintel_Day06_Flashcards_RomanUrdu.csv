@@ -1,0 +1,54 @@
+﻿Front,Back
+DHCP ki full form?,Dynamic Host Configuration Protocol
+DHCP ka asal kaam kya hai?,"Devices ko automatically IP address (aur gateway, DNS jaisi settings) dena"
+Communication ki chaar qismein batayein,"Unicast, multicast, broadcast, anycast"
+Unicast ka matlab?,"Ek bhejne wala, ek lene wala (one-to-one)"
+Multicast ka matlab?,"Ek bhejne wala, ek chuna hua group (jaise class)"
+Broadcast ka matlab?,"Ek bhejne wala, network par sab ko (jaise loudspeaker ya FM radio)"
+Anycast ka matlab?,Ek address kai devices ka; packet sab se qareeb wale ko jata hai
+Kis IP version mein broadcast nahi hota?,IPv6 (us ki jagah multicast use hota hai)
+Naya device network par broadcast kyun karta hai?,Us ke paas IP nahi aur use pata nahi DHCP server kaun hai
+Device ka IP ke liye broadcast rokne ke do tareeqe?,"Haath se static IP dein, ya network par DHCP server lagayein"
+"DHCP Client service kahan hai, kya install karni parti hai?",Har OS mein built-in (services.msc → DHCP Client); install nahi karni
+DHCP kaun se ports use karta hai?,"Server UDP 67, client UDP 68"
+DHCP jawab na de to Windows khud ko kaun sa address deta hai?,APIPA: 169.254.x.x
+IP ke ilawa DHCP clients ko kya deta hai?,"Subnet mask, default gateway, DNS server(s), domain name (chahein to time server)"
+NTP ki full form?,Network Time Protocol
+Scope kya hai?,IP addresses ki range jo DHCP server baant-ta hai
+192.168.0.0/24 mein network ID aur host ID kitne bits?,"24 bits network ID, 8 bits host ID"
+"/24 mein kitne usable hosts, aur kyun?",254: 256 mein se network (.0) aur broadcast (.255) nikal kar
+CIDR ki full form?,"Classless Inter-Domain Routing (slash wala tareeqa, jaise /24)"
+/24 aur /23 ka subnet mask?,/24 = 255.255.255.0; /23 = 255.255.254.0
+Company mein kai scopes kyun banate hain?,"Kam broadcast, servers users se alag, har department/VLAN ka scope, aasaan management"
+VLAN kaun banata hai aur us ka DHCP scope kaun?,Network team switches par VLAN banati hai; server team har VLAN ke subnet ka scope banati hai
+80/20 golden rule kya hai?,"Ek network ke addresses baantein: 80% Server 01 par, 20% Server 02 par, overlap ke baghair"
+Kya 80/20 fixed hai?,"Nahi: 70/30, 60/40 ya 50/50 bhi theek hain"
+Windows mein do servers ek scope kaise baant-te hain?,Dono par same scope banayein aur exclusions se har ek sirf apna hissa de
+DHCP server 11:30 par crash ho to kis par asar?,Sirf un devices par jinhein crash ke baad naya IP chahiye; lease wale chalte rehte hain
+Subnets ke paar DHCP ke liye router ko kya chahiye?,"DHCP relay agent (IP helper), kyun ke broadcast router paar nahi karta"
+Cluster ke baghair do DHCP servers ko kaun sa feature sync karta hai?,DHCP Failover (Windows Server 2012+): Load Balance ya Hot Standby
+L2 aur L3 switch mein farq?,L2 ek network mein MAC address se switch karta hai; L3 IP se routing bhi karta hai
+Managed aur unmanaged switch?,"Unmanaged = lagao aur chalao, koi setting nahi; managed = configure ho sakta hai (VLAN, port security, STP)"
+Kaun se teen devices DHCP server ban sakte hain?,"Server OS (Windows/Linux), managed L2/L3 switch, router"
+DHCP install se pehle zarooriyat?,"Static IP, gateway, DNS IP(s), domain name, network team se IP range, admin access, reboot approval"
+Change task mein info missing ho to kya karein?,"Foran network team ko email (change number ke saath), email task mein attach, phir follow-up"
+Static aur dynamic IP?,"Static = haath se, permanent; dynamic = DHCP se, temporary (lease par)"
+"Windows DHCP mein minimum, default aur maximum lease?",Min 1 minute; default 8 din; max 999 din 23 ghante 59 minute
+Lease time ke liye instructor ki best practice?,"Shift ke barabar plus thora extra, maslan 8 ghante ki shift ke liye 9 ghante"
+Client lease renew kab karta hai?,Lease ke 50% waqt par (phir 87.5% par)
+DORA ke chaar steps?,"Discover, Offer, Request, Acknowledge"
+DHCP console ki run command?,dhcpmgmt.msc
+Windows Server 2008+ kaun se DHCP protocols support karta hai?,DHCPv4 aur DHCPv6
+Exclusions kya hain?,"Scope ke andar woh IPs jo DHCP na de (gateway, servers, printers)"
+Scope activate aur server authorize mein farq?,Activate = scope IP dena shuru kare; authorize = Active Directory mein DHCP server ko ijazat (sirf domain mein)
+VMware lab mein client ko 192.168.126.x mila. Kyun aur hal?,VMnet1 par VMware ka apna DHCP; Virtual Network Editor mein 'Use local DHCP service' untick karein
+IP wapas dene aur naya lene ki commands?,"ipconfig /release, phir ipconfig /renew"
+DHCP server aur lease ka waqt dekhne ki command?,ipconfig /all
+Reservation kya hai aur kya chahiye?,Ek device ko hamesha same IP; device ka MAC address chahiye
+"Router, DNS aur domain name ke scope option numbers?","003 Router, 006 DNS Servers, 015 DNS Domain Name"
+Deny aur Allow filter?,Deny = list wale MACs ko IP nahi; Allow = sirf list wale MACs ko IP
+DHCP backup ka default folder?,C:\Windows\System32\dhcp\backup
+DHCP restore ke dauran kya hota hai?,DHCP service ruk kar dobara start hoti hai
+Superscope kya hai?,Scopes ka group jo saath manage ho (ek physical network par kai subnets ke liye)
+Multicast scope kya hai aur kaun si range?,Multicast apps/devices ka scope; Class D 224.0.0.0 – 239.255.255.255
+"VMware VMnet0, VMnet1, VMnet8?","Bridged, Host-only, NAT"

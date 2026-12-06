@@ -1,0 +1,49 @@
+DHCP Version 2008 - 2025 - 6.0
+
+
+Type of Communication
+- Unicast | Singlecast - IPv4.0
+- Multicast  - IPv4.0
+- Broadcast - IPv4.0
+- Anycast - IPv6.0
+
+
+DHCP
+- Client
+- Server - Scope (IP Range) - IPv4.0 - Class C - Network ID (24)| Host ID (8) - 192.168.0.0/24   - CIDR
+  192.168.0.0
+  255.255.255.0
+
+
+
+Scope
+- IT
+- Sale
+- HR
+
+
+Requirement of DHCP
+- Server OS - Windows | L2, L3 Managable Switch | Router 
+- Static IP Address (192.168.0.103)
+- Gateway - 192.168.0.1
+- DNS - 192.168.0.103
+- Domain Name (ASNETworkZONE.Com)
+- NTP - Additional
+- IP Range - Network Team
+- Admin Access on Sever
+- Server Reebot is optional but take approval for reboot
+
+
+Static - Permanent
+Dynamic - Temp.
+
+Lease Period
+
+					Miniute	Hrs.		Days
+Minimum          1			0			0
+Default										8 Days
+Maximum		59 		23		999
+
+
+
+
