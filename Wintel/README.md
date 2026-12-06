@@ -19,7 +19,7 @@ My own step-by-step labs (English + Roman Urdu, real screenshots, zip bundles) a
 |---|---|---|
 | 01 | [Create users and groups](Labs/Lab-01-Create-Users-Groups/) | 🔁 To redo |
 | 02 | [Static IP on three servers + ping test](Labs/Lab-02-Static-IP-Three-Servers/) | ✅ Done |
-| 03 | [Disk Management](Labs/Lab-03-Disk-Management/) | 🔄 In progress |
+| 03 | [Disk Management](Labs/Lab-03-Disk-Management/) | ✅ Done |
 
 **Lab environment:** VMware Workstation Pro on a Windows 10 host, with Windows Server 2019, 2022 and 2025 VMs.
 

@@ -12,7 +12,7 @@ These are my own hands-on labs for the Wintel course, done on my VMware Workstat
 | --- | --- | --- | --- | --- | --- | --- |
 | 01 | [Create users and groups](Lab-01-Create-Users-Groups/) | WS2019 | 🔁 To redo | — | — | — |
 | 02 | [Static IP on three servers + ping test](Lab-02-Static-IP-Three-Servers/) | WS2019, WS2022, WS2025 | ✅ Done (Dec 6, 2026) | [Guide](Lab-02-Static-IP-Three-Servers/English/Lab-Static-IP-Three-Servers.md) · [PDF](Lab-02-Static-IP-Three-Servers/English/Lab-Static-IP-Three-Servers.pdf) · [Word](Lab-02-Static-IP-Three-Servers/English/Lab-Static-IP-Three-Servers.docx) | [Guide](Lab-02-Static-IP-Three-Servers/Roman-Urdu/Lab-Static-IP-Three-Servers-ur.md) · [PDF](Lab-02-Static-IP-Three-Servers/Roman-Urdu/Lab-Static-IP-Three-Servers-ur.pdf) · [Word](Lab-02-Static-IP-Three-Servers/Roman-Urdu/Lab-Static-IP-Three-Servers-ur.docx) | [zip](Lab-02-Static-IP-Three-Servers/Lab-02-bundle.zip) |
-| 03 | [Disk Management](Lab-03-Disk-Management/) | — | 🔄 In progress | — | — | — |
+| 03 | [Disk Management](Lab-03-Disk-Management/) | WS2019 + laptop | ✅ Done (Dec 6, 2026) | [Guide](Lab-03-Disk-Management/English/Lab-Disk-Management.md) · [PDF](Lab-03-Disk-Management/English/Lab-Disk-Management.pdf) · [Word](Lab-03-Disk-Management/English/Lab-Disk-Management.docx) | [Guide](Lab-03-Disk-Management/Roman-Urdu/Lab-Disk-Management-ur.md) · [PDF](Lab-03-Disk-Management/Roman-Urdu/Lab-Disk-Management-ur.pdf) · [Word](Lab-03-Disk-Management/Roman-Urdu/Lab-Disk-Management-ur.docx) | [zip](Lab-03-Disk-Management/Lab-03-bundle.zip) |
 
 **Status key:** ✅ Done · 🔄 In progress · 🔁 To redo
 
