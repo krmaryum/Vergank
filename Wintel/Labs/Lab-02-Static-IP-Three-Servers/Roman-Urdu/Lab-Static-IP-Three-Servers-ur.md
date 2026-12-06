@@ -2,9 +2,11 @@
 
 **Zabaan (Language):** [English](../English/Lab-Static-IP-Three-Servers.md) | Roman Urdu
 
+[← Saari labs](../../README.md) · Lab 02
+
 > **Note:** Button aur menu ke naam English mein hi likhe gaye hain, kyun ke screen par aap ko English mein hi nazar aayenge.
 
-Is lab mein aap apne har Windows Server VM (2019, 2022 aur 2025) ko apna **fixed (static) IP address** denge, teenon ko ek hi private VMware network par rakhenge, aur `ping` se sabit karenge ke woh aapas mein baat kar sakte hain. Yeh DHCP lab ([Lab-DHCP-Split-Scope-ur](Lab-DHCP-Split-Scope-ur.md)) ki buniyaad hai, is liye pehle yeh karein. Aaram se karein; har step batata hai ke aap ko kya nazar aana chahiye.
+Is lab mein aap apne har Windows Server VM (2019, 2022 aur 2025) ko apna **fixed (static) IP address** denge, teenon ko ek hi private VMware network par rakhenge, aur `ping` se sabit karenge ke woh aapas mein baat kar sakte hain. Yeh DHCP lab ([Lab-DHCP-Split-Scope-ur](../../../Day-06-DHCP-Installation-and-Configuration/Class-notes/Roman-Urdu/Lab-DHCP-Split-Scope-ur.md)) ki buniyaad hai, is liye pehle yeh karein. Aaram se karein; har step batata hai ke aap ko kya nazar aana chahiye.
 
 > **Yeh lab 6 Dec 2026 ko asal mein ki gayi.** Neeche har screenshot meri apni lab ka hai, un do ghaltiyon samet jo main ne kin aur unhein kaise theek kiya. 🔧 **Asal ghalti** wale boxes dekhein.
 
@@ -63,7 +65,7 @@ Teenon network **`192.168.0.0/24`** par hain (`/24` mask `255.255.255.0` likhne 
 
 Yeh Server 2022 ki tabdeeli se **pehle** ki tasveer hai. **DHCP Enabled: Yes** aur IP **10.0.0.209** dekhein: is ne yeh address ghar ke router (DHCP Server `10.0.0.1`) se khud-ba-khud liya. Matlab VM **Bridged** networking par tha, aap ke ghar ka network share kar raha tha.
 
-![Pehle: Server 2022 ghar ke router se 10.0.0.209 khud le raha hai](../Static-IP-screenshots/01-before-dhcp-address-10-0-0-209.png)
+![Pehle: Server 2022 ghar ke router se 10.0.0.209 khud le raha hai](../screenshots/01-before-dhcp-address-10-0-0-209.png)
 
 ## Step 1 — Teenon VMs ko Host-only par karein (host PC par)
 
@@ -81,19 +83,19 @@ Yeh Server 2022 ki tabdeeli se **pehle** ki tasveer hai. **DHCP Enabled: Yes** a
 2. **Network Adapter** par click karein. List mein abhi **Bridged (Automatic)** likha hai.
 3. Daayen taraf **Host-only: A private network shared with the host** chunein → **OK**.
 
-![Server 2019: Network Adapter Bridged se Host-only kiya](../Static-IP-screenshots/05-2019-vmware-network-host-only.png)
+![Server 2019: Network Adapter Bridged se Host-only kiya](../screenshots/05-2019-vmware-network-host-only.png)
 
 **Aap ko yeh nazar aana chahiye:** VM ki **Devices** list mein **Network Adapter: Host-only**.
 
-![Server 2019 devices list mein Host-only](../Static-IP-screenshots/06-2019-summary-host-only.png)
+![Server 2019 devices list mein Host-only](../screenshots/06-2019-summary-host-only.png)
 
 Server 2022 aur Server 2025 par bhi yahi karein:
 
-![Server 2022: Host-only chunna](../Static-IP-screenshots/07-2022-vmware-network-host-only.png)
+![Server 2022: Host-only chunna](../screenshots/07-2022-vmware-network-host-only.png)
 
-![Server 2022 devices list mein Host-only](../Static-IP-screenshots/08-2022-summary-host-only.png)
+![Server 2022 devices list mein Host-only](../screenshots/08-2022-summary-host-only.png)
 
-![Server 2025 devices list mein Host-only](../Static-IP-screenshots/09-2025-summary-host-only.png)
+![Server 2025 devices list mein Host-only](../screenshots/09-2025-summary-host-only.png)
 
 > **Tip: kya Library mein ek hi VM do baar nazar aa raha hai?** Meri lab mein **WinSRV-2019** do baar tha. Settings badalne se pehle neeche **Virtual Machine Details → Configuration file** dekhein (jaise `D:\VMs\WinSRV-2019\WinSRV-2019.vmx`) taa ke yaqeen ho ke aap wohi VM edit kar rahe hain jo aap chalate hain. Duplicate hatane ke liye us par right-click → **Remove** (yeh sirf list se hatata hai; koi file delete nahi hoti).
 
@@ -104,7 +106,7 @@ Server 2022 aur Server 2025 par bhi yahi karein:
 2. **Ethernet0** par right-click → **Properties**.
 3. **Internet Protocol Version 4 (TCP/IPv4)** par click karein (isay untick na karein!) → **Properties**.
 
-![Ethernet0 Properties: Internet Protocol Version 4 select karein](../Static-IP-screenshots/10-ethernet0-properties-ipv4.png)
+![Ethernet0 Properties: Internet Protocol Version 4 select karein](../screenshots/10-ethernet0-properties-ipv4.png)
 
 ## Step 3 — Static IP likhein
 
@@ -119,11 +121,11 @@ Server 2022 aur Server 2025 par bhi yahi karein:
 
 Yeh meri lab ka Server 2019 hai:
 
-![Server 2019 IPv4 properties, 192.168.0.101 ke saath](../Static-IP-screenshots/02-ipv4-properties-static-101.png)
+![Server 2019 IPv4 properties, 192.168.0.101 ke saath](../screenshots/02-ipv4-properties-static-101.png)
 
 > **OK dabane se pehle har number check karein.** Bohat aam ghalti hai **192**.168 ki jagah **198**.168 likhna. Aisa ho to Windows yeh warning dikhata hai:
 >
-> ![Warning: default gateway same network segment par nahi hai](../Static-IP-screenshots/03-typo-198-gateway-warning.png)
+> ![Warning: default gateway same network segment par nahi hai](../screenshots/03-typo-198-gateway-warning.png)
 >
 > *"The default gateway is not on the same network segment (subnet)…"* ka matlab: aap ka IP kehta hai aap gali `198.168.0` mein rehte hain, lekin gateway gali `192.168.0` mein hai. Dono match nahi karte. **Hamesha No dabayein**, number theek karein, aur dobara OK dabayein.
 
@@ -133,7 +135,7 @@ Agar Windows poochhe **"Do you want to allow your PC to be discoverable by other
 
 **Tareeqa 1 (tasveer):** Network Connections mein **Ethernet0** par double-click → **Details…**
 
-![Tabdeeli ke baad Details: DHCP Enabled No, IPv4 192.168.0.101](../Static-IP-screenshots/04-details-after-static-101.png)
+![Tabdeeli ke baad Details: DHCP Enabled No, IPv4 192.168.0.101](../screenshots/04-details-after-static-101.png)
 
 **Aap ko yeh nazar aana chahiye:**
 
@@ -151,7 +153,7 @@ ipconfig /all
 
 > **"Unidentified network" aur network icon par peela ⚠?** Is lab mein yeh **normal** hai. Windows gateway aur internet tak pahunchne ki koshish karta hai, kuch nahi milta (`192.168.0.1` par asli router nahi), is liye "Unidentified network" aur "No internet" kehta hai. Aap ke servers phir bhi aapas mein baat kar sakte hain.
 >
-> ![Ethernet0 par Unidentified network: is lab mein normal](../Static-IP-screenshots/14-unidentified-network.png)
+> ![Ethernet0 par Unidentified network: is lab mein normal](../screenshots/14-unidentified-network.png)
 
 ## Step 5 — Server 2022 aur Server 2025 par bhi yahi karein
 
@@ -166,33 +168,33 @@ Baaqi do servers par **Steps 2–4** dohrayein. **Sirf IP address badalta hai**:
 >
 > Main ne 192.168.0.102 ki jagah **192.168.1.102** likh diya:
 >
-> ![Ghalti: IP 192.168.1.102 likha](../Static-IP-screenshots/11-2022-mistake-192-168-1-102.png)
+> ![Ghalti: IP 192.168.1.102 likha](../screenshots/11-2022-mistake-192-168-1-102.png)
 >
 > Windows ne warning di ke gateway same network par nahi hai:
 >
-> ![192.168.1.102 ke liye gateway warning](../Static-IP-screenshots/12-2022-mistake-gateway-warning.png)
+> ![192.168.1.102 ke liye gateway warning](../screenshots/12-2022-mistake-gateway-warning.png)
 >
 > Main ne **Yes** daba diya, is liye Windows ne **ghalat address save kar liya**. Details window mein yahi nazar aaya:
 >
-> ![Details mein ghalat IP 192.168.1.102](../Static-IP-screenshots/13-2022-mistake-details-1-102.png)
+> ![Details mein ghalat IP 192.168.1.102](../screenshots/13-2022-mistake-details-1-102.png)
 >
 > **Ghalat kyun hai:** mask `255.255.255.0` ke saath `192.168.1.x` aur `192.168.0.x` **alag galiyan** hain. Server 2022 baaqi do servers tak nahi pahunch saka.
 >
 > **Hal:** IPv4 properties dobara kholein, **1** ko **0** karein, aur OK dabayein:
 >
-> ![Theek kiya: 192.168.0.102](../Static-IP-screenshots/15-2022-fixed-ipv4-0-102.png)
+> ![Theek kiya: 192.168.0.102](../screenshots/15-2022-fixed-ipv4-0-102.png)
 >
 > **Sabaq:** yeh warning aap ki dost hai. Nazar aaye to **No** dabayein aur number check karein.
 
 **Server 2022, sahi nateeja:** DHCP Enabled **No**, IPv4 Address **192.168.0.102**.
 
-![Server 2022 details: 192.168.0.102](../Static-IP-screenshots/16-2022-details-0-102.png)
+![Server 2022 details: 192.168.0.102](../screenshots/16-2022-details-0-102.png)
 
 **Server 2025:**
 
-![Server 2025 IPv4 properties: 192.168.0.103](../Static-IP-screenshots/17-2025-ipv4-103.png)
+![Server 2025 IPv4 properties: 192.168.0.103](../screenshots/17-2025-ipv4-103.png)
 
-![Server 2025 details: 192.168.0.103](../Static-IP-screenshots/18-2025-details-103.png)
+![Server 2025 details: 192.168.0.103](../screenshots/18-2025-details-103.png)
 
 Server 2025 par adapter ek minute ke liye **"Identifying…"** keh sakta hai. Phir "Unidentified network" ho jata hai. Yeh normal hai.
 
@@ -216,17 +218,17 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet0" -ServerAddresses 192.168.
 >
 > Ping chalane ke liye main ne pehle Private aur Public dono ke liye Windows Defender Firewall **band** kar di:
 >
-> ![Ghalti: Server 2022 par firewall band](../Static-IP-screenshots/19-2022-mistake-firewall-off.png)
+> ![Ghalti: Server 2022 par firewall band](../screenshots/19-2022-mistake-firewall-off.png)
 >
 > Is se ping chal jata hai, lekin **yeh ghalat hal hai**. Yeh aisa hai jaise ek mehmaan dastak na de sake to ghar ka darwaza hi utaar dein. Firewall ke baghair server har qisam ki traffic ke liye khula hai, sirf ping ke liye nahi. Company mein yeh security check mein fail hoga.
 >
 > **Hal:** firewall dobara **on** karein (Control Panel → Windows Defender Firewall → **Turn Windows Defender Firewall on or off** → dono ke liye **Turn on**) aur ek chhota rule lagayein jo **sirf ping** allow kare (neeche).
 >
-> ![Private aur Public ke liye firewall dobara on](../Static-IP-screenshots/20-2022-firewall-back-on.png)
+> ![Private aur Public ke liye firewall dobara on](../screenshots/20-2022-firewall-back-on.png)
 
 Pehle check karein ke har server par firewall **on** hai (Server 2019 dikhaya gaya):
 
-![Server 2019 par firewall on hai](../Static-IP-screenshots/21-2019-firewall-on.png)
+![Server 2019 par firewall on hai](../screenshots/21-2019-firewall-on.png)
 
 Phir **har** server par **PowerShell as Administrator** kholein (Start par right-click → **Windows PowerShell (Admin)**, ya Server 2025 par **Terminal (Admin)**) aur chalayein:
 
@@ -236,11 +238,11 @@ New-NetFirewallRule -DisplayName "Allow Ping" -Protocol ICMPv4 -IcmpType 8 -Acti
 
 **Aap ko yeh nazar aana chahiye:** `DisplayName : Allow Ping`, `Enabled : True`, `Direction : Inbound`, `Action : Allow`, aur `Status : The rule was parsed successfully from the store.`
 
-![Server 2019: Allow Ping rule ban gaya](../Static-IP-screenshots/22-2019-allow-ping-rule.png)
+![Server 2019: Allow Ping rule ban gaya](../screenshots/22-2019-allow-ping-rule.png)
 
-![Server 2022: Allow Ping rule ban gaya](../Static-IP-screenshots/23-2022-allow-ping-rule.png)
+![Server 2022: Allow Ping rule ban gaya](../screenshots/23-2022-allow-ping-rule.png)
 
-![Server 2025: Allow Ping rule ban gaya](../Static-IP-screenshots/24-2025-allow-ping-rule.png)
+![Server 2025: Allow Ping rule ban gaya](../screenshots/24-2025-allow-ping-rule.png)
 
 `-IcmpType 8` ka matlab "Echo Request" hai, yani ping ka message. `Profile : Any` ka matlab yeh rule har network type par chalta hai ("Unidentified network" samet, jisay Windows Public maanta hai). Yeh rule sirf ping allow karta hai; baaqi sab mehfooz rehta hai.
 
@@ -278,15 +280,15 @@ ping 192.168.0.102
 
 **Server 2019** se → 2022 aur 2025:
 
-![Server 2019 se ping: .102 aur .103 se replies](../Static-IP-screenshots/25-ping-from-2019.png)
+![Server 2019 se ping: .102 aur .103 se replies](../screenshots/25-ping-from-2019.png)
 
 **Server 2022** se → 2019 aur 2025:
 
-![Server 2022 se ping: .101 aur .103 se replies](../Static-IP-screenshots/26-ping-from-2022.png)
+![Server 2022 se ping: .101 aur .103 se replies](../screenshots/26-ping-from-2022.png)
 
 **Server 2025** se → 2019 aur 2022:
 
-![Server 2025 se ping: .101 aur .102 se replies](../Static-IP-screenshots/27-ping-from-2025.png)
+![Server 2025 se ping: .101 aur .102 se replies](../screenshots/27-ping-from-2025.png)
 
 🎉 Chhe ke chhe ping ko **0% loss** ke saath jawab mila. Teenon servers aapas mein baat kar sakte hain.
 
@@ -369,4 +371,4 @@ Yeh lab wale din ke quick-check sawal hain, kuch aur sawalon ke saath. Jawab kho
 
 Kuch saaf nahi karna: **yeh static IPs rakhein**, DHCP lab ko inki zaroorat hai. Agar kuch bohat ghalat ho gaya ho to `before-static-IP` snapshot par revert karein aur dobara shuru karein.
 
-**Agla:** [Lab: aap ke VMware servers par DHCP](Lab-DHCP-Split-Scope-ur.md).
+**Agla:** [Lab: aap ke VMware servers par DHCP](../../../Day-06-DHCP-Installation-and-Configuration/Class-notes/Roman-Urdu/Lab-DHCP-Split-Scope-ur.md).

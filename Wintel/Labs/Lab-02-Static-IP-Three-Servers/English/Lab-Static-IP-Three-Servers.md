@@ -2,7 +2,9 @@
 
 **Language:** English | [Roman Urdu](../Roman-Urdu/Lab-Static-IP-Three-Servers-ur.md)
 
-In this lab you give each of your Windows Server VMs (2019, 2022 and 2025) its own **fixed (static) IP address**, put all three on the same private VMware network, and prove they can talk to each other with `ping`. This is the base for the DHCP lab ([Lab-DHCP-Split-Scope](Lab-DHCP-Split-Scope.md)), so do this one first. Take it slowly; every step says what you should see.
+[← All labs](../../README.md) · Lab 02
+
+In this lab you give each of your Windows Server VMs (2019, 2022 and 2025) its own **fixed (static) IP address**, put all three on the same private VMware network, and prove they can talk to each other with `ping`. This is the base for the DHCP lab ([Lab-DHCP-Split-Scope](../../../Day-06-DHCP-Installation-and-Configuration/Class-notes/English/Lab-DHCP-Split-Scope.md)), so do this one first. Take it slowly; every step says what you should see.
 
 > **This lab was done for real on Dec 6, 2026.** Every screenshot below comes from my own lab, including the two mistakes I made and how I fixed them. Look for the 🔧 **Real mistake** boxes.
 
@@ -61,7 +63,7 @@ All three are on the network **`192.168.0.0/24`** (`/24` is a short way of writi
 
 Here is what Server 2022 showed **before** the change. Look at **DHCP Enabled: Yes** and the IP **10.0.0.209**: it got that address automatically from the home router (DHCP Server `10.0.0.1`). That means the VM was on **Bridged** networking, sharing your home network.
 
-![Before: Server 2022 gets 10.0.0.209 automatically from the home router](../Static-IP-screenshots/01-before-dhcp-address-10-0-0-209.png)
+![Before: Server 2022 gets 10.0.0.209 automatically from the home router](../screenshots/01-before-dhcp-address-10-0-0-209.png)
 
 ## Step 1 — Put all three VMs on Host-only (on your host PC)
 
@@ -79,19 +81,19 @@ For **each** VM (2019, 2022, 2025):
 2. Click **Network Adapter**. In the list it still says **Bridged (Automatic)**.
 3. On the right, choose **Host-only: A private network shared with the host** → **OK**.
 
-![Server 2019: Network Adapter changed from Bridged to Host-only](../Static-IP-screenshots/05-2019-vmware-network-host-only.png)
+![Server 2019: Network Adapter changed from Bridged to Host-only](../screenshots/05-2019-vmware-network-host-only.png)
 
 **You should see:** in the VM's **Devices** list, **Network Adapter: Host-only**.
 
-![Server 2019 devices list shows Host-only](../Static-IP-screenshots/06-2019-summary-host-only.png)
+![Server 2019 devices list shows Host-only](../screenshots/06-2019-summary-host-only.png)
 
 Do the same for Server 2022 and Server 2025:
 
-![Server 2022: choosing Host-only](../Static-IP-screenshots/07-2022-vmware-network-host-only.png)
+![Server 2022: choosing Host-only](../screenshots/07-2022-vmware-network-host-only.png)
 
-![Server 2022 devices list shows Host-only](../Static-IP-screenshots/08-2022-summary-host-only.png)
+![Server 2022 devices list shows Host-only](../screenshots/08-2022-summary-host-only.png)
 
-![Server 2025 devices list shows Host-only](../Static-IP-screenshots/09-2025-summary-host-only.png)
+![Server 2025 devices list shows Host-only](../screenshots/09-2025-summary-host-only.png)
 
 > **Tip: is the same VM listed twice in your Library?** In my lab, **WinSRV-2019** appeared twice. Before you change settings, look at **Virtual Machine Details → Configuration file** at the bottom (for example `D:\VMs\WinSRV-2019\WinSRV-2019.vmx`) to make sure you're editing the VM you actually start. To clean up the duplicate, right-click it → **Remove** (this only removes it from the list; it doesn't delete any files).
 
@@ -102,7 +104,7 @@ Do the same for Server 2022 and Server 2025:
 2. Right-click **Ethernet0** → **Properties**.
 3. Click **Internet Protocol Version 4 (TCP/IPv4)** (don't untick it!) → **Properties**.
 
-![Ethernet0 Properties: select Internet Protocol Version 4](../Static-IP-screenshots/10-ethernet0-properties-ipv4.png)
+![Ethernet0 Properties: select Internet Protocol Version 4](../screenshots/10-ethernet0-properties-ipv4.png)
 
 ## Step 3 — Type the static IP
 
@@ -117,11 +119,11 @@ Do the same for Server 2022 and Server 2025:
 
 This is Server 2019 in my lab:
 
-![Server 2019 IPv4 properties with 192.168.0.101](../Static-IP-screenshots/02-ipv4-properties-static-101.png)
+![Server 2019 IPv4 properties with 192.168.0.101](../screenshots/02-ipv4-properties-static-101.png)
 
 > **Check every number before clicking OK.** A very common mistake is typing **198**.168 instead of **192**.168. If you do, Windows shows this warning:
 >
-> ![Warning: the default gateway is not on the same network segment](../Static-IP-screenshots/03-typo-198-gateway-warning.png)
+> ![Warning: the default gateway is not on the same network segment](../screenshots/03-typo-198-gateway-warning.png)
 >
 > *"The default gateway is not on the same network segment (subnet)…"* means: your IP says you live on street `198.168.0`, but your gateway is on street `192.168.0`. They don't match. **Always click No**, fix the number, and click OK again.
 
@@ -131,7 +133,7 @@ If Windows asks **"Do you want to allow your PC to be discoverable by other PCs 
 
 **Way 1 (picture):** in Network Connections, double-click **Ethernet0** → **Details…**
 
-![Details after the change: DHCP Enabled No, IPv4 192.168.0.101](../Static-IP-screenshots/04-details-after-static-101.png)
+![Details after the change: DHCP Enabled No, IPv4 192.168.0.101](../screenshots/04-details-after-static-101.png)
 
 **You should see:**
 
@@ -149,7 +151,7 @@ Look for the same values under **Ethernet adapter Ethernet0**.
 
 > **"Unidentified network" and a yellow ⚠ on the network icon?** That's **normal** in this lab. Windows tries to reach the gateway and the internet, finds nothing (there is no real router at `192.168.0.1`), so it says "Unidentified network" and "No internet". Your servers can still talk to each other.
 >
-> ![Ethernet0 shows Unidentified network: normal in this lab](../Static-IP-screenshots/14-unidentified-network.png)
+> ![Ethernet0 shows Unidentified network: normal in this lab](../screenshots/14-unidentified-network.png)
 
 ## Step 5 — Do the same on Server 2022 and Server 2025
 
@@ -164,33 +166,33 @@ Repeat **Steps 2–4** on the other two servers. **Only the IP address changes**
 >
 > I typed **192.168.1.102** instead of 192.168.0.102:
 >
-> ![Mistake: IP typed as 192.168.1.102](../Static-IP-screenshots/11-2022-mistake-192-168-1-102.png)
+> ![Mistake: IP typed as 192.168.1.102](../screenshots/11-2022-mistake-192-168-1-102.png)
 >
 > Windows warned me that the gateway is not on the same network:
 >
-> ![The gateway warning for 192.168.1.102](../Static-IP-screenshots/12-2022-mistake-gateway-warning.png)
+> ![The gateway warning for 192.168.1.102](../screenshots/12-2022-mistake-gateway-warning.png)
 >
 > I clicked **Yes**, so Windows **saved the wrong address**. The Details window showed it:
 >
-> ![Details show the wrong IP 192.168.1.102](../Static-IP-screenshots/13-2022-mistake-details-1-102.png)
+> ![Details show the wrong IP 192.168.1.102](../screenshots/13-2022-mistake-details-1-102.png)
 >
 > **Why it's wrong:** with mask `255.255.255.0`, `192.168.1.x` is a **different street** from `192.168.0.x`. Server 2022 could not reach the other two servers.
 >
 > **The fix:** open the IPv4 properties again, change the **1** to **0**, and click OK:
 >
-> ![Fixed: 192.168.0.102](../Static-IP-screenshots/15-2022-fixed-ipv4-0-102.png)
+> ![Fixed: 192.168.0.102](../screenshots/15-2022-fixed-ipv4-0-102.png)
 >
 > **Lesson:** that warning is your friend. If you see it, click **No** and check the numbers.
 
 **Server 2022, correct result:** DHCP Enabled **No**, IPv4 Address **192.168.0.102**.
 
-![Server 2022 details: 192.168.0.102](../Static-IP-screenshots/16-2022-details-0-102.png)
+![Server 2022 details: 192.168.0.102](../screenshots/16-2022-details-0-102.png)
 
 **Server 2025:**
 
-![Server 2025 IPv4 properties: 192.168.0.103](../Static-IP-screenshots/17-2025-ipv4-103.png)
+![Server 2025 IPv4 properties: 192.168.0.103](../screenshots/17-2025-ipv4-103.png)
 
-![Server 2025 details: 192.168.0.103](../Static-IP-screenshots/18-2025-details-103.png)
+![Server 2025 details: 192.168.0.103](../screenshots/18-2025-details-103.png)
 
 On Server 2025 the adapter may say **"Identifying…"** for a minute. Then it changes to "Unidentified network". That's normal.
 
@@ -214,17 +216,17 @@ Set-DnsClientServerAddress -InterfaceAlias "Ethernet0" -ServerAddresses 192.168.
 >
 > To make ping work, I first turned Windows Defender Firewall **off** for Private and Public networks:
 >
-> ![Mistake: firewall turned off on Server 2022](../Static-IP-screenshots/19-2022-mistake-firewall-off.png)
+> ![Mistake: firewall turned off on Server 2022](../screenshots/19-2022-mistake-firewall-off.png)
 >
 > Ping then works, but **this is the wrong fix**. It's like removing the front door of the house because one visitor couldn't knock. A server with no firewall is open to every kind of traffic, not only ping. In a company this would fail a security check.
 >
 > **The fix:** turn the firewall back **on** (Control Panel → Windows Defender Firewall → **Turn Windows Defender Firewall on or off** → **Turn on** for both) and add one small rule that allows **only ping** (below).
 >
-> ![Firewall turned back on for Private and Public](../Static-IP-screenshots/20-2022-firewall-back-on.png)
+> ![Firewall turned back on for Private and Public](../screenshots/20-2022-firewall-back-on.png)
 
 First, check that the firewall is **on** on every server (Server 2019 shown):
 
-![Server 2019 firewall is on](../Static-IP-screenshots/21-2019-firewall-on.png)
+![Server 2019 firewall is on](../screenshots/21-2019-firewall-on.png)
 
 Then, on **each** server, open **PowerShell as Administrator** (right-click Start → **Windows PowerShell (Admin)**, or **Terminal (Admin)** on Server 2025) and run:
 
@@ -234,11 +236,11 @@ New-NetFirewallRule -DisplayName "Allow Ping" -Protocol ICMPv4 -IcmpType 8 -Acti
 
 **You should see:** `DisplayName : Allow Ping`, `Enabled : True`, `Direction : Inbound`, `Action : Allow`, and `Status : The rule was parsed successfully from the store.`
 
-![Server 2019: Allow Ping rule created](../Static-IP-screenshots/22-2019-allow-ping-rule.png)
+![Server 2019: Allow Ping rule created](../screenshots/22-2019-allow-ping-rule.png)
 
-![Server 2022: Allow Ping rule created](../Static-IP-screenshots/23-2022-allow-ping-rule.png)
+![Server 2022: Allow Ping rule created](../screenshots/23-2022-allow-ping-rule.png)
 
-![Server 2025: Allow Ping rule created](../Static-IP-screenshots/24-2025-allow-ping-rule.png)
+![Server 2025: Allow Ping rule created](../screenshots/24-2025-allow-ping-rule.png)
 
 `-IcmpType 8` means "Echo Request", the ping message. `Profile : Any` means the rule works on every network type (including "Unidentified network", which Windows treats as Public). This rule only allows ping; everything else stays protected.
 
@@ -276,15 +278,15 @@ ping 192.168.0.102
 
 From **Server 2019** → 2022 and 2025:
 
-![Ping from Server 2019: replies from .102 and .103](../Static-IP-screenshots/25-ping-from-2019.png)
+![Ping from Server 2019: replies from .102 and .103](../screenshots/25-ping-from-2019.png)
 
 From **Server 2022** → 2019 and 2025:
 
-![Ping from Server 2022: replies from .101 and .103](../Static-IP-screenshots/26-ping-from-2022.png)
+![Ping from Server 2022: replies from .101 and .103](../screenshots/26-ping-from-2022.png)
 
 From **Server 2025** → 2019 and 2022:
 
-![Ping from Server 2025: replies from .101 and .102](../Static-IP-screenshots/27-ping-from-2025.png)
+![Ping from Server 2025: replies from .101 and .102](../screenshots/27-ping-from-2025.png)
 
 🎉 All six pings got replies with **0% loss**. The three servers can talk to each other.
 
@@ -367,4 +369,4 @@ These are the quick-check questions from the day I did this lab, plus a few more
 
 Nothing to clean up: **keep these static IPs**, the DHCP lab needs them. If something went badly wrong, revert to the `before-static-IP` snapshot and start again.
 
-**Next:** [Lab: DHCP on your VMware servers](Lab-DHCP-Split-Scope.md).
+**Next:** [Lab: DHCP on your VMware servers](../../../Day-06-DHCP-Installation-and-Configuration/Class-notes/English/Lab-DHCP-Split-Scope.md).
