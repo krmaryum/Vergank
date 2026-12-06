@@ -23,6 +23,20 @@ Think of an IP address like a **house address**. Your laptop can move house ever
 
 All three are on the network **`192.168.0.0/24`** (`/24` is a short way of writing mask `255.255.255.0`).
 
+### Why 192.168.0.0/24?
+
+1. **It's a private address range.** Some IP ranges are reserved for private networks (homes, offices, labs). Anyone can use them inside their own network, for free, and they are never used on the public internet. There are three (from the standard called **RFC 1918**):
+
+   | Private range | Short form | Typical use |
+   | --- | --- | --- |
+   | `10.0.0.0` – `10.255.255.255` | `10.0.0.0/8` | Big companies (and my home router: `10.0.0.x`) |
+   | `172.16.0.0` – `172.31.255.255` | `172.16.0.0/12` | Medium networks |
+   | `192.168.0.0` – `192.168.255.255` | `192.168.0.0/16` | Homes, small offices, labs |
+
+2. **`/24` is the easiest size to read.** `/24` = mask `255.255.255.0`: the first three numbers (`192.168.0`) are the network, the last number is the computer. That gives **254 usable addresses** (`.1` to `.254`). `.0` is the network's own name (network address) and `.255` is the "everyone" address (broadcast), so those two can't be given to a computer. 254 is plenty for a lab.
+3. **It doesn't clash with my home network.** My home router uses `10.0.0.x`. If the lab used the same range, two devices could end up with the same IP. A different range keeps the lab separate.
+4. **Why `.1` for the gateway and `.101–.103` for the servers?** By habit (convention), the router usually gets the first address, `.1`. The servers got `.101`, `.102`, `.103` so they're easy to remember and leave plenty of free addresses for the **DHCP scope** in the next lab.
+
 ### The four boxes, explained simply
 
 | Box | What it means | House example |

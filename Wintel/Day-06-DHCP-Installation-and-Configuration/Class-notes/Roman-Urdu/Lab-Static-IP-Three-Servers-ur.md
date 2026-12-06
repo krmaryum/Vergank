@@ -25,6 +25,20 @@ IP address ko **ghar ka pata** samjhein. Aap ka laptop har kuch din baad ghar ba
 
 Teenon network **`192.168.0.0/24`** par hain (`/24` mask `255.255.255.0` likhne ka chhota tareeqa hai).
 
+### 192.168.0.0/24 hi kyun?
+
+1. **Yeh private address range hai.** Kuch IP ranges private networks (ghar, office, lab) ke liye reserve hain. Koi bhi inhein apne network ke andar muft use kar sakta hai, aur yeh public internet par kabhi use nahi hotin. Yeh teen hain (**RFC 1918** naam ke standard se):
+
+   | Private range | Chhota naam | Aam istemal |
+   | --- | --- | --- |
+   | `10.0.0.0` – `10.255.255.255` | `10.0.0.0/8` | Bari companies (aur mera ghar ka router: `10.0.0.x`) |
+   | `172.16.0.0` – `172.31.255.255` | `172.16.0.0/12` | Darmiyane networks |
+   | `192.168.0.0` – `192.168.255.255` | `192.168.0.0/16` | Ghar, chhote office, labs |
+
+2. **`/24` parhne mein sab se aasaan size hai.** `/24` = mask `255.255.255.0`: pehle teen number (`192.168.0`) network hain, aakhri number computer. Is se **254 istemal ke qaabil addresses** milte hain (`.1` se `.254`). `.0` network ka apna naam (network address) hai aur `.255` "sab ke liye" address (broadcast) hai, is liye yeh do kisi computer ko nahi de sakte. Lab ke liye 254 kaafi hain.
+3. **Yeh mere ghar ke network se nahi takrata.** Mera ghar ka router `10.0.0.x` use karta hai. Agar lab bhi wahi range use karti to do devices ka same IP ho sakta tha. Alag range lab ko alag rakhti hai.
+4. **Gateway ke liye `.1` aur servers ke liye `.101–.103` kyun?** Aadat (convention) ke mutabiq router ko aam taur par pehla address `.1` milta hai. Servers ko `.101`, `.102`, `.103` diye taa ke yaad rakhna aasaan ho aur agli lab ke **DHCP scope** ke liye kaafi khaali addresses bachein.
+
 ### Chaar boxes, aasaan alfaaz mein
 
 | Box | Matlab | Ghar wali misaal |
