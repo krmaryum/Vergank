@@ -17,9 +17,10 @@ My own step-by-step labs (English + Roman Urdu, real screenshots, zip bundles) a
 
 | Lab | Topic | Status |
 |---|---|---|
-| 01 | [Create users and groups](Labs/Lab-01-Create-Users-Groups/) | 🔁 To redo |
+| 01 | [Create users and groups](Labs/Lab-01-Create-Users-Groups/) | ✅ Done |
 | 02 | [Static IP on three servers + ping test](Labs/Lab-02-Static-IP-Three-Servers/) | ✅ Done |
 | 03 | [Disk Management](Labs/Lab-03-Disk-Management/) | ✅ Done |
+| 04 | [NTFS permissions and folder sharing](Labs/Lab-04-NTFS-Permissions-and-Sharing/) | 🔄 In progress |
 
 **Lab environment:** VMware Workstation Pro on a Windows 10 host, with Windows Server 2019, 2022 and 2025 VMs.
 

@@ -6,7 +6,7 @@
 
 In this lab you learn how Windows Server sees disks, how to add a new disk to a VM, and how to turn empty space into usable drives (volumes) with the mouse and with PowerShell. At the end you try the same idea on a real laptop by **shrinking** C: to make room for a new drive.
 
-> **Done for real on Dec 6, 2026** on my Windows Server 2019 VM (Part A, ✅ done). Part B on my laptop (shrinking C:) was ✅ done the same evening. Look for the 🔧 **Real mistake** box.
+> **Done for real on Dec 6, 2026** on my Windows Server 2019 VM (Part A, ✅ done). Part B on my laptop (shrinking C:) was ✅ done the same evening. Part C (making D: 200 GB) was ✅ done right after. Look for the 🔧 **Real mistake** box.
 
 ## Words you need first
 
@@ -353,6 +353,131 @@ On a real computer you usually **can't add a disk**, but you can **shrink** an e
 
 ---
 
+# Part C: Make D: bigger, 50 GB → 200 GB ✅
+
+I wanted D: to be **200 GB** instead of 50 GB. My first idea was **Extend Volume**, but it won't work here. Let's see why, and then the easy way.
+
+## The rule: Extend only grows to the RIGHT
+
+**Extend Volume** can only use **unallocated space that sits directly to the right** of the volume (right after it on the disk). It can't jump over another partition, and it can't grow to the left.
+
+Think of books on a shelf: a book can only get thicker if there is an empty gap right next to it on its right side.
+
+```
+Now (Disk 0):
+| EFI | C: 901.6 GB | D: 50 GB | Recovery 2 GB |
+                               ^ right of D: is Recovery, not free
+                                 -> Extend on D: is greyed out
+
+If I shrink C: again by 150 GB:
+| EFI | C: 751.6 GB | 150 GB free | D: 50 GB | Recovery 2 GB |
+                      ^ the free space is on D:'s LEFT
+                        -> Extend Volume on D: still can't use it
+```
+
+## The easy way: D: is empty, so delete it and make it again
+
+```
+Step 2, delete D:
+| EFI | C: 901.6 GB | 50 GB free             | Recovery |
+
+Step 3, shrink C: by 150 GB
+| EFI | C: 751.6 GB | 150 + 50 = 200 GB free | Recovery |
+
+Step 4, new volume
+| EFI | C: 751.6 GB | D: Data 200 GB         | Recovery |
+```
+
+Free blocks that touch each other join into **one** unallocated block, so after step 3 Disk Management shows a single **200 GB Unallocated** area.
+
+> ⚠️ **Delete Volume erases everything on D:.** That's fine **only because D: is empty**. If D: had files, copy them somewhere else first.
+
+## Safety checklist (same as Part B)
+
+- [ ] Charger plugged in, sleep off, all apps closed (including VMware).
+- [ ] C:'s recovery key is saved (`https://account.microsoft.com/devices/recoverykey`).
+- [ ] D: is really empty (step 1).
+
+## Steps (what I did, Dec 6, 2026)
+
+1. **Proof that Extend won't work:** right-click **Data (D:)**. **Extend Volume…** is **greyed out**, because there is no unallocated space to the right of D:.
+
+   ![Right-click D: → Extend Volume greyed out (photo)](../screenshots/37-partc-rightclick-d-extend-greyed.jpg)
+
+2. I checked that **D: was empty**, then right-clicked **Data (D:)** → **Delete Volume…**. Windows warns: *"Deleting this volume will erase all data on it."* → **Yes**.
+
+   ![Delete simple volume warning](../screenshots/38-partc-delete-volume-warning.png)
+
+3. A second warning, because D: is BitLocker-encrypted: *"The volume you selected to delete has been encrypted with BitLocker Drive Encryption. If you delete the volume, all data will be lost."* → **Yes**.
+
+   ![BitLocker delete warning](../screenshots/39-partc-bitlocker-delete-warning.png)
+
+4. 🔧 **Real problem:** *"The partition Data (D:) Simple Volume is currently in use. To force the deletion of this partition, click Yes."* Something was still using D:. It was a **File Explorer window open on D:**. I **closed File Explorer** and tried again, and the delete went through.
+
+   ![Volume currently in use warning](../screenshots/40-partc-volume-in-use-warning.png)
+
+   > **Lesson:** "currently in use" means a program has the drive open (File Explorer, a terminal sitting in `D:\`, a file open in an app). Don't force it. **Click No, close what is using the drive, and try again.** Forcing can make that program crash or lose data.
+
+5. **D: is gone:** there is now **50.00 GB Unallocated** between C: and the Recovery partition.
+
+   ![50.00 GB Unallocated after deleting D:](../screenshots/41-partc-50gb-unallocated.png)
+
+6. Right-click **C:** → **Shrink Volume…**. Windows queries the free space again.
+
+   ![Querying Shrink Space](../screenshots/42-partc-querying-shrink-space.png)
+
+7. The **Shrink C:** dialog:
+
+   | Field | Value | Meaning |
+   | --- | --- | --- |
+   | Total size before shrink in MB | 923237 | C: now (901.6 GB) |
+   | Size of available shrink space in MB | 433707 | Less than last time (484907) because C: is already 50 GB smaller |
+   | Enter the amount of space to shrink in MB | **153600** | 150 × 1024 = 150 GB |
+   | Total size after shrink in MB | 769637 | C: afterwards (751.6 GB) |
+
+   Click **Shrink**.
+
+   ![Shrink C: by 153600 MB](../screenshots/43-partc-shrink-dialog-153600.png)
+
+8. **The two free blocks joined:** the 150 GB from C: and the 50 GB from the old D: sit next to each other, so Disk Management shows **one 200.00 GB Unallocated** block. C: is now **751.60 GB** (320.65 GB free).
+
+   ![C: 751.60 GB and 200.00 GB Unallocated](../screenshots/44-partc-200gb-unallocated.png)
+
+9. Right-click the **200.00 GB Unallocated** → **New Simple Volume…** → **Next**.
+
+   ![New Simple Volume Wizard welcome](../screenshots/45-partc-wizard-welcome.png)
+
+10. **Volume size:** the maximum is **204799 MB** (153600 + 51200 = 204800, minus the same 1 MB for alignment as in Part B). I kept the maximum → Next.
+
+    ![Volume size 204799 MB](../screenshots/46-partc-size-204799mb.png)
+
+11. **Drive letter: D** → Next.
+
+    ![Drive letter D](../screenshots/47-partc-drive-letter-d.png)
+
+12. **NTFS**, **Default**, label **`Data`**, **quick format** → Next.
+
+    ![Format NTFS, Default, Data, quick format](../screenshots/48-partc-format-ntfs-data.png)
+
+13. Summary: Simple Volume, Disk 0, 204799 MB, D:, NTFS, Default, Data, quick format → **Finish**.
+
+    ![Wizard summary](../screenshots/49-partc-wizard-summary.png)
+
+14. **Final result:**
+
+    ![Final: C: 751.60 GB + Data (D:) 200.00 GB, both BitLocker Encrypted](../screenshots/50-partc-final-data-d-200gb.png)
+
+| Partition | Before Part C | After Part C |
+| --- | --- | --- |
+| EFI System Partition | 260 MB | 260 MB (unchanged) |
+| **C:** Local Disk | 901.60 GB, 470.71 GB free | **751.60 GB**, 320.65 GB free |
+| **D: Data** | 50.00 GB | **200.00 GB NTFS, BitLocker Encrypted, Healthy** (199.90 GB free) |
+| Recovery Partition | 2 GB | 2 GB (unchanged) |
+
+> 🔑 **Back up the new D: recovery key now.** Device encryption encrypted the new D: again with a **brand-new key**; the old D: key is useless. Start → **Manage BitLocker** → **D:** → **Back up your recovery key**, or check `https://account.microsoft.com/devices/recoverykey` for a new D: entry.
+
+---
+
 ## Verification checklist
 
 | # | Check | Where | Expected |
@@ -367,11 +492,15 @@ On a real computer you usually **can't add a disk**, but you can **shrink** an e
 | 8 | (Part B) Laptop C: shrunk | Disk Management on laptop | **C: 901.60 GB** |
 | 9 | (Part B) Laptop new volume | Disk Management on laptop | **Data (D:) 50.00 GB NTFS**, Healthy |
 | 10 | (Part B) Both recovery keys saved | Manage BitLocker | Keys for **C:** and **D:** backed up |
+| 11 | (Part C) D: resized | Disk Management on laptop | **C: about 751.60 GB**, **Data (D:) 200.00 GB** NTFS |
+| 12 | (Part C) New D: key saved | Manage BitLocker | New key for **D:** backed up |
 
 ## Troubleshooting
 
 | Problem | Likely cause and fix |
 | --- | --- |
+| Delete Volume says the volume is **currently in use** | A program has the drive open (in Part C it was File Explorer). Click **No**, close it, and try again. Don't force it. |
+| **Extend Volume** is greyed out | There's no unallocated space **directly to the right** of the volume. See Part C. |
 | New disk doesn't show in Disk Management | VM wasn't off when you added it, or you didn't click OK. Check VM Settings, then **Action → Rescan Disks**. |
 | Disk shows **Unknown, Not Initialized** | Right-click **Disk 1** (the grey box on the left) → **Initialize Disk** → GPT. |
 | Disk shows **Offline** | Right-click the disk → **Online**. |
@@ -399,6 +528,7 @@ These are the quick-check questions from lab day. Try to answer before opening t
 10. What was wrong with **Network Adapter 2 (NAT)** in the VM?
 11. Why did the new drive get **D:** on the laptop but **E:** on the VM?
 12. I asked to shrink **51200** MB, but the new volume could only be **51199** MB. Where did 1 MB go?
+13. I wanted to grow D: from 50 GB to 200 GB. Why can't **Extend Volume** on D: do it, and what did we do instead?
 
 <details><summary>Answers</summary>
 
@@ -414,11 +544,13 @@ These are the quick-check questions from lab day. Try to answer before opening t
 10. It was added **by accident**. A NAT adapter gives the VM a second IP and internet from VMware, which breaks our Host-only lab network. I removed it.
 11. On the VM, **D:** was already taken by the **DVD drive** (Windows ISO), so the next free letter was E:. The laptop has **no DVD drive**, so D: was free.
 12. **Partition alignment:** Windows starts each partition on a 1 MB boundary for speed. Lining up the new partition costs 1 MB, so the maximum was 51199 MB.
+13. Extend only uses unallocated space **directly to the right** of the volume. Right of D: is the **Recovery** partition, and shrinking C: puts the free space on D:'s **left**. D: was empty, so we **deleted** D:, shrank C: by 150 GB so the free space joined into one 200 GB block, and made a new 200 GB D:.
 </details>
 
 ## Cleanup
 
 - **Part A:** keep **E:** and **F:**: they're useful for later labs (shared folders, NTFS permissions, backups). To undo: right-click each volume → **Delete Volume**, then remove **Hard Disk 2** in VM Settings.
+- **Part C:** after the resize, D: is 200 GB. To give the space back to C:: delete D:, then right-click **C:** → **Extend Volume** (the free space is now right of C:, so it works).
 - **Part B:** keep the new volume, or undo it: delete the new volume → right-click **C:** → **Extend Volume** → use all the free space.
 
 **Previous:** [Lab 02: Static IP on three servers](../../Lab-02-Static-IP-Three-Servers/English/Lab-Static-IP-Three-Servers.md)

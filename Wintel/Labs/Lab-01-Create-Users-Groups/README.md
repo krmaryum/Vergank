@@ -1,9 +1,19 @@
 # Lab 01 — Create users and groups
 
-**Status:** 🔁 To redo · [← All labs](../README.md)
+**Status:** ✅ Done (Dec 6, 2026) · **Server:** WS2019 (WINSRVASNZ01) · [← All labs](../README.md)
 
-I did this lab before but didn't save the screenshots, so I'll redo it. The guide (English + Roman Urdu), screenshots and bundle will go in this folder, like [Lab 02](../Lab-02-Static-IP-Three-Servers/).
+Create local users (**khalid**, **vergank**) and local groups (**Security**, **network team**) with `lusrmgr.msc`, add each user to a group, and learn the same with `net` and PowerShell. Explains local accounts in a workgroup and why we give permissions to groups.
 
-> Roman Urdu: Yeh lab main pehle kar chuka hoon lekin screenshots save nahi kiye, is liye dobara karunga. Guide, screenshots aur bundle isi folder mein aayenge.
+> Roman Urdu: `lusrmgr.msc` se local users (**khalid**, **vergank**) aur local groups (**Security**, **network team**) banayein, har user ko group mein daalein, aur yahi kaam `net` aur PowerShell se seekhein. Workgroup mein local accounts aur groups ko permission dene ki wajah samjhayi gayi hai.
+
+| | English | Roman Urdu |
+| --- | --- | --- |
+| Guide | [Read](English/Lab-Create-Users-Groups.md) | [Parhein](Roman-Urdu/Lab-Create-Users-Groups-ur.md) |
+| PDF | [PDF](English/Lab-Create-Users-Groups.pdf) | [PDF](Roman-Urdu/Lab-Create-Users-Groups-ur.pdf) |
+| Word | [Word](English/Lab-Create-Users-Groups.docx) | [Word](Roman-Urdu/Lab-Create-Users-Groups-ur.docx) |
+
+Screenshots: [screenshots/](screenshots/) (12) · Everything in one file: [Lab-01-bundle.zip](Lab-01-bundle.zip)
 
 Class notes for this topic: [Day 04](../../Day-04-Creating-Users-Group-Disk-Partition-Share-Folder-NTFS-Permission/)
+
+**Next:** [Lab 04: NTFS permissions and folder sharing](../Lab-04-NTFS-Permissions-and-Sharing/), which uses these users and groups.

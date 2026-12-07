@@ -8,7 +8,7 @@
 
 Is lab mein aap seekhenge ke Windows Server disks ko kaise dekhta hai, VM mein naya disk kaise add karte hain, aur khaali jagah ko mouse aur PowerShell dono se istemal ke qaabil drives (volumes) mein kaise badalte hain. Aakhir mein yahi kaam asli laptop par C: ko **shrink** kar ke naye drive ke liye jagah bana kar karte hain.
 
-> **6 Dec 2026 ko asal mein kiya gaya** mere Windows Server 2019 VM par (Part A, ✅ mukammal). Laptop wala Part B (C: shrink karna) usi shaam ✅ mukammal hua. 🔧 **Asal ghalti** wala box dekhein.
+> **6 Dec 2026 ko asal mein kiya gaya** mere Windows Server 2019 VM par (Part A, ✅ mukammal). Laptop wala Part B (C: shrink karna) usi shaam ✅ mukammal hua. Part C (D: ko 200 GB karna) bhi foran baad ✅ mukammal hua. 🔧 **Asal ghalti** wala box dekhein.
 
 ## Pehle yeh alfaaz samjhein
 
@@ -355,6 +355,131 @@ Asli computer mein aksar **disk add nahi** kar sakte, lekin maujooda volume ko *
 
 ---
 
+# Part C: D: ko bara karna, 50 GB → 200 GB ✅
+
+Main chahta tha ke D: 50 GB ki jagah **200 GB** ka ho. Pehla khayal tha **Extend Volume**, lekin yahan woh kaam nahi karega. Dekhte hain kyun, aur phir aasaan tareeqa.
+
+## Usool: Extend sirf DAYEN (right) taraf barhta hai
+
+**Extend Volume** sirf woh **unallocated jagah** istemal kar sakta hai jo volume ke **bilkul dayen taraf** ho (disk par us ke foran baad). Yeh doosre partition ke upar se chhalang nahi laga sakta, aur baayen (left) taraf nahi barh sakta.
+
+Shelf par kitaabon ki tarah sochein: kitaab tab hi moti ho sakti hai jab us ke dayen taraf bilkul saath khaali jagah ho.
+
+```
+Abhi (Disk 0):
+| EFI | C: 901.6 GB | D: 50 GB | Recovery 2 GB |
+                               ^ D: ke dayen Recovery hai, khaali nahi
+                                 -> D: par Extend grey (band) hai
+
+Agar C: ko dobara 150 GB shrink karein:
+| EFI | C: 751.6 GB | 150 GB khaali | D: 50 GB | Recovery 2 GB |
+                      ^ khaali jagah D: ke BAAYEN taraf hai
+                        -> D: ka Extend phir bhi isay nahi le sakta
+```
+
+## Aasaan tareeqa: D: khaali hai, to usay delete kar ke dobara banayein
+
+```
+Step 2, D: delete
+| EFI | C: 901.6 GB | 50 GB khaali             | Recovery |
+
+Step 3, C: ko 150 GB shrink
+| EFI | C: 751.6 GB | 150 + 50 = 200 GB khaali | Recovery |
+
+Step 4, naya volume
+| EFI | C: 751.6 GB | D: Data 200 GB           | Recovery |
+```
+
+Jo khaali hisse aapas mein jure hon woh **ek** unallocated block ban jate hain, is liye step 3 ke baad Disk Management ek hi **200 GB Unallocated** jagah dikhata hai.
+
+> ⚠️ **Delete Volume D: ka sab kuch mita deta hai.** Yeh **sirf is liye theek hai ke D: khaali hai**. Agar D: mein files hon to pehle kahin aur copy karein.
+
+## Hifazati checklist (Part B jaisi)
+
+- [ ] Charger laga ho, sleep band, saari apps band (VMware bhi).
+- [ ] C: ki recovery key save ho (`https://account.microsoft.com/devices/recoverykey`).
+- [ ] D: sach mein khaali ho (step 1).
+
+## Steps (jo main ne kiya, 6 Dec 2026)
+
+1. **Saboot ke Extend kaam nahi karega:** **Data (D:)** par right-click. **Extend Volume…** **grey (band)** hai, kyun ke D: ke dayen taraf koi unallocated jagah nahi.
+
+   ![D: par right-click → Extend Volume grey (photo)](../screenshots/37-partc-rightclick-d-extend-greyed.jpg)
+
+2. Main ne check kiya ke **D: khaali hai**, phir **Data (D:)** par right-click → **Delete Volume…**. Windows warning deta hai: *"Deleting this volume will erase all data on it."* → **Yes**.
+
+   ![Delete simple volume warning](../screenshots/38-partc-delete-volume-warning.png)
+
+3. Doosri warning, kyun ke D: BitLocker se encrypted hai: *"The volume you selected to delete has been encrypted with BitLocker Drive Encryption..."* → **Yes**.
+
+   ![BitLocker delete warning](../screenshots/39-partc-bitlocker-delete-warning.png)
+
+4. 🔧 **Asli masla:** *"The partition Data (D:) Simple Volume is currently in use. To force the deletion of this partition, click Yes."* Koi cheez abhi D: istemal kar rahi thi. Woh **D: par khuli File Explorer window** thi. Main ne **File Explorer band kiya** aur dobara try kiya, aur delete ho gaya.
+
+   ![Volume currently in use warning](../screenshots/40-partc-volume-in-use-warning.png)
+
+   > **Sabaq:** "currently in use" ka matlab hai koi program drive ko khole hue hai (File Explorer, `D:\` mein khula terminal, kisi app mein khuli file). Zabardasti na karein. **No dabayein, jo drive istemal kar raha hai usay band karein, aur dobara try karein.** Zabardasti se woh program crash ho sakta hai ya data ja sakta hai.
+
+5. **D: khatam:** ab C: aur Recovery partition ke darmiyan **50.00 GB Unallocated** hai.
+
+   ![D: delete ke baad 50.00 GB Unallocated](../screenshots/41-partc-50gb-unallocated.png)
+
+6. **C:** par right-click → **Shrink Volume…**. Windows phir khaali jagah check karta hai.
+
+   ![Querying Shrink Space](../screenshots/42-partc-querying-shrink-space.png)
+
+7. **Shrink C:** dialog:
+
+   | Field | Value | Matlab |
+   | --- | --- | --- |
+   | Total size before shrink in MB | 923237 | Abhi C: (901.6 GB) |
+   | Size of available shrink space in MB | 433707 | Pichli baar (484907) se kam, kyun ke C: pehle hi 50 GB chhota hai |
+   | Enter the amount of space to shrink in MB | **153600** | 150 × 1024 = 150 GB |
+   | Total size after shrink in MB | 769637 | Baad mein C: (751.6 GB) |
+
+   **Shrink** dabayein.
+
+   ![C: ko 153600 MB shrink](../screenshots/43-partc-shrink-dialog-153600.png)
+
+8. **Dono khaali hisse jur gaye:** C: ke 150 GB aur purane D: ke 50 GB saath saath hain, is liye Disk Management **ek 200.00 GB Unallocated** block dikhata hai. C: ab **751.60 GB** hai (320.65 GB khaali).
+
+   ![C: 751.60 GB aur 200.00 GB Unallocated](../screenshots/44-partc-200gb-unallocated.png)
+
+9. **200.00 GB Unallocated** par right-click → **New Simple Volume…** → **Next**.
+
+   ![New Simple Volume Wizard welcome](../screenshots/45-partc-wizard-welcome.png)
+
+10. **Volume size:** maximum **204799 MB** hai (153600 + 51200 = 204800, minus wahi 1 MB alignment jo Part B mein tha). Maximum rehne diya → Next.
+
+    ![Volume size 204799 MB](../screenshots/46-partc-size-204799mb.png)
+
+11. **Drive letter: D** → Next.
+
+    ![Drive letter D](../screenshots/47-partc-drive-letter-d.png)
+
+12. **NTFS**, **Default**, label **`Data`**, **quick format** → Next.
+
+    ![Format NTFS, Default, Data, quick format](../screenshots/48-partc-format-ntfs-data.png)
+
+13. Summary: Simple Volume, Disk 0, 204799 MB, D:, NTFS, Default, Data, quick format → **Finish**.
+
+    ![Wizard summary](../screenshots/49-partc-wizard-summary.png)
+
+14. **Aakhri nateeja:**
+
+    ![Aakhir mein: C: 751.60 GB + Data (D:) 200.00 GB, dono BitLocker Encrypted](../screenshots/50-partc-final-data-d-200gb.png)
+
+| Partition | Part C se pehle | Part C ke baad |
+| --- | --- | --- |
+| EFI System Partition | 260 MB | 260 MB (koi tabdeeli nahi) |
+| **C:** Local Disk | 901.60 GB, 470.71 GB khaali | **751.60 GB**, 320.65 GB khaali |
+| **D: Data** | 50.00 GB | **200.00 GB NTFS, BitLocker Encrypted, Healthy** (199.90 GB khaali) |
+| Recovery Partition | 2 GB | 2 GB (koi tabdeeli nahi) |
+
+> 🔑 **Naye D: ki recovery key abhi backup karein.** Device encryption ne naye D: ko **bilkul nayi key** se encrypt kiya hai; purane D: ki key bekaar hai. Start → **Manage BitLocker** → **D:** → **Back up your recovery key**, ya `https://account.microsoft.com/devices/recoverykey` par naye D: ki entry check karein.
+
+---
+
 ## Verification checklist
 
 | # | Check | Kahan | Expected |
@@ -369,11 +494,15 @@ Asli computer mein aksar **disk add nahi** kar sakte, lekin maujooda volume ko *
 | 8 | (Part B) Laptop ka C: shrink hua | Laptop par Disk Management | **C: 901.60 GB** |
 | 9 | (Part B) Laptop ka naya volume | Laptop par Disk Management | **Data (D:) 50.00 GB NTFS**, Healthy |
 | 10 | (Part B) Dono recovery keys save | Manage BitLocker | **C:** aur **D:** dono ki keys ka backup |
+| 11 | (Part C) D: ka size badla | Laptop par Disk Management | **C: taqreeban 751.60 GB**, **Data (D:) 200.00 GB** NTFS |
+| 12 | (Part C) Naye D: ki key save | Manage BitLocker | **D:** ki nayi key ka backup |
 
 ## Troubleshooting
 
 | Masla | Mumkina wajah aur hal |
 | --- | --- |
+| Delete Volume kehta hai volume **currently in use** hai | Koi program drive khole hue hai (Part C mein File Explorer tha). **No** dabayein, usay band karein, dobara try karein. Zabardasti na karein. |
+| **Extend Volume** grey hai | Volume ke **bilkul dayen taraf** unallocated jagah nahi. Part C dekhein. |
 | Naya disk Disk Management mein nazar nahi aata | Add karte waqt VM band nahi tha, ya OK nahi dabaya. VM Settings check karein, phir **Action → Rescan Disks**. |
 | Disk par **Unknown, Not Initialized** | **Disk 1** (baayen taraf grey box) par right-click → **Initialize Disk** → GPT. |
 | Disk **Offline** hai | Disk par right-click → **Online**. |
@@ -401,6 +530,7 @@ Yeh lab wale din ke quick-check sawal hain. Jawab kholne se pehle khud jawab den
 10. VM mein **Network Adapter 2 (NAT)** mein kya ghalat tha?
 11. Laptop par naye drive ko **D:** aur VM par **E:** kyun mila?
 12. Main ne **51200** MB shrink kiya, lekin naya volume sirf **51199** MB ka ban saka. 1 MB kahan gaya?
+13. Main D: ko 50 GB se 200 GB karna chahta tha. D: par **Extend Volume** yeh kyun nahi kar sakta, aur hum ne kya kiya?
 
 <details><summary>Jawab</summary>
 
@@ -416,11 +546,13 @@ Yeh lab wale din ke quick-check sawal hain. Jawab kholne se pehle khud jawab den
 10. Woh **ghalti se** add hua tha. NAT adapter VM ko VMware se doosra IP aur internet deta hai, jo hamara Host-only lab network kharab karta hai. Main ne usay remove kar diya.
 11. VM mein **D:** pehle se **DVD drive** (Windows ISO) ke paas tha, is liye agla khaali letter E: tha. Laptop mein **DVD drive nahi**, is liye D: khaali tha.
 12. **Partition alignment:** Windows tezi ke liye har partition 1 MB ki hadd par shuru karta hai. Naye partition ko us hadd par lane mein 1 MB jata hai, is liye maximum 51199 MB tha.
+13. Extend sirf volume ke **bilkul dayen taraf** wali unallocated jagah istemal karta hai. D: ke dayen taraf **Recovery** partition hai, aur C: shrink karne se khaali jagah D: ke **baayen** taraf aati hai. D: khaali tha, is liye hum ne D: **delete** kiya, C: ko 150 GB shrink kiya taake khaali jagah jur kar ek 200 GB block ban jaye, aur naya 200 GB D: banaya.
 </details>
 
 ## Safai (Cleanup)
 
 - **Part A:** **E:** aur **F:** rakhein: agli labs (shared folders, NTFS permissions, backups) mein kaam aayenge. Wapas karne ke liye: har volume par right-click → **Delete Volume**, phir VM Settings mein **Hard Disk 2** remove karein.
+- **Part C:** resize ke baad D: 200 GB ka hai. Jagah wapas C: ko deni ho to: D: delete karein, phir **C:** par right-click → **Extend Volume** (ab khaali jagah C: ke dayen taraf hai, is liye chalega).
 - **Part B:** naya volume rakhein, ya wapas karein: naya volume delete karein → **C:** par right-click → **Extend Volume** → saari khaali jagah.
 
 **Pichli:** [Lab 02: teen servers par Static IP](../../Lab-02-Static-IP-Three-Servers/Roman-Urdu/Lab-Static-IP-Three-Servers-ur.md)
