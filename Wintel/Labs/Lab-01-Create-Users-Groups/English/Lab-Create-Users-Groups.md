@@ -6,7 +6,7 @@
 
 In this lab you create **local user accounts** and **local groups** on Windows Server 2019 with the **Local Users and Groups** console (`lusrmgr.msc`), then put each user in a group. You also learn the same thing with `net` and PowerShell commands. These users and groups are used again in **Lab 04** (NTFS permissions and sharing).
 
-> **Done for real on Dec 6, 2026** on my Windows Server 2019 VM (computer name **WINSRVASNZ01**). Every screenshot below is from my own lab.
+> **Done for real on Dec 6, 2026** on my Windows Server 2019 VM (computer name **WINSRVASNZ01**). Every screenshot below is from my own lab. Step 6 (`net user` on the command line) is 📝 **to practice**.
 
 ## Words you need first
 
@@ -179,6 +179,51 @@ Note: `net user` / `New-LocalUser` do **not** tick "User must change password at
 
 </details>
 
+## Step 6 — Manage users from the command line (`net user`) 📝 To practice
+
+Sometimes Computer Management / `lusrmgr.msc` is blocked on a server. The command line always works.
+
+1. Press **Win + X** (or right-click **Start**) to open the hidden **power-user menu**.
+2. Click **Windows PowerShell (Admin)** (or Command Prompt (Admin)). It must be **Run as administrator**, or the commands fail with "Access is denied".
+
+| Task | Command |
+| --- | --- |
+| List all local users | `net user` |
+| Create a user (asks for the password, hidden) | `net user testuser * /add` |
+| Create a user with the password typed in | `net user testuser Pa55-Example! /add` |
+| Disable a user | `net user testuser /active:no` |
+| Enable a user | `net user testuser /active:yes` |
+| Reset the password (asks twice, typing hidden) | `net user testuser *` |
+| Show one user's details | `net user testuser` |
+| Delete a user | `net user testuser /delete` (or `/del`) |
+
+- On a fresh server, `net user` shows **Administrator**, **DefaultAccount**, **Guest**, **WDAGUtilityAccount**, plus any users you created (for me: **khalid**, **vergank**).
+- **`*` vs typing the password:** if you type the password inside the `/add` command, it is **visible on screen** (anyone behind you, a screenshot, or a screen share can see it) and stays in the command history (press ↑). With `*`, Windows asks for it and **nothing shows** while you type. Prefer `*`.
+- **"The passwords do not match"**: with `*` you type it twice and can't see it. Just run the command again and type both carefully.
+- `Pa55-Example!` is only an example. Never write a real password in your notes.
+
+### Disabled vs locked out
+
+A student asked: "Is disabling the same as locking?" **No.**
+
+| | Who does it | What it means | How to undo |
+| --- | --- | --- | --- |
+| **Disabled** | The **admin**, on purpose | Account is switched off. The user can't sign in at all. | `net user name /active:yes`, or untick **Account is disabled** |
+| **Locked out** | **Windows**, automatically | Account is still enabled, but someone typed a **wrong password too many times**, so Windows blocks it for a while (like a banking app that locks you out after too many tries). | Wait for the lockout time to pass, or the admin unticks **Account is locked out** in the user's Properties |
+
+> Lockout only happens if an **account lockout policy** is set (how many wrong tries, and for how long). That is a security policy setting we'll see with Group Policy later.
+
+### Practice task (next time, on Server 2019)
+
+- [ ] Open PowerShell as admin (Win + X). Run `net user` and note the list.
+- [ ] Create a test user: `net user testuser * /add` (type a password twice).
+- [ ] `net user` again: **testuser** is in the list. `net user testuser` shows "Account active: Yes".
+- [ ] Disable it: `net user testuser /active:no`. Sign out and try to sign in as testuser. Expected: *"Your account has been disabled. Please see your system administrator."*
+- [ ] Sign in as Administrator, enable it again: `net user testuser /active:yes`. Sign in as testuser: works.
+- [ ] Reset its password: `net user testuser *`.
+- [ ] Clean up: `net user testuser /delete`, then `net user` to check it's gone.
+- [ ] Screenshot each step and send them, and I'll add them here.
+
 ## Verification checklist
 
 | # | Check | How | Expected |
@@ -212,6 +257,9 @@ Note: `net user` / `New-LocalUser` do **not** tick "User must change password at
 7. What does **User must change password at next logon** do?
 8. Which commands add **khalid** to the **Security** group, with `net` and with PowerShell?
 9. Which group does every new local user join automatically?
+10. Why is `net user testuser * /add` safer than typing the password in the command?
+11. What's the difference between a **disabled** account and a **locked-out** account?
+12. Which command turns an account off, and which turns it back on?
 
 <details><summary>Answers</summary>
 
@@ -224,6 +272,9 @@ Note: `net user` / `New-LocalUser` do **not** tick "User must change password at
 7. At the user's first sign-in, Windows makes them choose a new password, so the admin never knows the user's real password.
 8. `net localgroup "Security" khalid /add` and `Add-LocalGroupMember -Group "Security" -Member "khalid"`.
 9. The built-in **Users** group.
+10. With `*` the password is **hidden** while you type and isn't saved in the command history. Typed in the command, it's visible on screen.
+11. **Disabled** = the admin switched it off on purpose; no sign-in at all. **Locked out** = Windows blocked it automatically after too many wrong passwords; the account is still enabled.
+12. `net user name /active:no` turns it off; `net user name /active:yes` turns it back on.
 </details>
 
 ## Cleanup

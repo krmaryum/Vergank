@@ -6,7 +6,7 @@
 
 Is lab mein aap Windows Server 2019 par **Local Users and Groups** console (`lusrmgr.msc`) se **local user accounts** aur **local groups** banate hain, phir har user ko ek group mein daalte hain. Yahi kaam `net` aur PowerShell commands se bhi seekhte hain. Yeh users aur groups **Lab 04** (NTFS permissions aur sharing) mein dobara kaam aayenge.
 
-> **6 Dec 2026 ko asal mein kiya** apne Windows Server 2019 VM par (computer ka naam **WINSRVASNZ01**). Neeche har screenshot meri apni lab ka hai.
+> **6 Dec 2026 ko asal mein kiya** apne Windows Server 2019 VM par (computer ka naam **WINSRVASNZ01**). Neeche har screenshot meri apni lab ka hai. Step 6 (command line par `net user`) 📝 **practice karni hai**.
 
 ## Pehle yeh alfaaz samjhein
 
@@ -179,6 +179,51 @@ Note: GUI ke ulat, `net user` / `New-LocalUser` default mein "User must change p
 
 </details>
 
+## Step 6 — Command line se users sambhalna (`net user`) 📝 Practice karni hai
+
+Kabhi kabhi server par Computer Management / `lusrmgr.msc` band (blocked) hota hai. Command line hamesha chalti hai.
+
+1. **Win + X** dabayein (ya **Start** par right-click) taake chhupa hua **power-user menu** khule.
+2. **Windows PowerShell (Admin)** (ya Command Prompt (Admin)) par click karein. Yeh **Run as administrator** hona zaroori hai, warna commands "Access is denied" de kar fail hoti hain.
+
+| Kaam | Command |
+| --- | --- |
+| Saare local users ki list | `net user` |
+| User banana (password poochta hai, chhupa) | `net user testuser * /add` |
+| User banana, password saath likh kar | `net user testuser Pa55-Example! /add` |
+| User disable karna | `net user testuser /active:no` |
+| User enable karna | `net user testuser /active:yes` |
+| Password reset (do dafa poochta hai, chhupa) | `net user testuser *` |
+| Ek user ki details | `net user testuser` |
+| User delete karna | `net user testuser /delete` (ya `/del`) |
+
+- Naye server par `net user` dikhata hai: **Administrator**, **DefaultAccount**, **Guest**, **WDAGUtilityAccount**, aur jo users aap ne banaye (mere liye: **khalid**, **vergank**).
+- **`*` vs password likhna:** agar `/add` command ke andar password likh dein to woh **screen par nazar aata hai** (peeche khara banda, screenshot ya screen share dekh sakta hai) aur command history mein reh jata hai (↑ dabayein). `*` ke saath Windows poochta hai aur likhte waqt **kuch nazar nahi aata**. `*` behtar hai.
+- **"The passwords do not match"**: `*` ke saath do dafa likhna hota hai aur nazar nahi aata. Bas command dobara chalayein aur dono dafa dhyan se likhein.
+- `Pa55-Example!` sirf misaal hai. Notes mein kabhi asli password na likhein.
+
+### Disabled vs locked out
+
+Ek student ne poocha: "Kya disable karna aur lock hona ek hi cheez hai?" **Nahi.**
+
+| | Kaun karta hai | Matlab | Wapas kaise |
+| --- | --- | --- | --- |
+| **Disabled** | **Admin**, jaan boojh kar | Account band hai. User bilkul sign in nahi kar sakta. | `net user name /active:yes`, ya **Account is disabled** untick |
+| **Locked out** | **Windows**, khud | Account enabled hai, lekin kisi ne **bohat dafa ghalat password** likha, is liye Windows kuch der ke liye rok deta hai (jaise banking app zyada ghalat koshishon par lock kar deti hai). | Lockout ka waqt guzarne dein, ya admin user ki Properties mein **Account is locked out** untick kare |
+
+> Lockout tab hi hota hai jab **account lockout policy** set ho (kitni ghalat koshishen, aur kitni der ke liye). Yeh security policy setting hai jo hum baad mein Group Policy ke saath dekhenge.
+
+### Practice task (agli dafa, Server 2019 par)
+
+- [ ] PowerShell admin ki tarah kholein (Win + X). `net user` chalayein aur list note karein.
+- [ ] Test user banayein: `net user testuser * /add` (password do dafa).
+- [ ] Dobara `net user`: **testuser** list mein hai. `net user testuser` mein "Account active: Yes".
+- [ ] Disable karein: `net user testuser /active:no`. Sign out kar ke testuser se sign in ki koshish karein. Umeed: *"Your account has been disabled. Please see your system administrator."*
+- [ ] Administrator se sign in, dobara enable: `net user testuser /active:yes`. testuser se sign in: chalta hai.
+- [ ] Password reset: `net user testuser *`.
+- [ ] Safai: `net user testuser /delete`, phir `net user` se check karein ke chala gaya.
+- [ ] Har step ka screenshot le kar bhejein, main yahan add kar dunga.
+
 ## Verification checklist
 
 | # | Check | Kaise | Kya nazar aana chahiye |
@@ -212,6 +257,9 @@ Note: GUI ke ulat, `net user` / `New-LocalUser` default mein "User must change p
 7. **User must change password at next logon** kya karta hai?
 8. `net` aur PowerShell se **khalid** ko **Security** group mein kaise daalte hain?
 9. Har naya local user khud kis group mein chala jata hai?
+10. `net user testuser * /add` command mein password likhne se zyada mehfooz kyun hai?
+11. **Disabled** aur **locked-out** account mein kya farq hai?
+12. Kaunsi command account band karti hai, aur kaunsi wapas on karti hai?
 
 <details><summary>Jawab</summary>
 
@@ -224,6 +272,9 @@ Note: GUI ke ulat, `net user` / `New-LocalUser` default mein "User must change p
 7. User ki pehli sign-in par Windows usay naya password chunwata hai, taake admin ko user ka asli password pata na ho.
 8. `net localgroup "Security" khalid /add` aur `Add-LocalGroupMember -Group "Security" -Member "khalid"`.
 9. Built-in **Users** group.
+10. `*` ke saath likhte waqt password **chhupa** rehta hai aur command history mein save nahi hota. Command mein likha password screen par nazar aata hai.
+11. **Disabled** = admin ne jaan boojh kar band kiya; bilkul sign in nahi. **Locked out** = bohat ghalat passwords ke baad Windows ne khud roka; account abhi bhi enabled hai.
+12. `net user name /active:no` band karti hai; `net user name /active:yes` wapas on karti hai.
 </details>
 
 ## Safai (Cleanup)

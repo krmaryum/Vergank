@@ -1,6 +1,6 @@
 # Lab 01 — Create users and groups
 
-**Status:** ✅ Done (Dec 6, 2026) · **Server:** WS2019 (WINSRVASNZ01) · [← All labs](../README.md)
+**Status:** ✅ Done (Dec 6, 2026) · Step 6 (`net user` commands) 📝 to practice · **Server:** WS2019 (WINSRVASNZ01) · [← All labs](../README.md)
 
 Create local users (**khalid**, **vergank**) and local groups (**Security**, **network team**) with `lusrmgr.msc`, add each user to a group, and learn the same with `net` and PowerShell. Explains local accounts in a workgroup and why we give permissions to groups.
 
