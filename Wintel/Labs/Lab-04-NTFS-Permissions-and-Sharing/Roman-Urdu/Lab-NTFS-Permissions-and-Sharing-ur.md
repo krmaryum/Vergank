@@ -6,7 +6,7 @@
 
 Is lab mein aap ek folder (Server 2019 par `E:\Data`) mein **kaun kya kar sakta hai** yeh **NTFS permissions** (**Security** tab) se control karte hain, phir folder **share** kar ke doosre server se network par kholte hain. Is mein [Lab 01](../../Lab-01-Create-Users-Groups/) ke users aur groups aur [Lab 03](../../Lab-03-Disk-Management/) ka **E:** drive istemal hota hai.
 
-> 🔄 **Jaari hai.** Part 1 aur 2 6 Dec 2026 ko Server 2019 (**WINSRVASNZ01**) par kiye. Part 3 se 5 abhi karne hain; un ke steps neeche khaali checkboxes ki shakal mein hain.
+> ✅ **Mukammal.** Part 1 aur 2 6 Dec 2026 ko Server 2019 (**WINSRVASNZ01**) par kiye. Part 4 aur 5 (sharing, aur Server 2022 se `net use` ke saath share kholna) 8 Dec 2026 ko kiye. Part 3 (Deny, Allow par bhaari) usi shaam foran baad kiya. Kuch optional local tests khaali checkboxes mein baaqi hain.
 
 ## Maqsad
 
@@ -142,40 +142,187 @@ Is liye "sab ke liye" wali entry pehle hatani padti hai. Us ke baad sirf woh gro
 
 ---
 
-# Part 3: network team ko Deny, phir test 🔄 Karna hai
+# Part 3: Deny, Allow par bhaari ✅ (8 Dec 2026)
 
-- [ ] **Security** tab → **Edit… → Add…** → `network team` → **Check Names** → **OK** → **Full control** par **Deny** tick → **Apply** → warning par **Yes** ("Deny entries take priority over allow entries").
-- [ ] **khalid** se sign in: `E:\Data` kholein, dono files kholein. Nayi file banane aur **vergank.txt** delete karne ki koshish karein. Umeed: **parhna chalega, banana aur delete nahi**.
-- [ ] khalid se hi: **khalid.txt** delete ya edit karne ki koshish karein. Umeed: shayad **ho jaye**, kyun ke CREATOR OWNER khalid ko **apni** file par full control deta hai. (Har cheez par sakht read-only ke liye CREATOR OWNER bhi hatana hoga.) Jo ho note karein.
-- [ ] **vergank** se sign in: `E:\Data` kholein. Umeed: **"You don't have permission to access this folder"**. Continue dabane par admin password maangta hai: user khud ko access nahi de sakta.
-- [ ] khalid se Security tab par **Edit** dabayein. Umeed: admin password maangta hai ("administrator se dosti karni padegi").
+Yeh part main ne Part 4 aur 5 ke **baad** kiya, jab abhi bhi Server 2022 se vergank ban kar connected tha. Us waqt tak `E:\Data` par **network team** ki NTFS entry thi: **Allow** Read & execute, List folder contents, Read aur **Write** (isi liye vergank network par `shared.txt` bana saka). Khayal: network team ke liye **Deny Write** lagayein aur dekhein kaun jeet-ta hai.
+
+1. **Server 2019** par Administrator se: **E:\Data** par right-click → **Properties** → **Security** → **Edit…**. List mein ab CREATOR OWNER, SYSTEM, **Security**, **network team** aur Administrators hain.
+
+   ![Security tab, Edit dabayein](../screenshots/35-security-tab-edit.png)
+
+2. **network team** select karein. **Deny** column mein **Write** tick karein.
+
+   ![network team: Deny Write tick](../screenshots/36-network-team-deny-write.png)
+
+   > 👀 **Ghaur karein:** **Deny Write** tick karte hi usi box mein **Allow Write khud hat gaya**. Ek entry mein ek right ek saath allow aur deny nahi ho sakta. (Allow **kisi aur** group se aa sakta hai, aur wahin Deny ka asal kaam hai: neeche dekhein.)
+
+3. **Apply** → Windows warning deta hai: *"You are setting a deny permissions entry. Deny entries take precedence over allow entries..."* (yani agar user do groups mein hai, ek allow karta hai aur doosra deny, to user ko deny hi milta hai) → **Yes**.
+
+   ![Windows Security: deny entries pehle](../screenshots/37-deny-warning-yes.png)
+
+4. Wapas **Server 2022** par, abhi bhi **vergank** ban kar connected: `\\192.168.0.101\Data` mein right-click → **New** → **Text Document**.
+
+   ![Share par New → Text Document (photo)](../screenshots/38-ws2022-new-text-document.jpg)
+
+5. Nateeja: **"Destination Folder Access Denied. You need permission to perform this action."** vergank ab bhi files **khol aur parh** sakta hai, lekin **kuch bana nahi** sakta.
+
+   ![Destination Folder Access Denied](../screenshots/39-destination-folder-access-denied.png)
+
+**Is se kya sabit hua:** **share** abhi bhi network team = **Change** kehta hai, lekin **NTFS** ab **Deny Write** kehta hai. Dono check hoti hain, zyada sakht jeet-ti hai, aur **Deny Allow par bhaari hai**.
+
+- [ ] **Test ke baad wapas:** Security → Edit → network team → **Deny Write** untick, **Allow Write** dobara tick → Apply. Phir vergank dobara files bana sakta hai.
 
 ### Implicit deny vs explicit deny
 
 | | Kaise milta hai | Misaal |
 | --- | --- | --- |
-| **Implicit deny** | Aap bas **list mein nahi** (kahin Allow nahi). | Users hatane ke baad vergank ki access waise hi khatam, Deny entry ke baghair bhi. |
-| **Explicit deny** | **Deny** entry aap ka ya aap ke group ka naam leti hai. Har Allow par bhaari. | `network team: Deny Full control`. Baad mein agar vergank kisi allowed group mein daal diya jaye, phir bhi andar nahi ja sakta. |
+| **Implicit deny** | Aap bas **list mein nahi** (kahin Allow nahi). | Part 2 mein Users hatane ke baad, jo Security ya network team mein nahi us ki access khatam, bina kisi Deny entry ke. |
+| **Explicit deny** | **Deny** entry aap ka ya aap ke group ka naam leti hai. Har Allow par bhaari. | `network team: Deny Write`. Agar vergank kisi aur group mein bhi ho jo Write **allow** karta hai, phir bhi likh nahi sakta. |
 
 Explicit Deny **soch samajh kar** lagayein: yeh bohat taqatwar hai, aur baad mein bhool jana aasaan hai. Aksar sirf **Allow na karna** (implicit deny) kaafi hota hai.
 
+### Abhi test karna hai (optional)
+
+- [ ] **2019 server par** **khalid** se sign in: `E:\Data` aur dono files kholein (chalna chahiye), file banane ya **vergank.txt** delete karne ki koshish (fail honi chahiye), aur **apni** khalid.txt delete karne ki koshish (shayad ho jaye: CREATOR OWNER).
+- [ ] khalid se Security tab par **Edit** dabayein. Umeed: admin password maangta hai ("administrator se dosti karni padegi").
+
 ---
 
-# Part 4: Folder share karna 🔄 Karna hai
+# Part 4: Folder share karna ✅ (8 Dec 2026)
 
-- [ ] **Data** par right-click → **Properties** → **Sharing** → **Advanced Sharing…** → **Share this folder** tick (share name `Data`) → **Permissions**: **Everyone** ko allowed rehne dein → **OK**.
-- [ ] **Asal control Security tab par** rakhein (Security = Read & execute, network team = Deny).
+**Server 2019** (WINSRVASNZ01, 192.168.0.101) par, Administrator se:
 
-> **Class ka usool:** **Security** tab machine par access control karta hai; **Sharing** network par access control karta hai. Network par dono lagte hain aur **jo zyada sakht ho woh jeet-ta hai**. Sharing = "Everyone" + sakht Security tab aasaan aur aam tareeqa hai.
+1. **Data** par right-click → **Properties**. **General** tab batata hai is mein 3 files hain. **Sharing** tab par click karein.
 
-# Part 5: Server 2022 se share kholna 🔄 Karna hai
+   ![Data Properties, General tab](../screenshots/17-data-properties-general.png)
 
-- [ ] **Server 2022** par: Win + R → `\\192.168.0.101\Data`. 2022 ke Administrator se yeh nahi chalega: 2022 ke accounts 2019 ke liye kuch nahi (Lab 01 dekhein: **workgroup mein har server ke apne accounts**).
-- [ ] 2022 par **wahi users usi password ke saath** banayein: `net user khalid * /add` aur `net user vergank * /add` (`*` password poochta hai).
-- [ ] 2022 par **khalid** se sign in → `\\192.168.0.101\Data`. Umeed: khulta hai, files parh sakte hain, **delete nahi hota**.
-- [ ] 2022 par **vergank** se sign in → wahi path. Umeed: **access denied**.
+2. **Network Path: Not Shared.** **Advanced Sharing…** dabayein (saada Share… button se zyada control).
 
-> **Aage aayega:** **audit policy** (Group Policy) har us waqt log bana sakti hai jab read-only user file delete karne ki **koshish** kare, jaise taale par ungliyon ke nishaan.
+   ![Sharing tab: Not Shared](../screenshots/18-sharing-tab-not-shared.png)
+
+3. **Share this folder** tick karein. **Share name** khud **Data** ho jata hai (yahi naam log network par likhte hain). **Permissions** dabayein.
+
+   ![Advanced Sharing: abhi tick nahi](../screenshots/19-advanced-sharing-unticked.png)
+
+   ![Share this folder tick, share name Data](../screenshots/20-advanced-sharing-share-data.png)
+
+4. Default share permission **Everyone: Read** hai. **Everyone** select → **Remove**. Ab list khaali: *"No groups or users have permission to access this object."*
+
+   ![Share Permissions: Everyone Read](../screenshots/21-share-permissions-everyone-read.png)
+
+   ![Everyone hatane ke baad: khaali](../screenshots/22-share-permissions-after-remove.png)
+
+5. **Add…** → `network team` likhein → **Check Names** → **WINSRVASNZ01\network team** → **OK**.
+
+   ![Check Names: WINSRVASNZ01\\network team](../screenshots/23-check-names-network-team.png)
+
+6. **network team** ke liye **Change** aur **Read** par **Allow** tick → **OK** → **OK**.
+
+   ![network team: Change aur Read allow](../screenshots/24-network-team-change-read.png)
+
+   | Share permission | Network par kya allow karti hai |
+   | --- | --- |
+   | **Read** | Folders kholna, files parhna |
+   | **Change** | Read **+** files banana, badalna, delete karna |
+   | **Full Control** | Change **+** permissions badalna aur ownership lena |
+
+7. Sharing tab ab **Shared** dikhata hai, aur **Network Path: `\\WINSRVASNZ01\Data`**. Doosre computers yahi address istemal karte hain.
+
+   ![Shared. Network Path \\\\WINSRVASNZ01\\Data](../screenshots/25-shared-network-path.png)
+
+### Share permissions vs NTFS permissions
+
+| | **Share** permissions (Sharing tab) | **NTFS** permissions (Security tab) |
+| --- | --- | --- |
+| Kab lagti hain | jab koi folder **network se** khole (`\\server\share`) | **hamesha**: network se **aur** server par khud sign in kar ke bhi |
+| Options | Read, Change, Full Control | Bohat (Read, Write, Modify, Full control, Special…) |
+
+Network par **dono** check hoti hain, aur **jo zyada sakht ho woh jeet-ti hai**. Misaal: Share kehta hai *Change*, NTFS kehta hai *Read* → user sirf **parh** sakta hai. Is liye network par file banane ke liye **dono** ko allow karna chahiye.
+
+---
+
+# Part 5: Server 2022 se share kholna ✅ (8 Dec 2026)
+
+### Pehli koshish: "You do not have permission"
+
+1. **Server 2022** par, **Administrator** se sign in: **Win + R** → `\\192.168.0.101\Data` → **OK**.
+
+   ![Server 2022: Run \\\\192.168.0.101\\Data](../screenshots/26-ws2022-run-unc-path.png)
+
+2. Error: **"Windows cannot access \\\\192.168.0.101\\Data. You do not have permission to access…"**
+
+   ![Network Error: You do not have permission](../screenshots/27-ws2022-no-permission.png)
+
+   **Kyun?** Windows ne khud **woh user bheja jis se main sign in tha: Administrator**. Lekin share ab sirf **network team** ko allow karta hai. Administrator network team mein nahi, is liye **share** ne mana kar diya (network par share permissions admin ko bhi rok deti hain). Aur workgroup mein 2022 ke accounts 2019 se waise bhi alag hain (Lab 01 dekhein).
+
+   **Hal:** dobara connect karein, lekin **Windows ko batayein ke 2019 server wala vergank account istemal kare** (vergank network team mein hai).
+
+### Hal: Command Prompt mein `net use`
+
+> 🔧 **Asli ghalti:** main ne pehle `net use` command **Run box** (Win + R) mein likhi. Ek kaali window aayi aur **foran band** ho gayi, na nateeja dikha na password likh saka. Run box command chalata hai aur khatam hote hi window band kar deta hai. **Aisi commands Command Prompt mein chalayein:** Win + R → `cmd` → Enter, phir wahan likhein.
+
+Server 2022 par **Command Prompt** mein:
+
+```
+net use * /delete /y
+net use \\192.168.0.101\Data /user:WINSRVASNZ01\vergank *
+```
+
+![net use * /delete /y, phir WINSRVASNZ01\\vergank se net use](../screenshots/28-cmd-net-use-vergank.png)
+
+**Command 1: `net use * /delete /y`**
+
+| Hissa | Matlab |
+| --- | --- |
+| `net use` | **Network connections** (shared folders se connections) sambhalne wali command. Akeli `net use` aap ke maujooda connections ki **list** dikhati hai. |
+| `*` | **Saare** connections |
+| `/delete` | Un ko **disconnect** karo |
+| `/y` | Khud **Yes** jawab do (warna poochta hai "Continuing will cancel the connections. Do you want to continue?") |
+
+👉 Is ne `\\192.168.0.101\Data` wala purana connection hataya jo **Administrator** istemal kar raha tha. Windows ek server se ek waqt mein **sirf ek user** ka connection allow karta hai, is liye kisi aur user se connect karne se pehle purana hatana zaroori tha. (Warna error 1219 aata hai: *"Multiple connections to a server by the same user, using more than one user name, are not allowed."*)
+
+**Command 2: `net use \\192.168.0.101\Data /user:WINSRVASNZ01\vergank *`**
+
+| Hissa | Matlab |
+| --- | --- |
+| `net use` | Network connection banao |
+| `\\192.168.0.101\Data` | **Kahan**: share. `\\` + server (IP ya naam) + `\` + share ka naam. Isay **UNC path** kehte hain. `\\WINSRVASNZ01\Data` bhi chalta hai. |
+| `/user:WINSRVASNZ01\vergank` | **Kaun**: **vergank** ban kar sign in karo, jo **WINSRVASNZ01** server par rehta hai. Format: `ComputerName\UserName`. |
+| `*` (aakhir mein) | **Mujh se password poocho** (likhte waqt chhupa), command mein likhne ke bajaye jahan sab dekh sakte hain. |
+
+"**The command completed successfully**" = **vergank** ki taraf se connect ho gaya.
+
+> **Aur kaam ki shakalen:** `net use` (connections ki list) · `net use Z: \\192.168.0.101\Data /user:WINSRVASNZ01\vergank *` (connect **aur** drive letter Z: bhi) · `net use Z: /delete` (sirf Z: disconnect).
+
+### Chal gaya: vergank ban kar share kholna
+
+1. **Win + R** → `\\192.168.0.101\Data` → **OK**.
+
+   ![Dobara Run \\\\192.168.0.101\\Data](../screenshots/29-run-unc-path-again.png)
+
+2. Folder khul gaya: **Network › 192.168.0.101 › Data**, khalid, vergank aur vergank-test ke saath.
+
+   ![Share khul gaya: Network > 192.168.0.101 > Data](../screenshots/30-share-opened-as-vergank.png)
+
+3. vergank ban kar network par main ne `shared.txt` aur `a` naam ki file **banayi**. Phir **a** par right-click → **Delete**: koi shield nahi, foran delete.
+
+   ![File a par right-click → Delete (photo)](../screenshots/31-vergank-delete-file-a.png)
+
+   ![Delete ke baad: khalid, vergank, vergank-test, shared.txt](../screenshots/32-after-delete-shared-txt.png)
+
+**vergank `a` kyun delete kar saka?** Usi ne **banayi** thi, is liye **CREATOR OWNER** usay **apni** file par full control deta hai. **khalid.txt** delete karna alag hai: woh khalid ki file hai (step 4 dekhein).
+
+4. **Aakhri saboot: network par khalid.txt delete karne ki koshish** (abhi bhi vergank ban kar). **khalid** select → Delete. Pehle Windows poochta hai *"Are you sure you want to permanently delete these 1 items?"*. Yeh permission check **nahi**: network share par **Recycle Bin nahi hota**, is liye delete hamesha permanent hota hai. **Yes** dabayein.
+
+   ![Permanently delete? (share par Recycle Bin nahi)](../screenshots/33-delete-khalid-txt-permanently.png)
+
+   Phir: **"File Access Denied. You require permission from WINSRVASNZ01\\khalid to make changes to this file."**
+
+   ![File Access Denied: WINSRVASNZ01\\khalid ki permission](../screenshots/34-file-access-denied-khalid-owner.png)
+
+   **Kyun?** **Share** network team ko **Change** deta hai (jis mein delete shamil hai). Lekin khalid.txt ki **NTFS** permissions vergank ko delete nahi karne deti: yeh **khalid ki** file hai (CREATOR OWNER), is liye Windows kehta hai khalid ki permission chahiye. **Share aur NTFS dono check hoti hain, aur jo zyada sakht ho woh jeet-ti hai.**
+
+> **Note:** network par file banana tab hi chalta hai jab **share** (network team = Change) **aur** **NTFS** permissions dono allow karein. Phir **Part 3** mein main ne network team ke liye **Deny Write** lagaya, aur yahan file banana fail ho gaya.
 
 ---
 
@@ -188,6 +335,9 @@ Explicit Deny **soch samajh kar** lagayein: yeh bohat taqatwar hai, aur baad mei
 | Advanced mein entry **Remove** nahi hoti | Woh **inherited** hai. Pehle **Disable inheritance** → **Convert**. |
 | Disable inheritance ke baad folder par koi entry nahi | Aap ne **Convert** ki jagah **Remove all** chuna. **Enable inheritance** dabayein aur dobara karein. |
 | Security ko Read dene ke baad bhi khalid files bana leta hai | **Users** ke paas abhi bhi create rights hain. Permissions jama hoti hain: Users wali entries hatayein. |
+| Doosre server se: "You do not have permission to access \\\\192.168.0.101\\Data" | Windows ne woh user bheja jis se aap sign in hain (jaise Administrator), jo share par allowed nahi. `net use * /delete /y`, phir `net use \\192.168.0.101\Data /user:WINSRVASNZ01\vergank *`. |
+| `net use` ki window aa kar band ho jati hai | Aap ne **Run** box se chalayi. Pehle **cmd** kholein aur wahan likhein. |
+| Error 1219 "Multiple connections … more than one user name" | Aap us server se pehle hi kisi aur user se connected hain. Pehle `net use * /delete /y`. |
 
 ## Apni samajh check karein
 
@@ -198,7 +348,9 @@ Explicit Deny **soch samajh kar** lagayein: yeh bohat taqatwar hai, aur baad mei
 5. **Implicit** aur **explicit** deny mein kya farq hai?
 6. **CREATOR OWNER** ka kya matlab hai?
 7. Network par **Sharing** kehta hai Everyone = Full aur **Security** tab kehta hai Read. User ko kya milega?
-8. `\\192.168.0.101\Data` Server 2022 se kholne se pehle khalid ka **2022 par bhi** hona kyun zaroori hai?
+8. Server 2022 se `\\192.168.0.101\Data` **khalid** ban kar kaise kholein? Do tareeqe batayein.
+9. `net use \\192.168.0.101\Data /user:WINSRVASNZ01\vergank *` ka har hissa samjhayein.
+10. **Administrator** se pehli koshish par "You do not have permission" kyun aaya, aur pehle `net use * /delete /y` kyun chalaya?
 
 <details><summary>Jawab</summary>
 
@@ -209,7 +361,9 @@ Explicit Deny **soch samajh kar** lagayein: yeh bohat taqatwar hai, aur baad mei
 5. **Implicit**: aap list mein nahi, is liye access nahi. **Explicit**: Deny entry aap ya aap ke group ka naam leti hai; har Allow par bhaari.
 6. Jo bhi file ya folder **banaye** usay **apni** file par yeh rights (yahan Full control) milte hain.
 7. **Read.** Network par dono lagte hain aur **zyada sakht** wala jeet-ta hai.
-8. **Workgroup** mein har server ke apne accounts hote hain. 2019 sirf apne khalid ko pehchanta hai, is liye 2022 par **usi naam aur password** wala khalid chahiye.
+8. (a) `net use \\192.168.0.101\Data /user:WINSRVASNZ01\khalid *` aur khalid ka 2019 wala password. (b) 2022 par **usi naam aur password** wala khalid bana kar us se sign in; phir Windows khud milte julte credentials bhejta hai. Dono is liye chalte hain ke **workgroup** mein 2019 sirf apne accounts ko pehchanta hai.
+9. `net use` = network connection banao; `\\192.168.0.101\Data` = kaunsa share (UNC path); `/user:WINSRVASNZ01\vergank` = WINSRVASNZ01 server wale vergank ban kar sign in; `*` = password poocho (chhupa).
+10. Windows ne **Administrator** bheja, jo **network team** mein nahi, aur share sirf network team ko allow karta hai. Windows ek server se ek waqt mein **sirf ek user** allow karta hai, is liye vergank se connect karne se pehle purana Administrator connection hatana pada (`*` = saare, `/delete` = disconnect, `/y` = khud yes).
 </details>
 
 **Pichli labs:** [Lab 01: Users aur groups](../../Lab-01-Create-Users-Groups/Roman-Urdu/Lab-Create-Users-Groups-ur.md) · [Lab 03: Disk Management](../../Lab-03-Disk-Management/Roman-Urdu/Lab-Disk-Management-ur.md)

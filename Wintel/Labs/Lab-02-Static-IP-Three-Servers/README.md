@@ -14,4 +14,6 @@ Give each server a fixed IP (`192.168.0.101 / .102 / .103`, mask `255.255.255.0`
 
 Screenshots: [screenshots/](screenshots/) (27) · Everything in one file: [Lab-02-bundle.zip](Lab-02-bundle.zip)
 
+🃏 **Flashcards & quiz** (17 cards, 10 questions, English + Roman Urdu): [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-02-Static-IP-Three-Servers/Lab-02-Flashcards-Quiz.html) · [File](Lab-02-Flashcards-Quiz.html)
+
 **Next:** [Day 06 DHCP lab](../../Day-06-DHCP-Installation-and-Configuration/Class-notes/English/Lab-DHCP-Split-Scope.md), which uses these IPs.

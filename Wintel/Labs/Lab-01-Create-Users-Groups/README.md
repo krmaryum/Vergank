@@ -14,6 +14,8 @@ Create local users (**khalid**, **vergank**) and local groups (**Security**, **n
 
 Screenshots: [screenshots/](screenshots/) (12) · Everything in one file: [Lab-01-bundle.zip](Lab-01-bundle.zip)
 
+🃏 **Flashcards & quiz** (18 cards, 10 questions, English + Roman Urdu): [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-01-Create-Users-Groups/Lab-01-Flashcards-Quiz.html) · [File](Lab-01-Flashcards-Quiz.html)
+
 Class notes for this topic: [Day 04](../../Day-04-Creating-Users-Group-Disk-Partition-Share-Folder-NTFS-Permission/)
 
 **Next:** [Lab 04: NTFS permissions and folder sharing](../Lab-04-NTFS-Permissions-and-Sharing/), which uses these users and groups.

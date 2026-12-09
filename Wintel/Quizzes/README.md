@@ -12,6 +12,10 @@ Click **Open quiz** to use it in your browser (no download needed). It works on 
 | Day 04 | Users, groups, disks, NTFS permissions and shares | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Quizzes/Wintel-Day04-Flashcards-and-Quiz.html) | [View file](Wintel-Day04-Flashcards-and-Quiz.html) |
 | Day 05 | DNS | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Quizzes/Wintel-Day05-Flashcards-and-Quiz.html) | [View file](Wintel-Day05-Flashcards-and-Quiz.html) |
 | Day 06 | DHCP | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Quizzes/Wintel-Day06-Flashcards-and-Quiz.html) | [View file](Wintel-Day06-Flashcards-and-Quiz.html) |
+| Lab 01 | Create users and groups flashcards + quiz | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-01-Create-Users-Groups/Lab-01-Flashcards-Quiz.html) | [View file](../Labs/Lab-01-Create-Users-Groups/Lab-01-Flashcards-Quiz.html) |
+| Lab 02 | Static IP on three servers flashcards + quiz | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-02-Static-IP-Three-Servers/Lab-02-Flashcards-Quiz.html) | [View file](../Labs/Lab-02-Static-IP-Three-Servers/Lab-02-Flashcards-Quiz.html) |
+| Lab 03 | Disk Management flashcards + quiz | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-03-Disk-Management/Lab-03-Flashcards-Quiz.html) | [View file](../Labs/Lab-03-Disk-Management/Lab-03-Flashcards-Quiz.html) |
+| Lab 04 | NTFS permissions and sharing flashcards + quiz | English + Roman Urdu | [▶ Open quiz](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-04-NTFS-Permissions-and-Sharing/Lab-04-Flashcards-Quiz.html) | [View file](../Labs/Lab-04-NTFS-Permissions-and-Sharing/Lab-04-Flashcards-Quiz.html) |
 
 ## How it works
 

@@ -16,4 +16,6 @@ Also: MBR vs GPT, FAT32 vs NTFS vs ReFS, and two class corrections.
 
 Screenshots: [screenshots/](screenshots/) (50) · Everything in one file: [Lab-03-bundle.zip](Lab-03-bundle.zip)
 
+🃏 **Flashcards & quiz** (17 cards, 10 questions, English + Roman Urdu): [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-03-Disk-Management/Lab-03-Flashcards-Quiz.html) · [File](Lab-03-Flashcards-Quiz.html)
+
 Class notes for this topic: [Day 04](../../Day-04-Creating-Users-Group-Disk-Partition-Share-Folder-NTFS-Permission/)
