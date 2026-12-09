@@ -8,6 +8,8 @@ Also: MBR vs GPT, FAT32 vs NTFS vs ReFS, and two class corrections.
 
 > Roman Urdu: **Part A:** Server 2019 VM mein 20 GB disk add karna, GPT initialize, wizard se **E: Data** aur PowerShell se **F: Backup**. **Part B:** BitLocker wale laptop par C: ko 50 GB shrink kar ke naya volume, hifazati checklist ke saath.
 
+🗺 **Roadmap poster:** [English](Lab-03-Roadmap-Poster-en.png) · [Roman Urdu](Lab-03-Roadmap-Poster-ur.png) · [Big map of all labs](../English/Labs-Big-Map-en.png)
+
 | | English | Roman Urdu |
 | --- | --- | --- |
 | Guide | [Read](English/Lab-Disk-Management.md) | [Parhein](Roman-Urdu/Lab-Disk-Management-ur.md) |

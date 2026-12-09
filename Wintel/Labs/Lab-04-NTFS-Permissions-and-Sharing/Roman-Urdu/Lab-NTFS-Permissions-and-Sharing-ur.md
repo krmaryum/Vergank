@@ -4,6 +4,12 @@
 
 [← Saari labs](../../README.md) · Lab 04
 
+## 🗺 Naqsha (poori lab ek page par)
+
+![Lab 04 roadmap poster](../Lab-04-Roadmap-Poster-ur.png)
+
+_Yeh bhi dekhein: [sab labs ka bara naqsha](../../Roman-Urdu/Labs-Big-Map-ur.png)._
+
 Is lab mein aap ek folder (Server 2019 par `E:\Data`) mein **kaun kya kar sakta hai** yeh **NTFS permissions** (**Security** tab) se control karte hain, phir folder **share** kar ke doosre server se network par kholte hain. Is mein [Lab 01](../../Lab-01-Create-Users-Groups/) ke users aur groups aur [Lab 03](../../Lab-03-Disk-Management/) ka **E:** drive istemal hota hai.
 
 > ✅ **Mukammal.** Part 1 aur 2 6 Dec 2026 ko Server 2019 (**WINSRVASNZ01**) par kiye. Part 4 aur 5 (sharing, aur Server 2022 se `net use` ke saath share kholna) 8 Dec 2026 ko kiye. Part 3 (Deny, Allow par bhaari) usi shaam foran baad kiya. Kuch optional local tests khaali checkboxes mein baaqi hain.

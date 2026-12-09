@@ -4,6 +4,12 @@
 
 [← Saari labs](../../README.md) · Lab 03
 
+## 🗺 Naqsha (poori lab ek page par)
+
+![Lab 03 roadmap poster](../Lab-03-Roadmap-Poster-ur.png)
+
+_Yeh bhi dekhein: [sab labs ka bara naqsha](../../Roman-Urdu/Labs-Big-Map-ur.png)._
+
 > **Note:** Button aur menu ke naam English mein hi likhe gaye hain, kyun ke screen par aap ko English mein hi nazar aayenge.
 
 Is lab mein aap seekhenge ke Windows Server disks ko kaise dekhta hai, VM mein naya disk kaise add karte hain, aur khaali jagah ko mouse aur PowerShell dono se istemal ke qaabil drives (volumes) mein kaise badalte hain. Aakhir mein yahi kaam asli laptop par C: ko **shrink** kar ke naye drive ke liye jagah bana kar karte hain.

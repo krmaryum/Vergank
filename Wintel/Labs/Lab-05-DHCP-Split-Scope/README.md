@@ -6,7 +6,7 @@ Install DHCP on Server 2019 and create the scope **ASNZ-Lab**, test it from the 
 
 > Roman Urdu: Server 2019 par DHCP install kar ke scope **ASNZ-Lab** banana, 2025 client se test, reservation, filter, backup/restore ki practice, phir Server 2022 ko **80/20 rule** ke saath lagana aur sabit karna ke Server 01 band ho to bhi network chalta hai.
 
-🗺 **Roadmap poster:** [English](Lab-05-Roadmap-Poster-en.png) · [Roman Urdu](Lab-05-Roadmap-Poster-ur.png)
+🗺 **Roadmap poster:** [English](Lab-05-Roadmap-Poster-en.png) · [Roman Urdu](Lab-05-Roadmap-Poster-ur.png) · [Big map of all labs](../English/Labs-Big-Map-en.png)
 
 | | English | Roman Urdu |
 | --- | --- | --- |

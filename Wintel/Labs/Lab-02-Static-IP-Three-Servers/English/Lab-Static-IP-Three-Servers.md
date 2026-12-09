@@ -4,6 +4,12 @@
 
 [← All labs](../../README.md) · Lab 02
 
+## 🗺 Roadmap (the whole lab on one page)
+
+![Lab 02 roadmap poster](../Lab-02-Roadmap-Poster-en.png)
+
+_See also [the big map of all labs](../../English/Labs-Big-Map-en.png)._
+
 In this lab you give each of your Windows Server VMs (2019, 2022 and 2025) its own **fixed (static) IP address**, put all three on the same private VMware network, and prove they can talk to each other with `ping`. This is the base for the DHCP lab ([Lab-DHCP-Split-Scope](../../../Day-06-DHCP-Installation-and-Configuration/Class-notes/English/Lab-DHCP-Split-Scope.md)), so do this one first. Take it slowly; every step says what you should see.
 
 > **This lab was done for real on Dec 6, 2026.** Every screenshot below comes from my own lab, including the two mistakes I made and how I fixed them. Look for the 🔧 **Real mistake** boxes.

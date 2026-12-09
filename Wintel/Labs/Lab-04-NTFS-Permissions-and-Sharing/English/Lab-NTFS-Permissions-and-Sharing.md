@@ -4,6 +4,12 @@
 
 [← All labs](../../README.md) · Lab 04
 
+## 🗺 Roadmap (the whole lab on one page)
+
+![Lab 04 roadmap poster](../Lab-04-Roadmap-Poster-en.png)
+
+_See also [the big map of all labs](../../English/Labs-Big-Map-en.png)._
+
 In this lab you control **who can do what** in a folder (`E:\Data` on Server 2019) with **NTFS permissions** (the **Security** tab), then **share** the folder and open it from another server over the network. It uses the users and groups from [Lab 01](../../Lab-01-Create-Users-Groups/) and the **E:** drive from [Lab 03](../../Lab-03-Disk-Management/).
 
 > ✅ **Done.** Parts 1 and 2 were done on Dec 6, 2026 on Server 2019 (**WINSRVASNZ01**). Parts 4 and 5 (sharing, and opening the share from Server 2022 with `net use`) were done on Dec 8, 2026. Part 3 (Deny beats Allow) was done right after, the same evening. A few optional local tests are left as unchecked boxes.

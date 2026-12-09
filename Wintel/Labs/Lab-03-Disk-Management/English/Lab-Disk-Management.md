@@ -4,6 +4,12 @@
 
 [← All labs](../../README.md) · Lab 03
 
+## 🗺 Roadmap (the whole lab on one page)
+
+![Lab 03 roadmap poster](../Lab-03-Roadmap-Poster-en.png)
+
+_See also [the big map of all labs](../../English/Labs-Big-Map-en.png)._
+
 In this lab you learn how Windows Server sees disks, how to add a new disk to a VM, and how to turn empty space into usable drives (volumes) with the mouse and with PowerShell. At the end you try the same idea on a real laptop by **shrinking** C: to make room for a new drive.
 
 > **Done for real on Dec 6, 2026** on my Windows Server 2019 VM (Part A, ✅ done). Part B on my laptop (shrinking C:) was ✅ done the same evening. Part C (making D: 200 GB) was ✅ done right after. Look for the 🔧 **Real mistake** box.

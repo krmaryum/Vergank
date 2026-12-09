@@ -4,6 +4,12 @@
 
 [← Saari labs](../../README.md) · Lab 01
 
+## 🗺 Naqsha (poori lab ek page par)
+
+![Lab 01 roadmap poster](../Lab-01-Roadmap-Poster-ur.png)
+
+_Yeh bhi dekhein: [sab labs ka bara naqsha](../../Roman-Urdu/Labs-Big-Map-ur.png)._
+
 Is lab mein aap Windows Server 2019 par **Local Users and Groups** console (`lusrmgr.msc`) se **local user accounts** aur **local groups** banate hain, phir har user ko ek group mein daalte hain. Yahi kaam `net` aur PowerShell commands se bhi seekhte hain. Yeh users aur groups **Lab 04** (NTFS permissions aur sharing) mein dobara kaam aayenge.
 
 > **6 Dec 2026 ko asal mein kiya** apne Windows Server 2019 VM par (computer ka naam **WINSRVASNZ01**). Neeche har screenshot meri apni lab ka hai. Step 6 (command line par `net user`) 📝 **practice karni hai**.

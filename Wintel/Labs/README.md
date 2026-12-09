@@ -6,6 +6,12 @@ These are my own hands-on labs for the Wintel course, done on my VMware Workstat
 
 > Roman Urdu: Yeh Wintel course ki meri apni practical labs hain, mere VMware lab (Windows Server 2019, 2022, 2025) par ki gayin. Har lab mein **English** aur **Roman Urdu** guide, asal screenshots, verification checklist, troubleshooting aur quick-check sawal hain.
 
+## 🗺 The big map (how all the labs connect)
+
+![Big map of all labs](English/Labs-Big-Map-en.png)
+
+Roman Urdu: [Bara naqsha](Roman-Urdu/Labs-Big-Map-ur.png) · Every lab also has its own roadmap poster at the top of its guide.
+
 ## Labs
 
 | # | Lab | Servers used | Status | English | Roman Urdu | Bundle |

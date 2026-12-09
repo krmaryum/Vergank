@@ -4,6 +4,12 @@
 
 [← Saari labs](../../README.md) · Lab 02
 
+## 🗺 Naqsha (poori lab ek page par)
+
+![Lab 02 roadmap poster](../Lab-02-Roadmap-Poster-ur.png)
+
+_Yeh bhi dekhein: [sab labs ka bara naqsha](../../Roman-Urdu/Labs-Big-Map-ur.png)._
+
 > **Note:** Button aur menu ke naam English mein hi likhe gaye hain, kyun ke screen par aap ko English mein hi nazar aayenge.
 
 Is lab mein aap apne har Windows Server VM (2019, 2022 aur 2025) ko apna **fixed (static) IP address** denge, teenon ko ek hi private VMware network par rakhenge, aur `ping` se sabit karenge ke woh aapas mein baat kar sakte hain. Yeh DHCP lab ([Lab-DHCP-Split-Scope-ur](../../../Day-06-DHCP-Installation-and-Configuration/Class-notes/Roman-Urdu/Lab-DHCP-Split-Scope-ur.md)) ki buniyaad hai, is liye pehle yeh karein. Aaram se karein; har step batata hai ke aap ko kya nazar aana chahiye.

@@ -6,6 +6,8 @@ Create local users (**khalid**, **vergank**) and local groups (**Security**, **n
 
 > Roman Urdu: `lusrmgr.msc` se local users (**khalid**, **vergank**) aur local groups (**Security**, **network team**) banayein, har user ko group mein daalein, aur yahi kaam `net` aur PowerShell se seekhein. Workgroup mein local accounts aur groups ko permission dene ki wajah samjhayi gayi hai.
 
+🗺 **Roadmap poster:** [English](Lab-01-Roadmap-Poster-en.png) · [Roman Urdu](Lab-01-Roadmap-Poster-ur.png) · [Big map of all labs](../English/Labs-Big-Map-en.png)
+
 | | English | Roman Urdu |
 | --- | --- | --- |
 | Guide | [Read](English/Lab-Create-Users-Groups.md) | [Parhein](Roman-Urdu/Lab-Create-Users-Groups-ur.md) |

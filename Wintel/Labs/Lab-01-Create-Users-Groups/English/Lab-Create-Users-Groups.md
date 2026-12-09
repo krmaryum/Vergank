@@ -4,6 +4,12 @@
 
 [← All labs](../../README.md) · Lab 01
 
+## 🗺 Roadmap (the whole lab on one page)
+
+![Lab 01 roadmap poster](../Lab-01-Roadmap-Poster-en.png)
+
+_See also [the big map of all labs](../../English/Labs-Big-Map-en.png)._
+
 In this lab you create **local user accounts** and **local groups** on Windows Server 2019 with the **Local Users and Groups** console (`lusrmgr.msc`), then put each user in a group. You also learn the same thing with `net` and PowerShell commands. These users and groups are used again in **Lab 04** (NTFS permissions and sharing).
 
 > **Done for real on Dec 6, 2026** on my Windows Server 2019 VM (computer name **WINSRVASNZ01**). Every screenshot below is from my own lab. Step 6 (`net user` on the command line) is 📝 **to practice**.

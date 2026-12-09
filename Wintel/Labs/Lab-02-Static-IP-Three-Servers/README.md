@@ -6,6 +6,8 @@ Give each server a fixed IP (`192.168.0.101 / .102 / .103`, mask `255.255.255.0`
 
 > Roman Urdu: Har server ko fixed IP dein, teenon VMs ko **Host-only** par rakhein, firewall mein ping allow karein, aur sabit karein ke har server baaqi dono ko ping kar sakta hai. Meri do asal ghaltiyan aur un ka hal bhi shaamil hai.
 
+🗺 **Roadmap poster:** [English](Lab-02-Roadmap-Poster-en.png) · [Roman Urdu](Lab-02-Roadmap-Poster-ur.png) · [Big map of all labs](../English/Labs-Big-Map-en.png)
+
 | | English | Roman Urdu |
 | --- | --- | --- |
 | Guide | [Read](English/Lab-Static-IP-Three-Servers.md) | [Parhein](Roman-Urdu/Lab-Static-IP-Three-Servers-ur.md) |

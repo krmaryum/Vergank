@@ -6,6 +6,8 @@ Control who can do what in `E:\Data` with NTFS permissions (khalid = read only, 
 
 > Roman Urdu: `E:\Data` par NTFS permissions se control (khalid = sirf parhna, vergank = koi access nahi), phir folder share kar ke Server 2022 se kholna. Lab 01 ke users/groups aur Lab 03 ka E: istemal hota hai.
 
+🗺 **Roadmap poster:** [English](Lab-04-Roadmap-Poster-en.png) · [Roman Urdu](Lab-04-Roadmap-Poster-ur.png) · [Big map of all labs](../English/Labs-Big-Map-en.png)
+
 | | English | Roman Urdu |
 | --- | --- | --- |
 | Guide | [Read](English/Lab-NTFS-Permissions-and-Sharing.md) | [Parhein](Roman-Urdu/Lab-NTFS-Permissions-and-Sharing-ur.md) |
