@@ -19,6 +19,20 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
 - [Networking](#networking)
 - [Disk](#disk)
 - [Users and Groups](#users-and-groups)
+- [System Info](#system-info)
+- [Services](#services)
+- [Firewall](#firewall)
+- [Quick Shortcuts (.msc and more)](#quick-shortcuts-msc-and-more)
+
+---
+
+## Before you start: CMD, PowerShell and "admin"
+
+- **CMD**: press Win + R, type `cmd`, Enter. Old but simple.
+- **PowerShell**: press Win + X > Terminal / Windows PowerShell. It can run almost all CMD commands too, plus the `Get-...` style ones.
+- **Run as administrator**: right-click CMD/PowerShell > *Run as administrator*. Needed when a command *changes* something on the server. The window title then starts with "Administrator:".
+- **Win + R**: the Run box. Type an `.msc`/`.cpl` name to open that tool directly.
+- In the examples, change IPs and names (like `192.168.0.102`, `khalid`) to your own.
 
 ---
 
@@ -47,10 +61,332 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
 ---
 
 ## Networking
-*(add commands here, e.g. `ipconfig /all`, `ping`)*
+
+### See your IP address (quick)
+- **Command:**
+  ```
+  ipconfig
+  ```
+- **What it does:** Shows the IPv4 address, subnet mask and default gateway of each network card.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** First command to run when "the network is not working".
+
+### See full network details
+- **Command:**
+  ```
+  ipconfig /all
+  ```
+- **What it does:** Everything from `ipconfig` plus MAC address (Physical Address), DNS servers, DHCP on/off and lease time.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Use it in the DHCP and DNS labs to check which DNS server and DHCP server the PC got.
+
+### Get a new IP from DHCP
+- **Command:**
+  ```
+  ipconfig /release
+  ipconfig /renew
+  ```
+- **What it does:** `/release` gives the IP back to the DHCP server, `/renew` asks for a new one.
+- **Where to run it:** CMD or PowerShell. Run as administrator is safest.
+- **Notes:** Only works on a DHCP (automatic) adapter, not on a static IP. Over Remote Desktop, `/release` will disconnect you!
+
+### Clear the DNS cache
+- **Command:**
+  ```
+  ipconfig /flushdns
+  ```
+- **What it does:** Forgets the names Windows has already looked up, so the next lookup asks the DNS server again.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Use it after you change a DNS record in the DNS lab and the old answer still shows.
+
+### Check if another computer replies
+- **Command:**
+  ```
+  ping 192.168.0.102
+  ```
+- **What it does:** Sends 4 small test messages. "Reply from..." means the other computer is reachable.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** "Request timed out" often means the other server's firewall blocks ping (remember Lab 02). Use `ping -t` to ping non-stop, stop with Ctrl + C.
+
+### See the path to another computer
+- **Command:**
+  ```
+  tracert 8.8.8.8
+  ```
+- **What it does:** Lists every router (hop) the traffic passes through on the way.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Helps find *where* the connection breaks.
+
+### Ask DNS for a name
+- **Command:**
+  ```
+  nslookup google.com
+  nslookup server2022.wintel.local
+  ```
+- **What it does:** Asks the DNS server "what is the IP of this name?" and shows which DNS server answered.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Your main test in the DNS lab. PowerShell version: `Resolve-DnsName google.com`
+
+### See open connections and ports
+- **Command:**
+  ```
+  netstat -ano
+  ```
+- **What it does:** Lists connections and listening ports. `-a` all, `-n` numbers instead of names, `-o` the process ID (PID).
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Find a port: `netstat -ano | findstr :3389` (3389 = Remote Desktop).
+
+### Test a port on another server
+- **Command:**
+  ```
+  Test-NetConnection 192.168.0.102 -Port 3389
+  ```
+- **What it does:** Like ping, but also checks if a specific port is open. Look for `TcpTestSucceeded : True`.
+- **Where to run it:** PowerShell. Admin not needed.
+- **Notes:** Short name: `tnc 192.168.0.102 -Port 3389`. Common ports: 53 DNS, 80 HTTP, 443 HTTPS, 445 file share, 3389 RDP.
+
+### List IP addresses (PowerShell)
+- **Command:**
+  ```
+  Get-NetIPAddress -AddressFamily IPv4
+  Get-NetIPConfiguration
+  ```
+- **What it does:** PowerShell way of `ipconfig`. `Get-NetIPConfiguration` also shows gateway and DNS.
+- **Where to run it:** PowerShell. Admin not needed.
+- **Notes:** Network adapters list: `Get-NetAdapter`
+
+### Open Network Connections window
+- **Command:**
+  ```
+  ncpa.cpl
+  ```
+- **What it does:** Opens the adapter list directly, where you right-click > Properties > IPv4 to set a static IP.
+- **Where to run it:** Win + R, CMD or PowerShell.
+- **Notes:** Fastest way to reach the screen from Lab 02.
+
+---
 
 ## Disk
-*(add commands here, e.g. `diskmgmt.msc`, `Get-Disk`)*
+
+### Open Disk Management
+- **Command:**
+  ```
+  diskmgmt.msc
+  ```
+- **What it does:** Opens the Disk Management window (Lab 03): new disks, partitions, drive letters.
+- **Where to run it:** Win + R, CMD or PowerShell. Needs admin (it asks).
+- **Notes:** Shortcut: Win + X > Disk Management.
+
+### List disks
+- **Command:**
+  ```
+  Get-Disk
+  ```
+- **What it does:** Shows each physical/virtual disk with number, size and partition style (GPT/MBR).
+- **Where to run it:** PowerShell as administrator.
+- **Notes:** A brand-new disk shows `RAW` and `Offline` until you initialize it.
+
+### List volumes and free space
+- **Command:**
+  ```
+  Get-Volume
+  ```
+- **What it does:** Shows each drive letter, label, file system (NTFS) and free space.
+- **Where to run it:** PowerShell. Admin not needed.
+- **Notes:** Partitions of disk 1: `Get-Partition -DiskNumber 1`
+
+### Check a drive for errors
+- **Command:**
+  ```
+  chkdsk D:
+  chkdsk D: /f
+  ```
+- **What it does:** `chkdsk D:` only checks (read-only). `/f` also fixes errors.
+- **Where to run it:** CMD or PowerShell as administrator.
+- **Notes:** `/f` on C: cannot run while Windows is using it, so it asks to run at the next restart. Can take a long time on big disks.
+
+### Disk tool in the command line
+- **Command:**
+  ```
+  diskpart
+  list disk
+  list volume
+  exit
+  ```
+- **What it does:** Opens DiskPart, a text-based Disk Management. `list disk` and `list volume` are safe (only show).
+- **Where to run it:** CMD as administrator.
+- **Notes:** **Careful:** commands like `clean` or `delete` erase data with no undo. In class, only use the `list` commands unless the lab says otherwise.
+
+---
 
 ## Users and Groups
-*(add commands here, e.g. `lusrmgr.msc`, `net user`)*
+
+### Open Local Users and Groups
+- **Command:**
+  ```
+  lusrmgr.msc
+  ```
+- **What it does:** Opens the window from Lab 01 to create users and groups.
+- **Where to run it:** Win + R. Needs admin.
+- **Notes:** On a Domain Controller this does not work; there you use `dsa.msc` (Active Directory Users and Computers).
+
+### Who am I logged in as?
+- **Command:**
+  ```
+  whoami
+  whoami /groups
+  ```
+- **What it does:** Shows `COMPUTER\username`. `/groups` lists the groups you are in.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Quick way to check if you are really the Administrator.
+
+### List users / see one user
+- **Command:**
+  ```
+  net user
+  net user khalid
+  ```
+- **What it does:** `net user` lists local users. With a name it shows details: active or not, last logon, groups.
+- **Where to run it:** CMD or PowerShell. Admin not needed to read.
+- **Notes:** Create a user (admin): `net user ali /add *` (the `*` asks for the password, so it isn't shown on screen).
+
+### Groups and adding a member
+- **Command:**
+  ```
+  net localgroup
+  net localgroup Administrators
+  net localgroup "Network Team" ali /add
+  ```
+- **What it does:** Lists groups, shows the members of one group, and adds a user to a group.
+- **Where to run it:** CMD or PowerShell. Admin needed to add.
+- **Notes:** Put quotes around group names with spaces.
+
+### Users and groups in PowerShell
+- **Command:**
+  ```
+  Get-LocalUser
+  Get-LocalGroup
+  Get-LocalGroupMember Administrators
+  ```
+- **What it does:** PowerShell versions of the commands above, with neat columns (Name, Enabled, Description).
+- **Where to run it:** PowerShell. Admin not needed to read.
+
+---
+
+## System Info
+
+### Computer name
+- **Command:**
+  ```
+  hostname
+  ```
+- **What it does:** Prints the computer's name (e.g. WINSRVASNZ01).
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Rename (admin, then restart): `Rename-Computer -NewName SRV2022 -Restart`
+
+### Full system details
+- **Command:**
+  ```
+  systeminfo
+  ```
+- **What it does:** Windows version, install date, last boot time, RAM, domain, hotfixes.
+- **Where to run it:** CMD or PowerShell. Admin not needed.
+- **Notes:** Only the OS lines: `systeminfo | findstr /B /C:"OS"`
+
+### Windows version (quick)
+- **Command:**
+  ```
+  winver
+  ```
+- **What it does:** Small window with the Windows edition and build number.
+- **Where to run it:** Win + R.
+
+### Restart / shut down
+- **Command:**
+  ```
+  shutdown /r /t 0
+  shutdown /s /t 0
+  ```
+- **What it does:** `/r` restart, `/s` shut down, `/t 0` means wait 0 seconds.
+- **Where to run it:** CMD or PowerShell.
+- **Notes:** PowerShell: `Restart-Computer` / `Stop-Computer`
+
+### Running programs
+- **Command:**
+  ```
+  tasklist
+  taskkill /PID 1234 /F
+  ```
+- **What it does:** `tasklist` lists running programs with their PID. `taskkill` force-closes one by PID.
+- **Where to run it:** CMD or PowerShell. Admin may be needed to kill.
+- **Notes:** PowerShell: `Get-Process`. Match the PID from `netstat -ano` to see which program uses a port.
+
+---
+
+## Services
+
+### Open Services window
+- **Command:**
+  ```
+  services.msc
+  ```
+- **What it does:** List of all background services (DNS Server, DHCP Server...) with Start/Stop buttons.
+- **Where to run it:** Win + R.
+
+### Check, start, restart a service
+- **Command:**
+  ```
+  Get-Service DNS
+  Restart-Service DNS
+  Get-Service | Where-Object Status -eq Running
+  ```
+- **What it does:** Shows whether a service is Running or Stopped, and restarts it. Last line lists only running services.
+- **Where to run it:** PowerShell as administrator (to start/stop).
+- **Notes:** Service names: `DNS` (DNS Server), `DHCPServer` (DHCP Server). CMD version: `sc query DNS`, `net stop DNS`, `net start DNS`.
+
+---
+
+## Firewall
+
+### Open firewall settings
+- **Command:**
+  ```
+  wf.msc
+  firewall.cpl
+  ```
+- **What it does:** `wf.msc` opens Windows Defender Firewall with Advanced Security (inbound/outbound rules). `firewall.cpl` opens the simple on/off page.
+- **Where to run it:** Win + R. Admin needed for changes.
+
+### Allow ping without turning the firewall off
+- **Command:**
+  ```
+  New-NetFirewallRule -DisplayName "Allow ICMPv4 Ping" -Protocol ICMPv4 -IcmpType 8 -Direction Inbound -Action Allow
+  ```
+- **What it does:** Creates the same "allow ping" rule you made by hand in Lab 02.
+- **Where to run it:** PowerShell as administrator.
+- **Notes:** Never turn the firewall fully off on a server (Lab 02 lesson). Check status: `Get-NetFirewallProfile | Select Name, Enabled`
+
+---
+
+## Quick Shortcuts (.msc and more)
+
+Type these in **Win + R** (or CMD/PowerShell) to open a tool directly.
+
+| Type this | Opens |
+|---|---|
+| `servermanager` | Server Manager |
+| `compmgmt.msc` | Computer Management (disks, users, services in one place) |
+| `diskmgmt.msc` | Disk Management |
+| `lusrmgr.msc` | Local Users and Groups |
+| `services.msc` | Services |
+| `eventvwr.msc` | Event Viewer (error logs) |
+| `dnsmgmt.msc` | DNS Manager (after DNS role is installed) |
+| `dhcpmgmt.msc` | DHCP Manager (after DHCP role is installed) |
+| `dsa.msc` | Active Directory Users and Computers (on a DC) |
+| `ncpa.cpl` | Network Connections |
+| `wf.msc` | Firewall with Advanced Security |
+| `sysdm.cpl` | System Properties (computer name, domain, Remote Desktop) |
+| `taskmgr` | Task Manager |
+| `control` | Control Panel |
+| `mstsc` | Remote Desktop Connection |
+| `sconfig` | Server Configuration menu (Windows Server, in CMD/PowerShell) |
