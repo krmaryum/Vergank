@@ -8,13 +8,18 @@ In Lab 05 I made Server 2019 my DHCP server. In the Day 06 class, my teacher (Ve
 
 > 🔄 **In progress** (started Dec 12, 2026). My screenshots and mistakes are added to each step as I go.
 
+## 🗺 Roadmap (the whole lab on one page)
+
+![Lab 06 roadmap poster](../Lab-06-Roadmap-Poster-en.png)
+
 ## ✅ My progress
 
 - [x] Step 1: Snapshot 2019, then remove the DHCP role (restart done)
 - [x] Step 2: Check that VMware's own DHCP is still off
-- [ ] Step 3: Install DHCP on 2025 (.103)
-- [ ] Step 4: Complete DHCP configuration and create the teacher's scope
-- [ ] Step 5: Test from the 2022 client (`ipconfig /release`, `/renew`)
+- [x] Step 3: Install DHCP on 2025 (.103)
+- [x] Step 4: Complete DHCP configuration
+- [ ] Step 5: Create the scope `ASNetworkZone Lab`
+- [ ] Step 6: Test from the 2022 client (`ipconfig /release`, `/renew`)
 
 ## What changes in this lab
 
@@ -32,11 +37,13 @@ In Lab 05 I made Server 2019 my DHCP server. In the Day 06 class, my teacher (Ve
 | --- | --- |
 | Scope name | `ASNetworkZone Lab` (description: the date) |
 | Range | `192.168.0.1` – `192.168.0.254`, mask `255.255.255.0` (/24) |
-| Exclusions | `192.168.0.1` – `192.168.0.20` (gateway + servers) and `192.168.0.103` (the DHCP server itself) |
+| Exclusions | Teacher: `192.168.0.1` – `192.168.0.20` and `192.168.0.103`. **Mine:** `192.168.0.1` – `192.168.0.20` and `192.168.0.101` – `192.168.0.103` |
 | Lease | 9 hours (8-hour shift + 1 hour) |
 | Router (gateway) | `192.168.0.1` |
 | Domain / DNS | `asnetworkzone.com` / `192.168.0.103` |
 | Activate | Yes |
+
+> 💡 **Why do I exclude .101 and .102 too?** In my lab, 2019 (`.101`) and 2022 (`.102`) use those addresses as **static** IPs. If DHCP gave `.101` to a PC, it would clash with 2019 (IP conflict). Rule: **exclude every static IP** that is inside the range.
 
 ## Step 1 — Remove DHCP from Server 2019
 
@@ -128,17 +135,63 @@ VMware has its own small DHCP service. If it is on, the client gets a wrong IP l
 
 ## Step 3 — Install DHCP on Server 2025
 
-*(Coming next. Screenshots will be added.)*
+1. **Snapshot** 2025: `before-DHCP-install`.
+2. Open **PowerShell as Administrator** (right-click Start → Terminal/PowerShell (Admin)).
+3. Check the static IP: `ipconfig /all` → **DHCP Enabled: No**, IPv4 `192.168.0.103`, mask `255.255.255.0`, gateway `192.168.0.1`.
+4. Install the role:
 
-1. Snapshot 2025: `before-DHCP-install`.
-2. Check the static IP: `ncpa.cpl` → adapter → Properties → IPv4 → `192.168.0.103`, `255.255.255.0`, gateway `192.168.0.1`.
-3. **Server Manager → Manage → Add Roles and Features** → Role-based → select 2025 → tick **DHCP Server** → **Add Features** → Next … → **Install**.
+```powershell
+Install-WindowsFeature DHCP -IncludeManagementTools
+Get-WindowsFeature DHCP*
+```
 
-## Step 4 — Complete DHCP configuration and create the scope
+- `-IncludeManagementTools` also installs the DHCP console (`dhcpmgmt.msc`).
+- `DHCP*` = everything whose name starts with DHCP.
 
-*(Coming next.)* Yellow flag → **Complete DHCP configuration** → Commit. Then `dhcpmgmt.msc` → IPv4 → **New Scope** with the teacher's settings from the table above.
+**You should see:** `Success True`, `Restart Needed No`, and **[X] DHCP Server … Installed**.
 
-## Step 5 — Test from the 2022 client
+### 📸 What I did (Dec 12, 2026)
+
+**1. `ipconfig /all` on 2025.** Host name **WINSRVASZ03**, **DHCP Enabled: No** (static ✅), IPv4 `192.168.0.103`, mask `255.255.255.0`, gateway `192.168.0.1`. DNS shows `192.168.0.1` because I haven't done the Day 05 DNS lab yet.
+
+![ipconfig on 2025](../screenshots/13-2025-ipconfig-static-103.png)
+
+> 💡 The teacher's 2025 is named **WinSrvAsNZ03**. Mine is **WINSRVASZ03** (no N). I'll fix this in the DNS lab, because DNS names must match exactly.
+
+**2. Installing.** PowerShell shows "Collecting data…" with a progress bar. 2025 is slow on VMware, so be patient.
+
+![Install progress](../screenshots/14-install-dhcp-progress.png)
+
+**3. Done:** Success **True**, Restart Needed **No**, and `Get-WindowsFeature` shows **[X] DHCP Server, Installed**. ✅
+
+![Install success](../screenshots/15-install-dhcp-success-installed.png)
+
+## Step 4 — Complete DHCP configuration
+
+```powershell
+Add-DhcpServerSecurityGroup
+Restart-Service DHCPServer
+Get-Service DHCPServer
+```
+
+- `Add-DhcpServerSecurityGroup` creates the local groups **DHCP Administrators** (can change DHCP) and **DHCP Users** (can only look). No output = normal.
+- `Restart-Service DHCPServer` restarts the service so it uses the new groups.
+- `Get-Service DHCPServer` → **Running**.
+- Then in Server Manager: yellow **flag → Complete DHCP configuration → Commit → Close** so the warning goes away.
+
+> 💡 **Authorize?** In a company with **Active Directory**, the DHCP server must be **authorized** in AD before it can give out IPs. My servers are in a **workgroup**, so there's nothing to authorize yet.
+
+### 📸 What I did (Dec 12, 2026)
+
+**1. The three commands.** The yellow **"WARNING: Waiting for service … to start"** lines are normal: Windows is just waiting for the service to come back. Then **Status: Running**. ✅
+
+![Security groups and service running](../screenshots/16-security-group-restart-running.png)
+
+## Step 5 — Create the scope
+
+*(Coming next.)* `dhcpmgmt.msc` → IPv4 → **New Scope** with the settings from the table above.
+
+## Step 6 — Test from the 2022 client
 
 *(Coming next.)* On 2022: IPv4 → **Obtain an IP address automatically** → `ipconfig /release` → `ipconfig /renew` → `ipconfig /all`. It should get `192.168.0.21` and show **DHCP Server: 192.168.0.103**.
 
