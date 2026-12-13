@@ -21,6 +21,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
 - [Users and Groups](#users-and-groups)
 - [System Info](#system-info)
 - [Services](#services)
+- [DNS Server](#dns-server)
 - [Firewall](#firewall)
 - [Quick Shortcuts (.msc aur mazeed)](#quick-shortcuts-msc-aur-mazeed)
 
@@ -68,7 +69,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   ipconfig
   ```
 - **Kya karti hai:** Har network card ka IPv4 address, subnet mask aur default gateway dikhata hai.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** Jab "network nahi chal raha" ho to sab se pehle yehi chalayein.
 
 ### Network ki poori details
@@ -77,7 +78,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   ipconfig /all
   ```
 - **Kya karti hai:** `ipconfig` wali sab cheezein plus MAC address (Physical Address), DNS servers, DHCP on/off aur lease time.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** DHCP aur DNS labs mein check karne ke liye ke PC ko kaunsa DNS aur DHCP server mila.
 
 ### DHCP se naya IP lena
@@ -87,7 +88,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   ipconfig /renew
   ```
 - **Kya karti hai:** `/release` IP wapas DHCP server ko deta hai, `/renew` naya IP maangta hai.
-- **Kahan chalani hai:** CMD or PowerShell. Run as administrator behtar hai.
+- **Kahan chalani hai:** CMD ya PowerShell. Run as administrator behtar hai.
 - **Notes:** Sirf DHCP (automatic) adapter par kaam karta hai, static IP par nahi. Remote Desktop par `/release` se connection toot jayega!
 
 ### DNS cache saaf karna
@@ -96,7 +97,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   ipconfig /flushdns
   ```
 - **Kya karti hai:** Windows ne jo naam pehle dhoonde the woh bhool jata hai, taake agli dafa DNS server se dobara poochhe.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** DNS lab mein record badalne ke baad bhi purana jawab aaye to yeh chalayein.
 
 ### Check karna ke doosra computer jawab deta hai
@@ -105,7 +106,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   ping 192.168.0.102
   ```
 - **Kya karti hai:** 4 chhote test messages bhejta hai. "Reply from..." ka matlab doosra computer pohanch mein hai.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** "Request timed out" aksar is liye hota hai ke doosre server ki firewall ping block kar rahi hai (Lab 02 yaad karein). `ping -t` lagatar ping karta hai, Ctrl + C se rokein.
 
 ### Doosre computer tak ka raasta dekhna
@@ -114,7 +115,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   tracert 8.8.8.8
   ```
 - **Kya karti hai:** Raaste mein har router (hop) ki list dikhata hai jis se traffic guzarta hai.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** Pata chalta hai connection *kahan* toot raha hai.
 
 ### DNS se naam poochna
@@ -124,7 +125,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   nslookup server2022.wintel.local
   ```
 - **Kya karti hai:** DNS server se poochta hai "is naam ka IP kya hai?" aur batata hai kis DNS server ne jawab diya.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** DNS lab ka asal test. PowerShell version: `Resolve-DnsName google.com`
 
 ### Khule connections aur ports dekhna
@@ -133,7 +134,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   netstat -ano
   ```
 - **Kya karti hai:** Connections aur listening ports dikhata hai. `-a` sab, `-n` naam ki jagah numbers, `-o` process ID (PID).
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** Koi port dhoondna: `netstat -ano | findstr :3389` (3389 = Remote Desktop).
 
 ### Doosre server ka port test karna
@@ -202,7 +203,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   chkdsk D: /f
   ```
 - **Kya karti hai:** `chkdsk D:` sirf check karta hai. `/f` errors theek bhi karta hai.
-- **Kahan chalani hai:** CMD or PowerShell as administrator.
+- **Kahan chalani hai:** CMD ya PowerShell as administrator.
 - **Notes:** C: par `/f` Windows chalte waqt nahi chal sakta, is liye agle restart par chalane ka poochta hai. Bade disk par der lagti hai.
 
 ### Command line wala disk tool
@@ -237,7 +238,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   whoami /groups
   ```
 - **Kya karti hai:** `COMPUTER\username` dikhata hai. `/groups` batata hai aap kin groups mein hain.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** Check karne ka tez tareeqa ke aap waqai Administrator hain.
 
 ### Users ki list / ek user dekhna
@@ -247,7 +248,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   net user khalid
   ```
 - **Kya karti hai:** `net user` local users ki list deta hai. Naam ke saath details: active hai ya nahi, last logon, groups.
-- **Kahan chalani hai:** CMD or PowerShell. Parhne ke liye admin nahi chahiye.
+- **Kahan chalani hai:** CMD ya PowerShell. Parhne ke liye admin nahi chahiye.
 - **Notes:** User banana (admin): `net user ali /add *` (`*` password poochta hai taake screen par na dikhe).
 
 ### Groups aur member add karna
@@ -258,7 +259,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   net localgroup "Network Team" ali /add
   ```
 - **Kya karti hai:** Groups ki list, ek group ke members, aur user ko group mein add karna.
-- **Kahan chalani hai:** CMD or PowerShell. Add karne ke liye admin chahiye.
+- **Kahan chalani hai:** CMD ya PowerShell. Add karne ke liye admin chahiye.
 - **Notes:** Space wale group naam ko quotes mein likhein.
 
 ### PowerShell mein users aur groups
@@ -281,7 +282,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   hostname
   ```
 - **Kya karti hai:** Computer ka naam print karta hai (maslan WINSRVASNZ01).
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** Naam badalna (admin, phir restart): `Rename-Computer -NewName SRV2022 -Restart`
 
 ### System ki poori details
@@ -290,7 +291,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   systeminfo
   ```
 - **Kya karti hai:** Windows version, install date, last boot time, RAM, domain, hotfixes.
-- **Kahan chalani hai:** CMD or PowerShell. Admin ki zaroorat nahi.
+- **Kahan chalani hai:** CMD ya PowerShell. Admin ki zaroorat nahi.
 - **Notes:** Sirf OS wali lines: `systeminfo | findstr /B /C:"OS"`
 
 ### Windows version (jaldi)
@@ -308,8 +309,8 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   shutdown /s /t 0
   ```
 - **Kya karti hai:** `/r` restart, `/s` band, `/t 0` matlab 0 seconds intezaar.
-- **Kahan chalani hai:** CMD or PowerShell.
-- **Notes:** PowerShell: `Restart-Computer` / `Stop-Computer`
+- **Kahan chalani hai:** CMD ya PowerShell.
+- **Notes:** PowerShell: `Restart-Computer` / `Stop-Computer`. Agar koi aur abhi login hai to `-Force` lagayen (`Stop-Computer -Force`). Yeh **VM ke andar** chalayen: yeh Windows ka saaf shutdown hai, VMware ke *Power Off* se behtar (woh plug kheenchne jaisa hai).
 
 ### Chalte hue programs
 - **Command:**
@@ -318,7 +319,7 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
   taskkill /PID 1234 /F
   ```
 - **Kya karti hai:** `tasklist` chalte programs ki list PID ke saath. `taskkill` PID se program zabardasti band karta hai.
-- **Kahan chalani hai:** CMD or PowerShell. Band karne ke liye admin chahiye ho sakta hai.
+- **Kahan chalani hai:** CMD ya PowerShell. Band karne ke liye admin chahiye ho sakta hai.
 - **Notes:** PowerShell: `Get-Process`. `netstat -ano` wale PID se milayein to pata chalta hai kaunsa program port use kar raha hai.
 
 ---
@@ -345,6 +346,76 @@ phir template copy karke bhar dein. Yehi entry English file mein bhi add karein.
 - **Notes:** Service naam: `DNS` (DNS Server), `DHCPServer` (DHCP Server). CMD version: `sc query DNS`, `net stop DNS`, `net start DNS`.
 
 ---
+
+## DNS Server
+
+Lab 07 (DNS) ki commands. DNS server par **PowerShell (administrator)** mein chalayen.
+
+### Server ka DNS kisi IP par set karna
+- **Command:**
+  ```
+  Set-DnsClientServerAddress -InterfaceAlias "Ethernet0" -ServerAddresses 192.168.0.101
+  ```
+- **Kya karti hai:** Wahi jo `ncpa.cpl` > IPv4 > Preferred DNS server.
+- **Kahan chalani hai:** PowerShell (admin).
+- **Wazahat:** `-InterfaceAlias` = network card ka naam (`Get-NetAdapter` se dekhein). Preferred + alternate ke liye do IPs: `-ServerAddresses 192.168.0.102,192.168.0.101`.
+- **Notes:** `ipconfig /all` se check karein (*DNS Servers* dekhein).
+
+### DNS Server role install karna / check karna
+- **Command:**
+  ```
+  Install-WindowsFeature DNS -IncludeManagementTools
+  Get-WindowsFeature DNS
+  ```
+- **Kya karti hai:** DNS install karti hai (Add Roles and Features > DNS Server jaisa). `Get-WindowsFeature` batati hai install hai ya nahi.
+- **Kahan chalani hai:** PowerShell (admin).
+- **Wazahat:** `-IncludeManagementTools` DNS Manager console (`dnsmgmt.msc`) bhi daalta hai. Result mein `[X]` = installed, `[ ]` = install nahi.
+- **Notes:** Hatane ke liye: `Uninstall-WindowsFeature DNS -IncludeManagementTools`.
+
+### Primary zone banana (forward aur reverse)
+- **Command:**
+  ```
+  Add-DnsServerPrimaryZone -Name "asnetworkzone.com" -ZoneFile "asnetworkzone.com.dns" -DynamicUpdate NonsecureAndSecure
+  Add-DnsServerPrimaryZone -NetworkId "192.168.0.0/24" -ZoneFile "0.168.192.in-addr.arpa.dns" -DynamicUpdate NonsecureAndSecure
+  ```
+- **Kya karti hai:** Pehli line = forward lookup zone (naam → IP). Doosri line = reverse lookup zone (IP → naam).
+- **Kahan chalani hai:** PowerShell (admin), primary DNS server par.
+- **Wazahat:** `-DynamicUpdate NonsecureAndSecure` = wizard ka beech wala option (teacher ka choice).
+- **Notes:** Saare zones ki list: `Get-DnsServerZone`.
+
+### Zone file dekhna (asal phone book)
+- **Command:**
+  ```
+  Get-ChildItem C:\Windows\System32\dns
+  Get-Content C:\Windows\System32\dns\asnetworkzone.com.dns
+  ```
+- **Kya karti hai:** DNS folder ki list, phir zone file text mein (SOA, NS aur records).
+- **Kahan chalani hai:** PowerShell (admin).
+- **Notes:** `.dns` file ki copy kahin rakh lein = zone ka backup.
+
+### A record (PTR ke saath) banana / records ki list
+- **Command:**
+  ```
+  Add-DnsServerResourceRecordA -ZoneName "asnetworkzone.com" -Name "WinSrvAsNZ02" -IPv4Address 192.168.0.102 -CreatePtr
+  Get-DnsServerResourceRecord -ZoneName "asnetworkzone.com"
+  ```
+- **Kya karti hai:** Naam → IP record banati hai, aur `-CreatePtr` reverse zone mein IP → naam record bhi bana deta hai.
+- **Kahan chalani hai:** PowerShell (admin), primary par.
+- **Notes:** Reverse zone pehle se hona chahiye, warna PTR wala hissa fail hoga.
+
+### DNS test karna
+- **Command:**
+  ```
+  nslookup WinSrvAsNZ02
+  nslookup 192.168.0.103
+  Resolve-DnsName WinSrvAsNZ02
+  ```
+- **Kya karti hai:** Naam → IP aur IP → naam. `nslookup` ki pehli lines batati hain **kis DNS server** ne jawab diya.
+- **Kahan chalani hai:** CMD ya PowerShell.
+- **Notes:** Seedha ek server se poochna: `nslookup WinSrvAsNZ01 192.168.0.102`. Poora study note: Lab 07, Step 5.
+
+---
+
 
 ## Firewall
 

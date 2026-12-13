@@ -21,6 +21,7 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
 - [Users and Groups](#users-and-groups)
 - [System Info](#system-info)
 - [Services](#services)
+- [DNS Server](#dns-server)
 - [Firewall](#firewall)
 - [Quick Shortcuts (.msc and more)](#quick-shortcuts-msc-and-more)
 
@@ -309,7 +310,7 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
   ```
 - **What it does:** `/r` restart, `/s` shut down, `/t 0` means wait 0 seconds.
 - **Where to run it:** CMD or PowerShell.
-- **Notes:** PowerShell: `Restart-Computer` / `Stop-Computer`
+- **Notes:** PowerShell: `Restart-Computer` / `Stop-Computer`. If someone else is still logged in, add `-Force` (`Stop-Computer -Force`). Run it **inside the VM**: it is a clean Windows shutdown, safer than VMware's *Power Off* (that is like pulling the plug).
 
 ### Running programs
 - **Command:**
@@ -343,6 +344,75 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
 - **What it does:** Shows whether a service is Running or Stopped, and restarts it. Last line lists only running services.
 - **Where to run it:** PowerShell as administrator (to start/stop).
 - **Notes:** Service names: `DNS` (DNS Server), `DHCPServer` (DHCP Server). CMD version: `sc query DNS`, `net stop DNS`, `net start DNS`.
+
+---
+
+## DNS Server
+
+Commands from Lab 07 (DNS). Run them on the DNS server in **PowerShell as administrator**.
+
+### Point the server's DNS to an IP
+- **Command:**
+  ```
+  Set-DnsClientServerAddress -InterfaceAlias "Ethernet0" -ServerAddresses 192.168.0.101
+  ```
+- **What it does:** Same as `ncpa.cpl` > IPv4 > Preferred DNS server.
+- **Where to run it:** PowerShell (admin).
+- **Explanation:** `-InterfaceAlias` = the network card's name (see it with `Get-NetAdapter`). Give two IPs for preferred + alternate: `-ServerAddresses 192.168.0.102,192.168.0.101`.
+- **Notes:** Check with `ipconfig /all` (look at *DNS Servers*).
+
+### Install the DNS Server role / check it
+- **Command:**
+  ```
+  Install-WindowsFeature DNS -IncludeManagementTools
+  Get-WindowsFeature DNS
+  ```
+- **What it does:** Installs DNS (same as Add Roles and Features > DNS Server). `Get-WindowsFeature` shows if it is installed.
+- **Where to run it:** PowerShell (admin).
+- **Explanation:** `-IncludeManagementTools` adds the DNS Manager console (`dnsmgmt.msc`). In the result, `[X]` = installed, `[ ]` = not installed.
+- **Notes:** Remove it with `Uninstall-WindowsFeature DNS -IncludeManagementTools`.
+
+### Create a primary zone (forward and reverse)
+- **Command:**
+  ```
+  Add-DnsServerPrimaryZone -Name "asnetworkzone.com" -ZoneFile "asnetworkzone.com.dns" -DynamicUpdate NonsecureAndSecure
+  Add-DnsServerPrimaryZone -NetworkId "192.168.0.0/24" -ZoneFile "0.168.192.in-addr.arpa.dns" -DynamicUpdate NonsecureAndSecure
+  ```
+- **What it does:** First line = forward lookup zone (name → IP). Second line = reverse lookup zone (IP → name).
+- **Where to run it:** PowerShell (admin), on the primary DNS server.
+- **Explanation:** `-DynamicUpdate NonsecureAndSecure` = the middle option in the wizard (the teacher's choice).
+- **Notes:** List all zones: `Get-DnsServerZone`.
+
+### See the zone file (the phone book itself)
+- **Command:**
+  ```
+  Get-ChildItem C:\Windows\System32\dns
+  Get-Content C:\Windows\System32\dns\asnetworkzone.com.dns
+  ```
+- **What it does:** Lists the DNS folder, then shows the zone file as text (SOA, NS and the records).
+- **Where to run it:** PowerShell (admin).
+- **Notes:** Copy the `.dns` file somewhere safe = a backup of the zone.
+
+### Add an A record (with PTR) / list records
+- **Command:**
+  ```
+  Add-DnsServerResourceRecordA -ZoneName "asnetworkzone.com" -Name "WinSrvAsNZ02" -IPv4Address 192.168.0.102 -CreatePtr
+  Get-DnsServerResourceRecord -ZoneName "asnetworkzone.com"
+  ```
+- **What it does:** Adds a name → IP record, and `-CreatePtr` also adds the IP → name record in the reverse zone.
+- **Where to run it:** PowerShell (admin), on the primary.
+- **Notes:** The reverse zone must exist first, or the PTR part fails.
+
+### Test DNS
+- **Command:**
+  ```
+  nslookup WinSrvAsNZ02
+  nslookup 192.168.0.103
+  Resolve-DnsName WinSrvAsNZ02
+  ```
+- **What it does:** Name → IP and IP → name. The first lines of `nslookup` show **which DNS server** answered.
+- **Where to run it:** CMD or PowerShell.
+- **Notes:** Ask one server directly: `nslookup WinSrvAsNZ01 192.168.0.102`. Full study note: Lab 07, Step 5.
 
 ---
 
