@@ -40,7 +40,7 @@ In Lab 05 I made Server 2019 my DHCP server. In the Day 06 class, my teacher (Ve
 | Exclusions | Teacher: `192.168.0.1` – `192.168.0.20` and `192.168.0.103`. **Mine:** `192.168.0.1` – `192.168.0.20` and `192.168.0.101` – `192.168.0.103` |
 | Lease | 9 hours (8-hour shift + 1 hour) |
 | Router (gateway) | `192.168.0.1` |
-| Domain / DNS | `asnetworkzone.com` / `192.168.0.103` |
+| Domain / DNS | `asnetworkzone.com` / Teacher: `192.168.0.103`. **Mine:** `192.168.0.101`, then `192.168.0.102` (both hold the full zone after Lab 07) |
 | Activate | Yes |
 
 > 💡 **Why do I exclude .101 and .102 too?** In my lab, 2019 (`.101`) and 2022 (`.102`) use those addresses as **static** IPs. If DHCP gave `.101` to a PC, it would clash with 2019 (IP conflict). Rule: **exclude every static IP** that is inside the range.
@@ -186,6 +186,22 @@ Get-Service DHCPServer
 **1. The three commands.** The yellow **"WARNING: Waiting for service … to start"** lines are normal: Windows is just waiting for the service to come back. Then **Status: Running**. ✅
 
 ![Security groups and service running](../screenshots/16-security-group-restart-running.png)
+
+**2. The yellow flag** ⚠️ in Server Manager (top right) = "this role still needs setup".
+
+![Yellow flag](../screenshots/17-yellow-flag-warning.png)
+
+**3. Click the flag:** *Post-deployment Configuration … Configuration required for DHCP Server at WINSRVASZ03* → **Complete DHCP configuration**.
+
+![Complete DHCP configuration link](../screenshots/18-flag-complete-dhcp-configuration.png)
+
+**4. Description page:** it will create **DHCP Administrators** and **DHCP Users** → **Commit**.
+
+![Commit](../screenshots/19-post-install-wizard-commit.png)
+
+**5. Summary:** *Creating security groups … Done* ✅ → **Close**. It says to restart the DHCP service. I had already run `Restart-Service DHCPServer`, but running it once more is harmless.
+
+![Summary Done](../screenshots/20-post-install-summary-done.png)
 
 ## Step 5 — Create the scope
 

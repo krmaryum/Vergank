@@ -38,6 +38,7 @@ Each lab folder has a `Lab-NN-Flashcards-Quiz.html`: flip cards, a multiple-choi
 | 02 | Static IP on three servers | [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-02-Static-IP-Three-Servers/Lab-02-Flashcards-Quiz.html) | [File](Lab-02-Static-IP-Three-Servers/Lab-02-Flashcards-Quiz.html) |
 | 03 | Disk Management | [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-03-Disk-Management/Lab-03-Flashcards-Quiz.html) | [File](Lab-03-Disk-Management/Lab-03-Flashcards-Quiz.html) |
 | 04 | NTFS permissions and sharing | [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-04-NTFS-Permissions-and-Sharing/Lab-04-Flashcards-Quiz.html) | [File](Lab-04-NTFS-Permissions-and-Sharing/Lab-04-Flashcards-Quiz.html) |
+| 06 | Move DHCP from 2019 to 2025 | [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-06-Move-DHCP-to-2025/Lab-06-Flashcards-Quiz.html) | [File](Lab-06-Move-DHCP-to-2025/Lab-06-Flashcards-Quiz.html) |
 
 ## Lab network (used by all labs)
 

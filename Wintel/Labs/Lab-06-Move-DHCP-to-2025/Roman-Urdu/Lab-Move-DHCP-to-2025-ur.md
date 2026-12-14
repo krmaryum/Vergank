@@ -42,7 +42,7 @@ Lab 05 mein maine Server 2019 ko DHCP server banaya tha. Day 06 ki class mein me
 | Exclusions | Teacher: `192.168.0.1` – `192.168.0.20` aur `192.168.0.103`. **Mere:** `192.168.0.1` – `192.168.0.20` aur `192.168.0.101` – `192.168.0.103` |
 | Lease | 9 ghante (8 ghante ki shift + 1 ghanta) |
 | Router (gateway) | `192.168.0.1` |
-| Domain / DNS | `asnetworkzone.com` / `192.168.0.103` |
+| Domain / DNS | `asnetworkzone.com` / Teacher: `192.168.0.103`. **Mere:** `192.168.0.101`, phir `192.168.0.102` (Lab 07 ke baad dono ke paas poora zone hai) |
 | Activate | Haan |
 
 > 💡 **Main .101 aur .102 bhi kyun exclude karta hoon?** Meri lab mein 2019 (`.101`) aur 2022 (`.102`) yeh addresses **static** IP ke taur par use karte hain. Agar DHCP `.101` kisi PC ko de de to 2019 se takrayega (IP conflict). Usool: range ke andar **har static IP exclude karein**.
@@ -188,6 +188,22 @@ Get-Service DHCPServer
 **1. Teenon commands.** Peeli **"WARNING: Waiting for service … to start"** lines normal hain: Windows bas service ke wapas chalne ka intezar kar raha hai. Phir **Status: Running**. ✅
 
 ![Security groups aur service running](../screenshots/16-security-group-restart-running.png)
+
+**2. Server Manager mein peela flag** ⚠️ (upar daayen) = "is role ki setup abhi baaqi hai".
+
+![Peela flag](../screenshots/17-yellow-flag-warning.png)
+
+**3. Flag par click:** *Post-deployment Configuration … Configuration required for DHCP Server at WINSRVASZ03* → **Complete DHCP configuration**.
+
+![Complete DHCP configuration link](../screenshots/18-flag-complete-dhcp-configuration.png)
+
+**4. Description page:** yeh **DHCP Administrators** aur **DHCP Users** banayega → **Commit**.
+
+![Commit](../screenshots/19-post-install-wizard-commit.png)
+
+**5. Summary:** *Creating security groups … Done* ✅ → **Close**. Yeh DHCP service restart karne ko kehta hai. Main `Restart-Service DHCPServer` pehle chala chuka tha, lekin ek dafa aur chalane mein koi harj nahi.
+
+![Summary Done](../screenshots/20-post-install-summary-done.png)
 
 ## Step 5 — Scope banana
 

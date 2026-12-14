@@ -12,4 +12,6 @@ Remove the DHCP role from Server 2019, then build DHCP on Server 2025 with the s
 | --- | --- | --- |
 | Guide | [Read](English/Lab-Move-DHCP-to-2025.md) | [Parhein](Roman-Urdu/Lab-Move-DHCP-to-2025-ur.md) |
 
-Screenshots: [screenshots/](screenshots/) (16 so far, added as I go) · PDF, Word and quiz come when the lab is done.
+Screenshots: [screenshots/](screenshots/) (20 so far, added as I go) · PDF and Word come when the lab is done.
+
+🃏 **Flashcards & quiz:** [Lab-06-Flashcards-Quiz.html](Lab-06-Flashcards-Quiz.html) (20 cards, 11 questions, English / Roman Urdu, works offline: double-click). I'll add a few more for Steps 5–6 when they're done.

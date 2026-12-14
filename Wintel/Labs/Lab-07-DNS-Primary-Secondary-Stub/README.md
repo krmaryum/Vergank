@@ -12,4 +12,6 @@ The Day 05 class lab I missed: make Server 2019 the **primary** DNS server for `
 | --- | --- | --- |
 | Guide | [Read](English/Lab-DNS-Primary-Secondary-Stub.md) | [Parhein](Roman-Urdu/Lab-DNS-Primary-Secondary-Stub-ur.md) |
 
-Screenshots: [screenshots/](screenshots/) (added as I go) · PDF, Word and quiz come when the lab is done.
+Screenshots: [screenshots/](screenshots/) (01–114)
+
+🃏 **Flashcards & quiz** (20 cards, 12 questions, English + Roman Urdu): [▶ Open online](https://krmaryum.github.io/Vergank/Wintel/Labs/Lab-07-DNS-Primary-Secondary-Stub/Lab-07-Flashcards-Quiz.html) · [File](Lab-07-Flashcards-Quiz.html)
