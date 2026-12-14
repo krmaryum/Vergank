@@ -6,7 +6,7 @@ In Lab 05 I made Server 2019 my DHCP server. In the Day 06 class, my teacher (Ve
 
 [← All labs](../../README.md) · Lab 06 · Before this: [Lab 05 (DHCP split scope)](../../Lab-05-DHCP-Split-Scope/English/Lab-DHCP-Split-Scope.md)
 
-> 🔄 **In progress** (started Dec 12, 2026). My screenshots and mistakes are added to each step as I go.
+> ✅ **Done** (Dec 12–13, 2026). 46 of my own screenshots, with my mistakes and fixes.
 
 ## 🗺 Roadmap (the whole lab on one page)
 
@@ -18,8 +18,8 @@ In Lab 05 I made Server 2019 my DHCP server. In the Day 06 class, my teacher (Ve
 - [x] Step 2: Check that VMware's own DHCP is still off
 - [x] Step 3: Install DHCP on 2025 (.103)
 - [x] Step 4: Complete DHCP configuration
-- [ ] Step 5: Create the scope `ASNetworkZone Lab`
-- [ ] Step 6: Test from the 2022 client (`ipconfig /release`, `/renew`)
+- [x] Step 5: Create the scope `ASNetworkZone Lab`
+- [x] Step 6: Test from the 2022 client (`ipconfig /release`, `/renew`)
 
 ## What changes in this lab
 
@@ -205,11 +205,210 @@ Get-Service DHCPServer
 
 ## Step 5 — Create the scope
 
-*(Coming next.)* `dhcpmgmt.msc` → IPv4 → **New Scope** with the settings from the table above.
+**What is a scope?** A **scope** is the list of IP addresses the DHCP server is allowed to hand out on one network, **plus** the settings every PC gets with its IP (gateway, DNS, domain, lease time). One network = one scope.
+
+1. Backup first: snapshot `before-scope`, **or** shut down 2025 and copy its folder (I use copies). The copy must be from **after** Step 4.
+2. `Win + R` → **`dhcpmgmt.msc`**.
+3. Expand the server, then **expand IPv4** (Server Options, Policies, Filters appear).
+4. Right-click **IPv4 → New Scope...** → Next.
+
+| Wizard page | What to enter | What it means |
+| --- | --- | --- |
+| Scope Name | Name `ASNetworkZone Lab` · Description: the date | A name so future admins know what this scope is for. In a company: the department/VLAN name and the CTASK number |
+| IP Address Range | Start `192.168.0.1` · End `192.168.0.254` · Length `24` · Mask `255.255.255.0` | The full **"box"** of addresses on this network. `/24` = the first 24 bits (`192.168.0`) are the network, the last part (`1–254`) is for hosts |
+| Add Exclusions | `192.168.0.1`–`192.168.0.20` and `192.168.0.101`–`192.168.0.103` | Addresses **inside the box** that DHCP must **never** give: the gateway, servers and other static IPs |
+| Lease Duration | 0 days, 9 hours, 0 minutes | How long a PC may **borrow** its IP (8-hour shift + 1 hour) |
+| Configure DHCP Options | Yes, configure now | |
+| Router (Default Gateway) | `192.168.0.1` | Option **003**: the door out of the network |
+| Domain Name and DNS Servers | `asnetworkzone.com` · `192.168.0.101`, `192.168.0.102` | Options **015** and **006**: the phone book servers |
+| WINS Servers | empty | WINS is old; nobody uses it today |
+| Activate Scope | Yes, activate now | An inactive scope gives nothing (red down-arrow) |
+
+> 💡 **Range vs exclusions, in simple words:** the **range** is a box of 254 addresses. **Exclusions** are the ones we take out of the box because they're already used by fixed devices. DHCP only hands out what's left: `.21–.100` and `.104–.254`.
+
+<details><summary>Same thing in PowerShell (for learning)</summary>
+
+```powershell
+Add-DhcpServerv4Scope -Name "ASNetworkZone Lab" -StartRange 192.168.0.1 -EndRange 192.168.0.254 -SubnetMask 255.255.255.0 -LeaseDuration 0.09:00:00 -State Active
+Add-DhcpServerv4ExclusionRange -ScopeId 192.168.0.0 -StartRange 192.168.0.1   -EndRange 192.168.0.20
+Add-DhcpServerv4ExclusionRange -ScopeId 192.168.0.0 -StartRange 192.168.0.101 -EndRange 192.168.0.103
+Set-DhcpServerv4OptionValue -ScopeId 192.168.0.0 -Router 192.168.0.1 -DnsServer 192.168.0.101,192.168.0.102 -DnsDomain asnetworkzone.com
+```
+
+- `0.09:00:00` = 0 days, 09 hours, 00 minutes, 00 seconds.
+- **ScopeId** `192.168.0.0` = the network address, the scope's "ID".
+- Don't run these if you already made the scope with the wizard: it would exist twice and give an error.
+</details>
+
+**Check it (run these):**
+
+```powershell
+Get-DhcpServerv4Scope
+Get-DhcpServerv4ExclusionRange
+Get-DhcpServerv4OptionValue -ScopeId 192.168.0.0
+```
+
+### 📸 What I did (Dec 13, 2026)
+
+**1. `dhcpmgmt.msc`** from PowerShell opens the console. The server shows as **winsrvasz03.asnetworkzone.com**: the DNS suffix from Lab 07 is working. I expanded **IPv4** first, so the full menu appears → **New Scope...**
+
+![New Scope menu](../screenshots/21-dhcpmgmt-ipv4-new-scope.png)
+
+**2. Welcome** → Next.
+
+![Welcome](../screenshots/22-new-scope-welcome.png)
+
+**3. Scope Name:** `ASNetworkZone Lab`, description `14 Dec 2026`. → Next.
+
+![Scope name](../screenshots/23-scope-name.png)
+
+**4. IP Address Range:** `192.168.0.1` – `192.168.0.254`, length **24** → mask **255.255.255.0** filled in by itself. ✅
+
+![IP address range](../screenshots/24-ip-address-range.png)
+
+**5. Add Exclusions and Delay:** I added `192.168.0.1 to 192.168.0.20` and `192.168.0.101 to 192.168.0.103`. Both show in the list. ✅ Subnet delay stays **0**.
+
+![Exclusions](../screenshots/25-exclusions-two-ranges.png)
+
+> 💡 **Subnet delay** = how many milliseconds this server waits before answering a client. It's used when two DHCP servers share a network and you want one to answer first. With one server, keep **0**.
+
+**6. Lease Duration:** 0 days, **9** hours, 0 minutes. ✅
+
+![Lease 9 hours](../screenshots/26-lease-9-hours.png)
+
+**7. Configure DHCP Options:** **Yes, I want to configure these options now**. *Options* = the extra settings each PC gets with its IP.
+
+![Configure options](../screenshots/27-configure-options-yes.png)
+
+**8. Router (Default Gateway):** `192.168.0.1` → Add. ✅ (option 003)
+
+![Router](../screenshots/28-router-gateway-1.png)
+
+**9. Domain Name and DNS Servers:** parent domain `asnetworkzone.com`. I typed the **Server name** `winsrvasz02` and clicked **Resolve**: Windows found its IP by itself. That proves my DNS (Lab 07) works. 🎉
+
+![DNS list with .103 pre-filled](../screenshots/29-dns-list-103-prefilled.png)
+
+> ❌ **Watch out: `192.168.0.103` was already at the top of the list.** I didn't type it. The wizard **copies the DNS servers from the DHCP server's own network settings**, and after Lab 07, 2025 points to itself (`.103`).
+> 2025 only holds a **stub** zone (it only knows where the real DNS is, then asks `.101`). Clients should go straight to the servers with the **full** zone. A PC always asks the **top** DNS server first, so order matters.
+> **Fix:** select `192.168.0.103` → **Remove**.
+
+**10. After the fix:** `192.168.0.101` (top, primary) and `192.168.0.102` (secondary). ✅ (options 015 and 006)
+
+![DNS fixed](../screenshots/30-dns-fixed-101-102.png)
+
+**11. WINS Servers:** left empty → Next. *WINS is the old, pre-DNS name system. Nobody uses it today.*
+
+![WINS empty](../screenshots/31-wins-empty.png)
+
+**12. Activate Scope:** **Yes, I want to activate this scope now**. *An inactive scope hands out nothing.*
+
+![Activate](../screenshots/32-activate-scope-yes.png)
+
+**13. Finish.** The last page mentions **failover** (two DHCP servers sharing one scope). That's a topic for later.
+
+![Finish](../screenshots/33-wizard-finish.png)
+
+**14. Address Pool:** the green arrow line is the **distribution range** `192.168.0.1–.254`. The two **red X** lines are the **exclusions** (`.1–.20` and `.101–.103`). The red X means "never hand these out".
+
+![Address pool](../screenshots/34-address-pool.png)
+
+**15. Scope Options:** **003 Router**, **006 DNS Servers**, **015 DNS Domain Name**. ✅
+
+![Scope options](../screenshots/35-scope-options-003-006-015.png)
+
+**16. PowerShell checks:** State **Active**, LeaseDuration **09:00:00**, both exclusion ranges, and options **3, 6, 15**. There's also option **51 Lease = 32400**: the lease in **seconds** (9 × 60 × 60 = 32400). ✅
+
+![PowerShell checks](../screenshots/36-powershell-checks.png)
 
 ## Step 6 — Test from the 2022 client
 
-*(Coming next.)* On 2022: IPv4 → **Obtain an IP address automatically** → `ipconfig /release` → `ipconfig /renew` → `ipconfig /all`. It should get `192.168.0.21` and show **DHCP Server: 192.168.0.103**.
+**What happens here?** The client asks "Is there a DHCP server?" (a **broadcast**), and 2025 answers. This is **DORA**: **D**iscover → **O**ffer → **R**equest → **A**cknowledge.
+
+1. On 2022, **write down its static settings first**: `ipconfig /all` (we put them back in Cleanup).
+2. `ncpa.cpl` → adapter → Properties → **IPv4** → **Obtain an IP address automatically** **and** **Obtain DNS server address automatically** → OK.
+3. In Admin PowerShell:
+
+```powershell
+ipconfig /release
+ipconfig /renew
+ipconfig /all
+```
+
+| Command | What it does |
+| --- | --- |
+| `ipconfig /release` | Gives the IP back to the DHCP server (for a moment the PC has no IP) |
+| `ipconfig /renew` | Asks for an IP again: DORA happens |
+| `ipconfig /all` | Shows everything, including **DHCP Server** and **Lease Obtained / Expires** |
+
+4. On 2025: DHCP console → Scope → **Address Leases**, or:
+
+```powershell
+Get-DhcpServerv4Lease -ScopeId 192.168.0.0
+```
+
+**You should see on 2022:** DHCP Enabled **Yes**, IPv4 **192.168.0.21**, DHCP Server **192.168.0.103**, DNS Servers **192.168.0.101, 192.168.0.102**, lease **9 hours**.
+
+### 📸 What I did (Dec 13, 2026)
+
+**1. Before:** 2022 is static: DHCP Enabled **No**, `192.168.0.102`, DNS `.102` and `.101`. I saved this to put it back later.
+
+![2022 before](../screenshots/37-2022-before-static-102.png)
+
+![2022 IPv4 static before](../screenshots/38-2022-ipv4-static-before.png)
+
+**2. I switched the IP to automatic but left DNS manual** (my first try).
+
+![IP auto, DNS manual](../screenshots/39-2022-ipv4-auto-ip-dns-manual.png)
+
+**3. It worked!** IPv4 **192.168.0.21** (the first free IP after the excluded `.1–.20`), **DHCP Server 192.168.0.103** (from 2025 ✅), lease 10:56 PM → 7:56 AM = **9 hours**, Connection-specific DNS Suffix **asnetworkzone.com** (option 015 ✅). But **DNS Servers** were still `.102`, `.101`: the ones I typed by hand, not from DHCP.
+
+![Got .21 from .103](../screenshots/40-2022-got-21-from-103.png)
+
+> 💡 **Lesson:** "Obtain an IP automatically" and "Obtain DNS automatically" are **two separate choices**. If DNS stays manual, the PC ignores option 006 from the scope.
+
+**4. I also chose Obtain DNS server address automatically.**
+
+![IP and DNS auto](../screenshots/41-2022-ipv4-auto-ip-and-dns.png)
+
+**5. Now DNS Servers = 192.168.0.101, 192.168.0.102**, in the same order as option 006. ✅ Everything comes from DHCP.
+
+![DNS from DHCP](../screenshots/42-2022-dns-from-dhcp-101-102.png)
+
+**6. `/release` → `/renew` → `/all`:** after release the IP line is empty; after renew it got **192.168.0.21 again**, with a new Lease Obtained time (11:02 PM).
+
+![Release and renew](../screenshots/43-2022-release-renew-all.png)
+
+> 💡 **Why the same IP again?** The DHCP server remembers each client by its **MAC address** (Physical Address `00-0C-29-48-59-C1`). If that IP is still free, the same PC gets it back.
+
+**7. On 2025: `Get-DhcpServerv4Lease`** shows `192.168.0.21`, MAC `00-0c-29-48-59-c1`, **WINSRVASZ02**, **Active**. ✅
+
+![Lease on 2025](../screenshots/44-2025-get-dhcpserverv4lease.png)
+
+## Cleanup — put 2022 back to static
+
+2022 is my **secondary DNS server**, so it must have a fixed IP again.
+
+1. `ipconfig /release` (gives `.21` back politely).
+2. `ncpa.cpl` → IPv4 → **Use the following IP address**: `192.168.0.102` · `255.255.255.0` · gateway `192.168.0.1` · Preferred DNS `192.168.0.102` · Alternate DNS `192.168.0.101`.
+3. Check: `ipconfig /all` → DHCP Enabled **No**, and `nslookup winsrvasz01` → `192.168.0.101`.
+
+<details><summary>DNS part in PowerShell (optional)</summary>
+
+```powershell
+Set-DnsClientServerAddress -InterfaceAlias Ethernet0 -ServerAddresses 192.168.0.102,192.168.0.101
+```
+</details>
+
+### 📸 What I did (Dec 13, 2026)
+
+![Typo 10.101](../screenshots/45-2022-mistake-dns-10-101.png)
+
+> ❌ **My mistake: typo in the Alternate DNS.** I typed `192.168.**10**.101` instead of `192.168.**0**.101`. That address is on a **different network** that doesn't exist in my lab. Nothing broke, because `.102` answers first, so this kind of typo can hide for a long time. If `.102` were ever down, 2022 couldn't find any DNS server.
+> **Lesson:** always read `ipconfig /all` **line by line** after changing settings. (Same lesson as the `198` typo in Lab 02.)
+
+**Fixed:** DNS `192.168.0.102`, `192.168.0.101`, DHCP Enabled **No**, and `nslookup winsrvasz01` answers **192.168.0.101** (from server WINSRVASZ02). ✅ Lab done! 🏁
+
+![Fixed and nslookup](../screenshots/46-2022-fixed-dns-nslookup.png)
 
 ## 🤔 Check yourself
 
@@ -222,6 +421,18 @@ Answer: no. 2019 keeps its static `192.168.0.101`.
 **Q3. What does "-" in the DHCP column of the Virtual Network Editor mean?**
 Answer: VMware's own DHCP is **off** on that network.
 
+**Q4. Why exclude .101 and .102 when the teacher excluded only .103?**
+Answer: 2019 and 2022 use them as static IPs. Exclude **every** static IP inside the range.
+
+**Q5. Why remove .103 from the DNS list in the wizard?**
+Answer: the wizard copied it from 2025's own settings. 2025 only has a **stub** zone. Clients should use the servers with the full zone (.101, .102), and the top one is asked first.
+
+**Q6. The client got its IP from DHCP but DNS is still the old typed one. Why?**
+Answer: "Obtain DNS server address automatically" wasn't selected. IP and DNS are two separate choices.
+
+**Q7. Which `ipconfig /all` line proves which server gave the lease?**
+Answer: **DHCP Server . . . : 192.168.0.103**.
+
 ## Troubleshooting
 
 | What you see | Why | Fix |
@@ -230,3 +441,8 @@ Answer: VMware's own DHCP is **off** on that network.
 | DHCP still in Server Manager after removal | Restart not done yet | Restart the server |
 | Client gets `192.168.126.x` | VMware's DHCP is on | Virtual Network Editor → VMnet1 → untick "Use local DHCP service" |
 | Something broke | — | Revert to the snapshot `before-removing-DHCP` |
+| New Scope is greyed out | IPv4 not loaded yet | Expand IPv4 first, then right-click |
+| `.103` appears in the DNS list by itself | Wizard copies the server's own DNS settings | Select it → Remove; keep `.101` on top |
+| Client gets `169.254.x.x` | No DHCP server answered | Scope activated? Service running (`Get-Service DHCPServer`)? Same VMnet? |
+| Client's DNS doesn't change | DNS still set manually | IPv4 → Obtain DNS server address automatically |
+| DNS works but a server IP looks odd | Typo (e.g. `192.168.10.101`) | Read `ipconfig /all` line by line and fix |
