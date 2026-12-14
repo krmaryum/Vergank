@@ -24,7 +24,7 @@ In the Day 05 class my teacher (Vergank Panchal) built DNS on our three servers.
 - [x] Step 7: Secondary zone on 2022 (.102)
 - [x] Step 8: Stub zone on 2025 (.103)
 - [x] Step 9: DNSSEC: sign the zone
-- [ ] Finish: git commit + push, give DHCP its DNS IPs
+- [x] Finish: git commit + push, give DHCP its DNS IPs
 
 ## DNS in one minute
 
@@ -834,15 +834,15 @@ git push
 
 ## Verification checklist
 
-- [ ] `hostname` on 2025 says `WINSRVASNZ03`
-- [ ] 2019: forward zone `asnetworkzone.com` (Primary) and reverse zone `0.168.192.in-addr.arpa` (Primary)
-- [ ] 3 A records and 3 PTR records
-- [ ] `nslookup WinSrvAsNZ02` and `nslookup 192.168.0.103` answer from 192.168.0.101
-- [ ] Zone Transfers: only to .102 and .103, Notify set (both zones)
-- [ ] 2022: both zones are **Secondary** and show the records
-- [ ] 2025: zone is **Stub** with only SOA, NS and A
+- [x] `hostname` on 2025 says `WINSRVASZ03`
+- [x] 2019: forward zone `asnetworkzone.com` (Primary) and reverse zone `0.168.192.in-addr.arpa` (Primary)
+- [x] 3 A records and 3 PTR records
+- [x] `nslookup WinSrvAsZ02` and `nslookup 192.168.0.103` answer from 192.168.0.101
+- [x] Zone Transfers: only to .102 and .103, Notify set (both zones)
+- [x] 2022: both zones are **Secondary** and show the records
+- [x] 2025: zone is **Stub** with only SOA, NS and A
 - [x] 2019: zone signed, DNSKEY and RRSIG records visible
-- [ ] Snapshots `before-DNS` exist; git pushed
+- [x] Snapshots `before-DNS` exist; git pushed
 
 ## Troubleshooting
 

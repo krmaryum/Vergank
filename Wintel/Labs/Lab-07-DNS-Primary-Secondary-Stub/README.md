@@ -1,6 +1,6 @@
 # Lab 07 — DNS on three servers (primary, secondary, stub + DNSSEC)
 
-**Status:** 🔄 In progress (started Dec 12, 2026) · Step 0 ✅ · Step 1 ✅ · Step 2 ✅ · Step 3 ✅ · Step 4 ✅ · Step 5 ✅ · Step 6 ✅ · Step 7 ✅ · Step 8 ✅ · Step 9 ✅ · git push + finish next (10 steps) · **Servers:** WS2019 (.101, primary) + WS2022 (.102, secondary) + WS2025 (.103, stub) · [← All labs](../README.md)
+**Status:** ✅ Done (Dec 12–13, 2026) · all 10 steps ✅ · pushed to GitHub · **Servers:** WS2019 (.101, primary) + WS2022 (.102, secondary) + WS2025 (.103, stub) · [← All labs](../README.md)
 
 The Day 05 class lab I missed: make Server 2019 the **primary** DNS server for `asnetworkzone.com` (forward + reverse zones, A and PTR records, zone transfers), Server 2022 a **secondary**, Server 2025 a **stub**, and sign the zone with **DNSSEC**.
 

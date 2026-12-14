@@ -26,7 +26,7 @@ Day 05 ki class mein mere teacher (Vergank Panchal) ne hamare teen servers par D
 - [x] Step 7: 2022 (.102) par secondary zone
 - [x] Step 8: 2025 (.103) par stub zone
 - [x] Step 9: DNSSEC: zone sign karna
-- [ ] Aakhir: git commit + push, DHCP ko DNS IPs batana
+- [x] Aakhir: git commit + push, DHCP ko DNS IPs batana
 
 ## DNS ek minute mein
 
@@ -836,15 +836,15 @@ git push
 
 ## Verification checklist
 
-- [ ] 2025 par `hostname` `WINSRVASNZ03` dikhata hai
-- [ ] 2019: forward zone `asnetworkzone.com` (Primary) aur reverse zone `0.168.192.in-addr.arpa` (Primary)
-- [ ] 3 A records aur 3 PTR records
-- [ ] `nslookup WinSrvAsNZ02` aur `nslookup 192.168.0.103` ka jawab 192.168.0.101 se
-- [ ] Zone Transfers: sirf .102 aur .103, Notify set (dono zones)
-- [ ] 2022: dono zones **Secondary** hain aur records dikhate hain
-- [ ] 2025: zone **Stub** hai, sirf SOA, NS aur A
+- [x] 2025 par `hostname` `WINSRVASZ03` dikhata hai
+- [x] 2019: forward zone `asnetworkzone.com` (Primary) aur reverse zone `0.168.192.in-addr.arpa` (Primary)
+- [x] 3 A records aur 3 PTR records
+- [x] `nslookup WinSrvAsZ02` aur `nslookup 192.168.0.103` ka jawab 192.168.0.101 se
+- [x] Zone Transfers: sirf .102 aur .103, Notify set (dono zones)
+- [x] 2022: dono zones **Secondary** hain aur records dikhate hain
+- [x] 2025: zone **Stub** hai, sirf SOA, NS aur A
 - [x] 2019: zone signed, DNSKEY aur RRSIG records nazar aa rahe hain
-- [ ] `before-DNS` snapshots mojood; git push ho gaya
+- [x] `before-DNS` snapshots mojood; git push ho gaya
 
 ## Troubleshooting
 
