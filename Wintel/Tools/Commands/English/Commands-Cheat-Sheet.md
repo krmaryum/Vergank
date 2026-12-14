@@ -15,6 +15,7 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
 ```
 
 ## Contents
+- [Quick index (all commands)](#-quick-index-all-commands)
 - [Licensing](#licensing)
 - [Networking](#networking)
 - [Disk](#disk)
@@ -22,8 +23,60 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
 - [System Info](#system-info)
 - [Services](#services)
 - [DNS Server](#dns-server)
+- [DHCP Server](#dhcp-server)
 - [Firewall](#firewall)
 - [Quick Shortcuts (.msc and more)](#quick-shortcuts-msc-and-more)
+
+---
+
+## 🔎 Quick index (all commands)
+
+Find the task, click its name to jump to the full explanation.
+
+| Category | Task | Command | What it does |
+| --- | --- | --- | --- |
+| Licensing | [Show the Windows product key stored in the laptop's BIOS](#show-the-windows-product-key-stored-in-the-laptops-bios) | `OA3xOriginalProductKey` | Shows the original Windows product key that the laptop maker saved inside the… |
+| Networking | [See your IP address (quick)](#see-your-ip-address-quick) | `ipconfig` | Shows the IPv4 address, subnet mask and default gateway of each network card. |
+| Networking | [See full network details](#see-full-network-details) | `ipconfig /all` | Everything from `ipconfig` plus MAC address (Physical Address), DNS servers, DHCP… |
+| Networking | [Get a new IP from DHCP](#get-a-new-ip-from-dhcp) | `ipconfig /release` | `/release` gives the IP back to the DHCP server, `/renew` asks for a new one. |
+| Networking | [Clear the DNS cache](#clear-the-dns-cache) | `ipconfig /flushdns` | Forgets the names Windows has already looked up, so the next lookup asks the DNS… |
+| Networking | [Check if another computer replies](#check-if-another-computer-replies) | `ping 192.168.0.102` | Sends 4 small test messages. "Reply from..." means the other computer is reachable. |
+| Networking | [See the path to another computer](#see-the-path-to-another-computer) | `tracert 8.8.8.8` | Lists every router (hop) the traffic passes through on the way. |
+| Networking | [Ask DNS for a name](#ask-dns-for-a-name) | `nslookup google.com` | Asks the DNS server "what is the IP of this name?" and shows which DNS server answered. |
+| Networking | [See open connections and ports](#see-open-connections-and-ports) | `netstat -ano` | Lists connections and listening ports. `-a` all, `-n` numbers instead of names, `-o`… |
+| Networking | [Test a port on another server](#test-a-port-on-another-server) | `Test-NetConnection` | Like ping, but also checks if a specific port is open. Look for `TcpTestSucceeded : True`. |
+| Networking | [List IP addresses (PowerShell)](#list-ip-addresses-powershell) | `Get-NetIPAddress` | PowerShell way of `ipconfig`. `Get-NetIPConfiguration` also shows gateway and DNS. |
+| Networking | [Open Network Connections window](#open-network-connections-window) | `ncpa.cpl` | Opens the adapter list directly, where you right-click > Properties > IPv4 to set a… |
+| Disk | [Open Disk Management](#open-disk-management) | `diskmgmt.msc` | Opens the Disk Management window (Lab 03): new disks, partitions, drive letters. |
+| Disk | [List disks](#list-disks) | `Get-Disk` | Shows each physical/virtual disk with number, size and partition style (GPT/MBR). |
+| Disk | [List volumes and free space](#list-volumes-and-free-space) | `Get-Volume` | Shows each drive letter, label, file system (NTFS) and free space. |
+| Disk | [Check a drive for errors](#check-a-drive-for-errors) | `chkdsk D:` | `chkdsk D:` only checks (read-only). `/f` also fixes errors. |
+| Disk | [Disk tool in the command line](#disk-tool-in-the-command-line) | `diskpart` | Opens DiskPart, a text-based Disk Management. `list disk` and `list volume` are safe… |
+| Users and Groups | [Open Local Users and Groups](#open-local-users-and-groups) | `lusrmgr.msc` | Opens the window from Lab 01 to create users and groups. |
+| Users and Groups | [Who am I logged in as?](#who-am-i-logged-in-as) | `whoami` | Shows `COMPUTER\username`. `/groups` lists the groups you are in. |
+| Users and Groups | [List users / see one user](#list-users--see-one-user) | `net user` | `net user` lists local users. With a name it shows details: active or not, last logon,… |
+| Users and Groups | [Groups and adding a member](#groups-and-adding-a-member) | `net localgroup` | Lists groups, shows the members of one group, and adds a user to a group. |
+| Users and Groups | [Users and groups in PowerShell](#users-and-groups-in-powershell) | `Get-LocalUser` | PowerShell versions of the commands above, with neat columns (Name, Enabled, Description). |
+| System Info | [Computer name](#computer-name) | `hostname` | Prints the computer's name (e.g. WINSRVASNZ01). |
+| System Info | [Full system details](#full-system-details) | `systeminfo` | Windows version, install date, last boot time, RAM, domain, hotfixes. |
+| System Info | [Windows version (quick)](#windows-version-quick) | `winver` | Small window with the Windows edition and build number. |
+| System Info | [Restart / shut down](#restart--shut-down) | `shutdown /r /t 0` | `/r` restart, `/s` shut down, `/t 0` means wait 0 seconds. |
+| System Info | [Check and fix the time zone](#check-and-fix-the-time-zone) | `Get-TimeZone` | `Get-TimeZone` shows the zone, `Get-Date` shows the date and time, `Set-TimeZone`… |
+| System Info | [Running programs](#running-programs) | `tasklist` | `tasklist` lists running programs with their PID. `taskkill` force-closes one by PID. |
+| Services | [Open Services window](#open-services-window) | `services.msc` | List of all background services (DNS Server, DHCP Server...) with Start/Stop buttons. |
+| Services | [Check, start, restart a service](#check-start-restart-a-service) | `Get-Service` | Shows whether a service is Running or Stopped, and restarts it. Last line lists only… |
+| DNS Server | [Point the server's DNS to an IP](#point-the-servers-dns-to-an-ip) | `Set-DnsClientServerAddress` | Same as `ncpa.cpl` > IPv4 > Preferred DNS server. |
+| DNS Server | [Install the DNS Server role / check it](#install-the-dns-server-role--check-it) | `Install-WindowsFeature` | Installs DNS (same as Add Roles and Features > DNS Server). `Get-WindowsFeature` shows… |
+| DNS Server | [Create a primary zone (forward and reverse)](#create-a-primary-zone-forward-and-reverse) | `Add-DnsServerPrimaryZone` | First line = forward lookup zone (name → IP). Second line = reverse lookup zone (IP →… |
+| DNS Server | [See the zone file (the phone book itself)](#see-the-zone-file-the-phone-book-itself) | `Get-ChildItem` | Lists the DNS folder, then shows the zone file as text (SOA, NS and the records). |
+| DNS Server | [Add an A record (with PTR) / list records](#add-an-a-record-with-ptr--list-records) | `Add-DnsServerResourceRecordA` | Adds a name → IP record, and `-CreatePtr` also adds the IP → name record in the… |
+| DNS Server | [Test DNS](#test-dns) | `nslookup WinSrvAsNZ02` | Name → IP and IP → name. The first lines of `nslookup` show **which DNS server** answered. |
+| DHCP Server | [Install / remove the DHCP Server role](#install--remove-the-dhcp-server-role) | `Install-WindowsFeature` | Installs DHCP (same as Add Roles and Features), checks it (`[X]` = installed), removes it. |
+| DHCP Server | [Finish setup (the yellow flag)](#finish-setup-the-yellow-flag) | `Add-DhcpServerSecurityGroup` | Creates the **DHCP Administrators** and **DHCP Users** groups, restarts the service,… |
+| DHCP Server | [Create a scope with exclusions and options](#create-a-scope-with-exclusions-and-options) | `Add-DhcpServerv4Scope` | Same as the New Scope wizard: range, exclusions, lease, gateway (003), DNS (006),… |
+| DHCP Server | [Check the scope, exclusions, options and leases](#check-the-scope-exclusions-options-and-leases) | `Get-DhcpServerv4Scope` | Shows the scope (State Active?), the excluded ranges, the options (3, 6, 15, 51) and… |
+| Firewall | [Open firewall settings](#open-firewall-settings) | `wf.msc` | `wf.msc` opens Windows Defender Firewall with Advanced Security (inbound/outbound… |
+| Firewall | [Allow ping without turning the firewall off](#allow-ping-without-turning-the-firewall-off) | `New-NetFirewallRule` | Creates the same "allow ping" rule you made by hand in Lab 02. |
 
 ---
 
@@ -312,6 +365,18 @@ then copy the template and fill it in. Add the same entry to the Roman-Urdu file
 - **Where to run it:** CMD or PowerShell.
 - **Notes:** PowerShell: `Restart-Computer` / `Stop-Computer`. If someone else is still logged in, add `-Force` (`Stop-Computer -Force`). Run it **inside the VM**: it is a clean Windows shutdown, safer than VMware's *Power Off* (that is like pulling the plug).
 
+### Check and fix the time zone
+- **Command:**
+  ```
+  Get-TimeZone
+  Get-Date
+  Set-TimeZone -Id "Central Standard Time"
+  ```
+- **What it does:** `Get-TimeZone` shows the zone, `Get-Date` shows the date and time, `Set-TimeZone` changes the zone.
+- **Where to run it:** PowerShell. `Set-TimeZone` needs **admin**.
+- **Explanation:** `-Id` is the Windows name of the zone. Central = `(UTC-06:00) Central Time (US & Canada)`. List all names: `Get-TimeZone -ListAvailable`.
+- **Notes:** GUI: `timedate.cpl` → Change time zone. All servers must show the same time: leases, logs and later **Active Directory** depend on it (AD logins fail if clocks differ by more than 5 minutes). I found 2025 was 2 hours behind because its lease times didn't match 2022 (Lab 06).
+
 ### Running programs
 - **Command:**
   ```
@@ -413,6 +478,59 @@ Commands from Lab 07 (DNS). Run them on the DNS server in **PowerShell as admini
 - **What it does:** Name → IP and IP → name. The first lines of `nslookup` show **which DNS server** answered.
 - **Where to run it:** CMD or PowerShell.
 - **Notes:** Ask one server directly: `nslookup WinSrvAsNZ01 192.168.0.102`. Full study note: Lab 07, Step 5.
+
+---
+
+## DHCP Server
+
+Commands from Lab 06 (DHCP on 2025). Run them on the DHCP server in **PowerShell as administrator**.
+
+### Install / remove the DHCP Server role
+- **Command:**
+  ```
+  Install-WindowsFeature DHCP -IncludeManagementTools
+  Get-WindowsFeature DHCP*
+  Uninstall-WindowsFeature DHCP -IncludeManagementTools -Restart
+  ```
+- **What it does:** Installs DHCP (same as Add Roles and Features), checks it (`[X]` = installed), removes it.
+- **Where to run it:** PowerShell (admin).
+- **Notes:** `-IncludeManagementTools` adds the DHCP console (`dhcpmgmt.msc`).
+
+### Finish setup (the yellow flag)
+- **Command:**
+  ```
+  Add-DhcpServerSecurityGroup
+  Restart-Service DHCPServer
+  Get-Service DHCPServer
+  ```
+- **What it does:** Creates the **DHCP Administrators** and **DHCP Users** groups, restarts the service, checks it's **Running**.
+- **Where to run it:** PowerShell (admin).
+- **Notes:** Same as Server Manager flag → Complete DHCP configuration → Commit. In a domain you'd also **authorize** the server in AD; not needed in a workgroup.
+
+### Create a scope with exclusions and options
+- **Command:**
+  ```
+  Add-DhcpServerv4Scope -Name "ASNetworkZone Lab" -StartRange 192.168.0.1 -EndRange 192.168.0.254 -SubnetMask 255.255.255.0 -LeaseDuration 0.09:00:00 -State Active
+  Add-DhcpServerv4ExclusionRange -ScopeId 192.168.0.0 -StartRange 192.168.0.1 -EndRange 192.168.0.20
+  Add-DhcpServerv4ExclusionRange -ScopeId 192.168.0.0 -StartRange 192.168.0.101 -EndRange 192.168.0.103
+  Set-DhcpServerv4OptionValue -ScopeId 192.168.0.0 -Router 192.168.0.1 -DnsServer 192.168.0.101,192.168.0.102 -DnsDomain asnetworkzone.com
+  ```
+- **What it does:** Same as the New Scope wizard: range, exclusions, lease, gateway (003), DNS (006), domain (015).
+- **Where to run it:** PowerShell (admin), on the DHCP server.
+- **Explanation:** `0.09:00:00` = 0 days, 9 hours. `-ScopeId` = the network address (`192.168.0.0`).
+- **Notes:** Don't run it if the scope already exists (error). Delete a scope: `Remove-DhcpServerv4Scope -ScopeId 192.168.0.0 -Force`.
+
+### Check the scope, exclusions, options and leases
+- **Command:**
+  ```
+  Get-DhcpServerv4Scope
+  Get-DhcpServerv4ExclusionRange
+  Get-DhcpServerv4OptionValue -ScopeId 192.168.0.0
+  Get-DhcpServerv4Lease -ScopeId 192.168.0.0
+  ```
+- **What it does:** Shows the scope (State Active?), the excluded ranges, the options (3, 6, 15, 51) and which PCs borrowed which IP.
+- **Where to run it:** PowerShell (admin).
+- **Notes:** Option **51** = lease in seconds (9 h = 32400). On the client, `ipconfig /all` shows **DHCP Server** and **Lease Obtained / Expires**.
 
 ---
 
